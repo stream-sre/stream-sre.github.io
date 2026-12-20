@@ -505,6 +505,27 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 .rv-branch:before,.rv-branch.behind:before{border-color:var(--ink)}
 .rv-branch+.rv-branch{margin-top:4pt}
 }
+
+#custom-runbooks{scroll-margin-top:155px}
+.rb-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;list-style:none;margin:20px 0}
+.rb-files li{padding:14px;background:#e4efe8;border-left:3px solid var(--green);font:16px/1.45 Arial}
+.rb-files code{display:block;color:var(--green);font-weight:bold}
+#custom-runbooks .snippet button{min-height:44px;min-width:72px}
+#custom-runbooks .snippet pre{padding-top:56px}
+#custom-runbooks pre code{font-size:14px;line-height:1.45}
+@media screen and (max-width:720px),screen and (min-width:901px) and (max-width:1030px){
+.rb-files{grid-template-columns:1fr}
+}
+@media print{
+#custom-runbooks,.rb-write,.rb-proof{break-before:page}
+#custom-runbooks h2{font-size:22pt;margin:6pt 0}
+#custom-runbooks h3{font-size:16pt;margin:10pt 0 6pt}
+#custom-runbooks p{font-size:11pt;line-height:1.3;margin-bottom:8pt}
+#custom-runbooks code,#custom-runbooks pre code{font-size:9pt;line-height:1.2}
+#custom-runbooks pre,#custom-runbooks .snippet pre{padding:7pt;font:9pt/1.23 monospace}
+#custom-runbooks .snippet,.rb-files{margin:8pt 0}
+.rb-files li{font-size:10pt;padding:5pt}
+}
 #privacy figure{width:100%;max-width:none;margin:24px 0;break-inside:avoid;font:16px/1.45 Arial,sans-serif}
 #hybrid{scroll-margin-top:155px;font-size:clamp(30px,3vw,40px)}
 #hybrid a{color:var(--green)}
@@ -973,7 +994,9 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <a href="#under-replicated"><b>02 / Replication</b>Under-replicated partitions</a>
 <a href="#crashloop"><b>03 / Broker</b>CrashLoopBackOff</a>
 </div>
-<p>These stories use invented measurements, separate from the <a href="#incident">single-broker lab</a>. The <a href="#triage">bundled incident</a> runs offline. The reads below require an authorized operator with read-only access to the intended cluster. Keep output local and redact sensitive details before escalation.</p></section>
+<div class="citations"><a href="#custom-runbooks">Add a team runbook ↓</a><a href="#lag-diagram">Lag chart</a><a href="#replica-diagram">Replica map</a><a href="#restart-diagram">Restart cycle</a></div>
+<p>Match a report line to a Markdown procedure, review its checks and decide when to escalate. The harness ships four examples. Try the broker procedure with the <a href="#triage">bundled incident</a> offline.</p>
+<p>The three stories here use invented measurements, separate from the <a href="#incident">single-broker lab</a>. The reads below require an authorized operator with read-only access to the intended cluster. Keep output local and redact sensitive details before escalation.</p></section>
 <section id="lag"><b>04.1 / Consumer lag</b><h2>Why is one partition late?</h2>
 <p>This synthetic exercise assumes one offset per record and commits after successful processing. Lag measures the distance from a group’s committed position to the partition end. Check that the application actually completes its work before treating commits as a recovery signal. <a class="rv-jump" href="#lag-diagram">Explore the lag chart ↓</a></p>
 <dl>
@@ -1088,6 +1111,84 @@ kubectl --context "${CTX:?}" -n "${NS:?}" logs demo-broker-0 \
 <div class="rv-cycle"><div class="rv-node "><strong>Container</strong>Running</div><span aria-hidden="true">→</span><div class="rv-node rv-good"><strong>Ready</strong>Probes pass</div><span></span><span></span><span aria-hidden="true">↓</span><div class="rv-node rv-good"><strong>Clients</strong>Verify receipts</div><span aria-hidden="true">←</span><div class="rv-node rv-good"><strong>Broker rejoins</strong>No new exits</div></div>
 <div class="rv-read"><strong>Owner corrected the confirmed fault</strong>For 15 minutes under load, verify a stable pod UID, flat restart count, leaders and full ISR. Match receipts to expected deliveries and check p95 latency against the goal.</div></div></div></figure>
 </section>
+<section id="custom-runbooks"><b>04.4 / Harness v0.3.0</b>
+<h2>Add a team runbook</h2>
+<p>A runbook helps the on-call engineer decide what to check next. The three <a href="#runbooks">walkthroughs above</a> illustrate incidents. The harness ships four Markdown files in <a href="https://github.com/aywengo/kafka-sre-harness-local/tree/v0.3.0/examples/runbooks"><code>examples/runbooks/</code></a>. All four are available to the matching command on a fresh extraction.</p>
+<ul class="rb-files">
+<li><code>broker-pod-not-ready.md</code>Unready broker pod</li>
+<li><code>broker-disk-low.md</code>Low or falling disk space</li>
+<li><code>connector-task-failed.md</code>Failed connector or task</li>
+<li><code>cluster-unreadable.md</code>Gap in environment access</li>
+</ul>
+<p>There’s no dedicated consumer lag or under-replication file in this set. The model project’s runbooks in <a href="#docs">Documentation</a> and any verifier knowledge bundle are separate from these files.</p>
+<h3>1 · Get a finding offline</h3>
+<p>Extract the <a href="https://codeload.github.com/aywengo/kafka-sre-harness-local/zip/refs/tags/v0.3.0">v0.3.0 ZIP</a> into a fresh folder. With Node.js 20+ installed, open a terminal in <code>kafka-sre-harness-local-0.3.0</code>. This exercise uses the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/incidents/example-lag.json">bundled incident</a>. It needs no cluster, model or verifier.</p>
+<pre id="rb-fixture"><code>node src/cli.mjs triage --file incidents/example-lag.json --config config/clusters.example.json --no-llm --deliver local</code></pre>
+<p>Look for <code>Cluster read: fixture</code>. The pod line appears under <strong>Observed</strong> and <strong>Findings</strong>. In the report saved to <code>outbox/</code>, <strong>Not checked</strong> includes “Consumer lag was not read.” The <code>Playbook: consumer-lag</code> label identifies the triage topic. You still need to look up a runbook.</p>
+<h3>2 · Match the line</h3>
+<p>Pass the text without the Markdown bullet. The first command lists and validates the files. The second prints each valid match’s file, source, title and Check commands. It executes none of them.</p>
+<pre id="rb-match"><code>node src/cli.mjs runbooks
+node src/cli.mjs runbooks --match 'Pod demo-broker-0 phase Running, not ready: kafka CrashLoopBackOff restarts 4'</code></pre>
+<p>Look for a path ending in <code>examples/runbooks/broker-pod-not-ready.md</code> marked <code>(example)</code>. Open the file to read its decision table. The <code>Applies to</code> regular expression matches text regardless of case. It can contain up to 200 characters. A match alone cannot establish cause.</p>
+<p><strong>Check the fit.</strong> For the fixture’s Kafka under-replication line, <code>--match</code> prints “No runbook matches.” and exits with code 1. Record the gap and ask the owner for a procedure. Conversely, “Consumer lag was not read” matches the broad <code>was not read</code> pattern in the environment guide even if the cluster is reachable.</p>
+<div class="rb-write">
+<h3>3 · Add a local procedure</h3>
+<p>Use a new filename in <code>runbooks/</code>. In a POSIX shell, this creates an empty file with overwrite protection. If it fails, stop and choose an unused name. Leave the shipped files intact.</p>
+<pre id="rb-create"><code>mkdir -p runbooks &amp;&amp; (set -C; : &gt; runbooks/orders-broker.md)</code></pre>
+<p>Open the new <code>runbooks/orders-broker.md</code> in an editor. Paste the Markdown below and save. Keep the six headings in order and each Check command on one line inside a <code>bash</code> fence. An authorized operator fills in <code>CONTEXT</code>, <code>NAMESPACE</code> and <code>POD</code> after verifying the target. Leave the commands in the file during this exercise.</p>
+<pre id="rb-markdown"><code># Orders broker handoff
+
+Applies to: `^Pod demo-broker-0 .*not ready: kafka CrashLoopBackOff`
+Shown as: finding
+Example: `Pod demo-broker-0 phase Running, not ready: kafka CrashLoopBackOff restarts 4`
+
+## Sign
+The orders broker is restarting. Readiness alone cannot explain why.
+
+## Check
+1. Compare restart counts a minute apart. Check the last kafka exit.
+```bash
+kubectl --context CONTEXT -n NAMESPACE describe pod POD
+```
+2. Match the previous log to that exit. Keep the excerpt local.
+```bash
+kubectl --context CONTEXT -n NAMESPACE logs POD -c kafka --previous --tail=40
+```
+
+## Decide
+| Evidence | Meaning | Operator |
+| --- | --- | --- |
+| New exit or missed orders | Impact possible | Page Orders on-call |
+| Missing exit history | Cause unknown | Ask Platform on-call |
+
+## Change (operator only)
+Stop for owner review.
+
+## Record
+Log the pod UID and verify 15 minutes Ready with no new restarts,
+all replicas in sync, matching order receipts and p95 latency on target.
+
+## Not checked
+The pod reads cannot confirm client deliveries.</code></pre>
+</div>
+<div class="rb-proof">
+<h3>4 · Prove your file matched</h3>
+<p>Run the same two commands again. The CLI rereads the folders each time. Resolve any <code>PROBLEM:</code> lines before using the procedure.</p>
+<pre id="rb-repeat"><code>node src/cli.mjs runbooks
+node src/cli.mjs runbooks --match 'Pod demo-broker-0 phase Running, not ready: kafka CrashLoopBackOff restarts 4'</code></pre>
+<p>The first match looks like this, with your absolute directory path before <code>runbooks/</code>. The <code>(own)</code> label confirms the local source. The bundled match follows because the filenames differ.</p>
+<pre class="output" id="rb-result"><code>runbooks/orders-broker.md  (own)
+  Orders broker handoff
+  check:
+    kubectl --context CONTEXT -n NAMESPACE describe pod POD
+    kubectl --context CONTEXT -n NAMESPACE logs POD -c kafka --previous --tail=40</code></pre>
+<p><code>runbooks --match</code> checks top-level <code>.md</code> files in <code>runbooks/</code> first. A local file with the same filename hides its example even when invalid. Matching skips invalid files. Use <code>Shown as: gap</code> for a line from Not checked and test a representative <code>Example</code> against your pattern.</p>
+<h3>Who runs the checks?</h3>
+<p>A person reviews the procedure and verifies the target before any read. The separate <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/src/diagnostic-plan.mjs#L573-L582"><code>diagnose --finding</code> path</a> can use the first valid match to plan guarded reads. Matching grants no permission to change a cluster. Follow the <a href="#guardrails">Guardrails</a>.</p>
+<p><strong>Optional citations.</strong> With the loopback verifier running, <code>triage --cite</code> can include retrieved text under <strong>Cited</strong>. It requires local delivery. The <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/verifier.md#overlay">verifier launcher</a> stages eligible team files from <code>runbooks/</code>, excluding the examples. Restart the launcher after edits to refresh that copy. Citations are guidance, never live observations.</p>
+<p><strong>Keep team details private.</strong> The repository ignores <code>runbooks/</code>, but a copied folder, shared report or hosted model can still expose its contents. Use role names, omit credentials and URLs, and review <a href="#privacy">where data goes</a> before sharing.</p>
+<div class="citations"><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/runbooks.md">Runbook format ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/src/runbooks.mjs#L125-L146">File precedence ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/src/cli.mjs#L1740-L1763">CLI matching ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/verifier.md#overlay">Verifier overlay ↗</a><a href="#runbooks">All runbooks ↑</a></div>
+</div></section>
 <section id="architecture"><b>05 / Architecture</b>
 <h2>How evidence reaches the operator</h2>
 <p>The local harness can turn an incident file or read-only Kubernetes observations into a report without a model. Explore each component’s inputs, outputs and limits.</p>
