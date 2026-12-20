@@ -184,6 +184,7 @@ h2,h3{break-after:avoid}
 .proof>b,.proof a{color:var(--mint)}
 .proof h2{font-size:clamp(28px,2.7vw,42px)}
 .proof .steps{color:var(--ink)}
+.proof .steps span{display:block}
 .proof .steps div{padding:10px;font-size:15px}
 .proof p{font:17px/1.45 Arial}
 .proof .source{font-size:14px;color:#d0dfdf}
@@ -199,7 +200,7 @@ aside{gap:12px;max-height:calc(100vh - 140px);overflow:auto}
 @media(max-width:620px){
 .proof .steps div{display:grid;grid-template-columns:1fr auto;column-gap:8px}
 .proof .steps b{margin:0;grid-row:span 2;align-self:center;max-width:12ch}
-.proof .steps br{display:none}
+.proof .steps span{text-align:right}
 }
 @media print{
 .snippet button{display:none}
@@ -228,9 +229,9 @@ aside{gap:12px;max-height:calc(100vh - 140px);overflow:auto}
 <div class="proof"><b>Single-broker lab · Warsaw · UTC+1</b>
 <h2>One outage, two findings</h2>
 <div class="steps">
-<div><b>07:55:38 · Baseline</b>1/1 ready<br>0 findings</div>
-<div><b>07:56:40 · Stopped</b>0/1 ready<br>2 findings</div>
-<div><b>07:57:45 · Restarted</b>1/1 ready<br>1 finding</div>
+<div><b>07:55:38 · Baseline</b><span>1/1 ready</span><span>0 findings</span></div>
+<div><b>07:56:40 · Stopped</b><span>0/1 ready</span><span>2 findings</span></div>
+<div><b>07:57:45 · Restarted</b><span>1/1 ready</span><span>1 finding</span></div>
 </div>
 <p class="source">Ready counts from kubectl for the single container. Finding counts from scheduled harness reports. Times mark checks. The outage duration is unknown.</p>
 <p>After restart, a Kafka client read back <strong>100/100 records</strong> in order. The failed probe was still in the event history.</p>
