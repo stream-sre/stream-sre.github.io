@@ -269,6 +269,68 @@ nav{padding:0}
 nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
 section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 }
+#privacy figure{width:100%;max-width:none;margin:24px 0;break-inside:avoid;font:16px/1.45 Arial,sans-serif}
+#hybrid{scroll-margin-top:155px;font-size:clamp(30px,3vw,40px)}
+#hybrid a{color:var(--green)}
+#privacy figcaption{font-size:13px;padding:14px 20px}
+#privacy figure b,.routes a{color:var(--mint)}
+.routes>div{display:grid;grid-template-columns:22% 26% 10% 1fr;align-items:center;padding:12px 20px;border-top:1px solid #496571}
+.routes i{font:24px Arial;text-align:center;color:var(--mint)}
+.routes span:last-child{padding:9px 14px;background:#224451;border-radius:8px}
+.wire{display:grid;grid-template-columns:1fr 32% 1fr;gap:12px;padding:24px 20px;align-items:stretch}
+.endpoint,.loop{display:grid;padding:16px;border:1px solid #90b4b0;border-radius:10px;align-content:center;gap:6px}
+.endpoint strong,.loop strong{font-size:20px;letter-spacing:-.03em}
+.endpoint:last-child{border-style:dashed}
+.crossing{display:grid;text-align:center;align-content:center;gap:28px;position:relative;font-weight:bold}
+.crossing:before{content:"";position:absolute;left:50%;height:100%;border-left:2px dashed #90b4b0}
+.crossing div{background:var(--ink);z-index:1;padding:5px 0}
+.crossing i{display:block;height:3px;background:var(--mint);position:relative;margin:10px 3px}
+.crossing i:after{content:"";position:absolute;right:3px;top:-5px;width:10px;height:10px;border-top:3px solid var(--mint);border-right:3px solid var(--mint);transform:rotate(45deg)}
+.crossing div+div i{transform:rotate(180deg)}
+.boundary{padding-bottom:20px}
+.loop{margin:0 20px;background:#224451;border:0;border-left:4px solid var(--mint)}
+.loop span{color:var(--mint);font-weight:bold}
+#privacy .examples{background:#e4efe8;color:var(--ink);padding:0 20px 20px}
+#privacy .examples figcaption{color:var(--green);padding-left:0;border-color:#acc6bc}
+.sample{padding:14px 0}
+.choices:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.choices button{font:bold 15px/1.3 Arial;min-height:44px;flex:auto;padding:8px}
+.choices button[aria-pressed=true]{color:white;background:var(--green);text-decoration:underline;text-underline-offset:4px}
+.outcomes>div{background:white;border-left:4px solid var(--green);padding:14px;margin-top:8px}
+.outcomes>div>div{color:var(--green);font-weight:bold;margin:5px 0}
+@media screen{
+.outcomes[data-active]>div:not(.selected){display:none}
+}
+@media screen and (max-width:680px){
+.routes>div{grid-template-columns:36% 10% 1fr;padding:12px}
+.routes strong{grid-column:1/-1;color:var(--mint);margin-bottom:5px}
+.routes span:last-child{padding:7px}
+.wire{grid-template-columns:1fr;padding:14px;gap:8px}
+.crossing{grid-template-columns:1fr 1fr;gap:10px}
+.crossing:before{top:50%;width:100%;height:auto;left:0;border:0;border-top:2px dashed #90b4b0}
+.crossing div{display:flex;flex-direction:column;align-items:center;background:transparent;padding:0}
+.crossing i{width:24px;background:linear-gradient(to right,transparent 10px,var(--mint) 10px 13px,transparent 13px);height:76px;margin:6px auto;flex:auto}
+.crossing i:after{top:auto;bottom:2px;right:6px;transform:rotate(135deg)}
+.loop{margin:0 14px}
+#privacy .examples{padding:0 12px 12px}
+.choices button{flex:1 1 43%}
+}
+@media print{
+#privacy figure{font-size:10pt;margin:12px 0}
+.choices:not([hidden]){display:none}
+.outcomes>div{padding:6px 12px}
+}
+.trail{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.trail span{background:#e4efe8;border-radius:4px;padding:3px 7px}
+.trail i{font-style:normal}
+@media screen and (max-width:540px){
+.trail{flex-direction:column;align-items:start;gap:2px}
+.trail i{transform:rotate(90deg);margin-left:15px;line-height:1}
+}
+@media print{
+#privacy{break-before:page}
+.trail span{padding:0}
+}
 </style></head>
 <body id="top">
 <header><div class="rail">
@@ -390,7 +452,44 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <div class="citations"><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/how-to.md#open-the-local-dashboard">Dashboard checks ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/journal.md">Journal ↗</a><a href="#lag">Work through a partition example ↓</a></div></section>
 <section id="privacy"><b>Harness v0.3.0 / Privacy</b>
 <h2>What can leave your machine?</h2>
-<p>Choose by the sensitivity of the input. Sandbox controls where a command runs. Private and Hybrid describe how you handle model requests. These choices can overlap.</p>
+<p>Sandbox controls where a command runs. Choose the model route separately. You can rehearse in a sandbox with the model off.</p>
+<figure class="routes">
+<figcaption>01 / Where does the work happen?</figcaption>
+<div><strong>Sandbox</strong><span>Sample incident</span><i>→</i><span>Isolated run<br>Network off by default</span></div>
+<div><strong>Private</strong><span>Local facts</span><i>→</i><span>Local model or no model</span></div>
+<div><strong><a href="#hybrid">Hybrid</a></strong><span>Caller’s flag</span><i>→</i><span>Private → local only<br>Ordinary → hosted first</span></div>
+</figure>
+<h3 id="hybrid"><a href="#hybrid">Hybrid</a> · Follow a request</h3>
+<p>The caller must set <code>private: true</code> for sensitive input. An ordinary summary can send reduced facts, including resource names, to a hosted model. Scrubbing can miss secrets.</p>
+<figure class="boundary">
+<figcaption>02 / Hybrid summary request and response</figcaption>
+<div class="wire">
+<div class="endpoint"><b>On this machine</b><strong>Harness caller</strong><span>Builds the request and receives the result</span></div>
+<div class="crossing">
+<div>Ordinary · reduced facts<i aria-hidden="true"></i></div>
+<div><i aria-hidden="true"></i>Hosted answer</div>
+</div>
+<div class="endpoint"><b>Off this machine</b><strong>Hosted model</strong><span>Requires explicit remote access</span></div>
+</div>
+<div class="loop"><strong>Local model</strong><span>Caller → local model → caller</span>Private requests stay on this path even if the local call fails. Ordinary requests take it after a provider failure.</div>
+</figure>
+<figure class="examples">
+<figcaption>03 / What left this machine?</figcaption>
+<div class="sample">Fictional request · Group <code>orchard</code> is 420 records behind. This example makes no model calls.</div>
+<div class="choices" role="group" aria-label="Example outcome" hidden>
+<button type="button">Private</button><button type="button">Hosted reply</button><button type="button">Timeout</button><button type="button">Empty reply</button>
+</div>
+<div class="outcomes" aria-live="polite" aria-atomic="true">
+<div><strong>Private</strong><div class="trail"><span>Caller</span><i>→</i><span>local model</span><i>→</i><span>report</span></div>Nothing leaves via the model route. The caller set the private flag.</div>
+<div><strong>Hosted reply</strong><div class="trail"><span>Caller</span><i>→</i><span>hosted model</span><i>→</i><span>report</span></div>The group name and lag left. The harness returns the hosted summary to the report.</div>
+<div><strong>Timeout after sending</strong><div class="trail"><span>Caller</span><i>→</i><span>hosted model</span><i>→</i><span>timeout</span><i>→</i><span>local model</span><i>→</i><span>report</span></div>The group name and lag already left. A local retry cannot undo that send. Here the local model answers.</div>
+<div><strong>Empty reply</strong><div class="trail"><span>Caller</span><i>→</i><span>hosted model</span><i>→</i><span>no summary</span></div>The group name and lag left. An empty answer produces no summary and no local retry.</div>
+</div>
+</figure>
+<p>The harness tries the local model after a connection failure, a timeout or HTTP 429, 500, 502, 503 or 504. Other HTTP errors, refusals and programming errors do not trigger fallback.</p>
+<p>In <code>config/llm.json</code>, set <code>mode</code> to <code>hybrid</code>. Name a loopback model under <code>local</code> and a hosted model under <code>remote</code>. Set <code>allowRemote</code> to <code>true</code> on the hosted entry. Verify the local server does not forward requests.</p>
+<div class="citations"><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/config/llm.hybrid.example.json">Hybrid example ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/pi.md#one-place-or-both">Routing rules ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/src/llm.mjs">Summary code ↗</a></div>
+<h3>Rehearse or keep inference local</h3>
 <div class="paths">
 <div><h3>Sandbox</h3><b>Rehearse with sample data</b>
 <p>Try a bundled incident in a temporary read-only environment. Networking defaults to <code>none</code>, delivery is blocked and <code>--offline</code> excludes your kubeconfig. If the isolation backend is unavailable, the command stops.</p>
@@ -399,12 +498,9 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <div><h3>Private</h3><b>Keep a report on this machine</b>
 <p>Use <code>--no-llm</code> and local delivery as in the <a href="#daily">shift check</a>. Already running Ollama or oMLX?</p>
 <p>Adapt the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/config/llm.single-local.example.json">single-local example</a> as <code>config/llm.json</code>. Keep <code>mode</code> set to <code>single</code>. Set <code>default</code> to <code>ollama</code> or <code>omlx</code> and enter the installed model ID in that entry. Verify the server runs locally without forwarding. For Ollama the example uses <code>http://127.0.0.1:11434/v1</code>. Follow the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/how-to.md#use-the-local-summarizer">summarizer setup</a>. To try it on the sample, replace <code>--no-llm</code> with <code>--llm ollama</code> or <code>--llm omlx</code>. Compare the summary with Observed and Not checked. Single can also select a hosted model. If the sole local provider fails, there is no hosted fallback.</p></div>
-<div><h3>Hybrid</h3><b>Share approved summaries</b>
-<p>In <code>config/llm.json</code>, follow the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/config/llm.hybrid.example.json">hybrid example</a>. Name both local and remote models and allow the remote provider explicitly. A caller marking a request <code>private: true</code> uses only the local model. An ordinary report can send reduced facts, including resource names, to the hosted model first.</p>
-<p>Local fallback applies to connection failures, timeouts and HTTP 429, 500, 502, 503 or 504. An empty answer does not trigger it. The caller must flag sensitive input. For option scoring, a <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/verifier.md">private session</a> refuses remote scoring. Scrubbing can miss secrets. <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/pi.md#one-place-or-both">Routing rules ↗</a> · <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/src/llm.mjs">Summary code ↗</a></p></div>
 </div>
 <h3>Check the other routes</h3>
-<p>Cluster reads contact your configured services. Keep reports, local memory and traces protected. Leave Slack, Teams and email unconfigured, use local delivery for schedules and alerts, and review bundles before sharing. Pi has its own provider and can send the entire session, including tool output. <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/pi.md#two-model-lists-on-purpose">Pi settings ↗</a> · <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/memory-architecture.md">Local records ↗</a></p>
+<p>For option scoring, a <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/verifier.md">private session</a> refuses remote scoring. Cluster reads contact your configured services. Keep reports, local memory and traces protected. Leave Slack, Teams and email unconfigured, use local delivery for schedules and alerts, and review bundles before sharing. Pi has its own provider and can send the entire session, including tool output. <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/pi.md#two-model-lists-on-purpose">Pi settings ↗</a> · <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/memory-architecture.md">Local records ↗</a></p>
 <p>Setup can download software and models. This paper separately checks public GitHub releases when opened online. Open a saved HTML copy offline to use its embedded snapshot.</p></section>
 <section id="install"><b>Install / Stable releases</b>
 <h2>Kafka SRE Assistant</h2>
@@ -864,5 +960,21 @@ if(location.protocol==='https:' && navigator.onLine){
   });
   movie.controls = false;
   play.hidden = false;
+}
+
+{
+ const choices=document.querySelector('.choices')
+ const outcomes=document.querySelector('.outcomes')
+ const options=choices.querySelectorAll('button')
+ const showRoute=index=>{
+  options.forEach((option,i)=>{
+   option.setAttribute('aria-pressed',String(index===i))
+   outcomes.children[i].classList.toggle('selected',index===i)
+  })
+  outcomes.dataset.active=index
+ }
+ options.forEach((option,i)=>option.addEventListener('click',()=>showRoute(i)))
+ showRoute(1)
+ choices.hidden=false
 }
 </script></body></html>
