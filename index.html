@@ -343,6 +343,59 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 #install .primary{display:block!important;background:white;color:var(--green);padding:0;border:0}
 #install .primary:after,#local+p>a:after{content:" (" attr(href) ")";font:9pt Arial}
 }
+
+#memory .mem-map{width:100%;max-width:none;margin:24px 0;font:16px/1.45 Arial,sans-serif;padding:0 clamp(12px,2vw,22px) 20px}
+.mem-map figcaption{padding:16px 0}
+.mem-toggle:not([hidden]){display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.mem-toggle button{flex:auto;min-height:44px;font:bold 15px/1.3 Arial;border-color:#acc6bc;scroll-margin:160px 0 16px}
+.mem-toggle button[aria-pressed=true]{background:var(--mint);color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.mem-flow{margin-bottom:0;list-style:none;padding:0;counter-reset:step}
+.mem-flow li{counter-increment:step;display:grid;grid-template-columns:38px 28% 1fr;gap:0 12px;position:relative;padding:0 0 18px;align-content:start}
+.mem-flow li:before{content:counter(step);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--green);color:white;font-weight:bold;grid-row:1/3}
+.mem-flow li:not(:last-child):after{content:'';position:absolute;top:36px;bottom:0;left:17px;border-left:2px solid #90b4b0}
+.mem-flow li:last-child{padding-bottom:0}
+.mem-flow small{grid-column:2;color:var(--green);align-self:start}
+.mem-flow strong{align-self:end}
+.mem-flow span{grid-column:3;grid-row:1/3}
+.mem-map code{font-size:.92em}
+.mem-result>div,.mem-record,.mem-end{border-radius:10px;padding:14px 16px;margin-top:12px;background:#224451}
+.mem-result>div{background:#e4efe8;color:var(--ink)}
+.mem-result>div>strong,.mem-record strong,.mem-end b,.mem-record b{display:block;margin-bottom:4px}
+.mem-map b{color:var(--mint)}
+.mem-data{background:white;border-left:4px solid var(--green);padding:10px 14px;margin:12px 0}
+.mem-data b{color:var(--green)}
+.mem-bar{display:grid;grid-template-columns:26px 1fr 74px;gap:6px;align-items:center;font:14px/1.6 monospace}
+.mem-bar i{background:linear-gradient(to right,var(--green) var(--portion),#e4efe8 var(--portion));height:10px;border-radius:4px}
+.mem-bar span:last-child{text-align:right}
+.mem-data strong{display:block;margin-top:6px}
+@media screen{
+.mem-map[data-view] .mem-result>div:not(.chosen){display:none}
+}
+@media screen and (max-width:680px){
+.mem-flow li{grid-template-columns:30px 1fr;column-gap:8px}
+.mem-flow li:before{width:28px;height:28px}
+.mem-flow li:not(:last-child):after{top:28px;left:13px}
+.mem-flow span{grid-area:3/2;margin-top:6px}
+.mem-data{padding:10px}
+.mem-toggle button{padding:8px}
+}
+@media print{
+.mem-toggle:not([hidden]){display:none}
+#memory .mem-map{font-size:10pt;break-inside:avoid}
+.mem-flow li,.mem-result>div,.mem-end{break-inside:avoid}
+.mem-record,.mem-result>div,.mem-end{padding:8px}
+.mem-data{padding:4px 10px;margin:4px 0}
+.mem-bar{font-size:8pt;line-height:1.2}
+}
+.mem-result>div:last-child .mem-bar i{background:none;border-bottom:1px dashed #69837b;height:1px}
+@media print{
+#memory .mem-map{line-height:1.28;padding-bottom:10px}
+.mem-map figcaption{padding:9px 0}
+.mem-map b{font-size:9pt;line-height:1.2}
+.mem-result>div,.mem-record,.mem-end{margin-top:7px}
+.mem-data strong{margin-top:2px}
+.mem-bar{line-height:1.1}
+}
 #privacy figure{width:100%;max-width:none;margin:24px 0;break-inside:avoid;font:16px/1.45 Arial,sans-serif}
 #hybrid{scroll-margin-top:155px;font-size:clamp(30px,3vw,40px)}
 #hybrid a{color:var(--green)}
@@ -516,7 +569,7 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <details><summary>English transcript</summary><p>Two in the morning. Kafka is in trouble. Where do you start? And what about your sensitive data? Meet Kafka SRE. A pre-trained AI assistant with specialized skills for Kafka, Kubernetes and GitOps. Running locally, on your terms. It understands how your infrastructure works together. By the time you open your laptop, the investigation is already waiting. A likely root cause. A proposed solution. A risk assessment. You make the decision. Now imagine that expertise watching over your infrastructure, twenty-four seven. Before the pager even rings.</p></details>
 </div></div>
 <div class="reading">
-<aside><a href="#start">Dashboard</a><a href="#first-run">Get started</a><a href="#daily">On shift</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="#lag">Lag exercise</a><a href="#architecture">Architecture</a><a href="#safety">Safety</a><a href="#evaluation">Evaluation</a><a href="#docs">Documentation</a><a href="#releases">Releases</a></aside>
+<aside><a href="#start">Dashboard</a><a href="#first-run">Get started</a><a href="#daily">On shift</a><a href="#memory">Memory</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="#lag">Lag exercise</a><a href="#architecture">Architecture</a><a href="#safety">Safety</a><a href="#evaluation">Evaluation</a><a href="#docs">Documentation</a><a href="#releases">Releases</a></aside>
 <article>
 <section id="start"><b>01 / SRE Dashboard · v0.3.0 · Local demo</b>
 <h2>One outage, two findings</h2>
@@ -609,7 +662,7 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <pre><code>node src/cli.mjs health --cluster demo --config config/clusters.json --no-llm --deliver local</code></pre>
 <p>Save the report path and rollout revision. Record any unavailable checks as unknown. Leave extra probes and delivery destinations unconfigured. For the dashboard, restart it with <code>--config config/clusters.json</code> and confirm the target. Select ↻ on the demo card to run a health check.</p>
 <h3>After rollout</h3>
-<p>Repeat the same command. Compare Ready conditions, pod identities, restart counts and new warnings against the earlier report. A new pod starts a new counter. Check the same interval in Grafana for lag and end-to-end latency. Record the two report paths, what changed and the next check with an owner in your local journal.</p>
+<p>Repeat the same command. Compare Ready conditions, pod identities, restart counts and new warnings against the earlier report. A new pod starts a new counter. Check the same interval in Grafana for lag and end-to-end latency. Record the two report paths, what changed and the next check with an owner in your shift notes. <a href="#memory">See what the next shift can recover from memory</a>.</p>
 <h3>Ask for one useful read</h3>
 <p>Use synthetic or sanitized facts in an approved chat. Check <a href="#privacy">provider settings</a> first. A prompt gives the model context. Credentials and access controls determine what tools can do.</p>
 <pre class="prompt"><code>In a sample incident the broker is Running, Kafka is unready and the container restarted four times. Lag is reported but unmeasured. Which single read would help distinguish a stalled consumer from a burst of arrivals? Explain why and what result would change your diagnosis. List what remains unknown.</code></pre>
@@ -617,6 +670,55 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <p>A proposed one-day retention window leaves a two-day gap against a three-day replay requirement. Hold the change. Verify the effective topic settings and replay source with the owner before GitOps review.</p>
 <pre class="prompt"><code>For a synthetic delete-policy topic, review a change from retention.ms=604800000 to 86400000. We need 72 hours of replay. What can disappear, who is affected and what do we still need to know about retention.bytes, traffic and backups? Explain what reverting the setting cannot recover. Draft questions for the GitOps reviewer.</code></pre>
 <div class="citations"><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/how-to.md#open-the-local-dashboard">Dashboard checks ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/journal.md">Journal ↗</a><a href="#lag">Work through a partition example ↓</a></div></section>
+<section id="memory"><b>Harness v0.3.0 / Memory</b>
+<h2>Lag is back. Was it the export again?</h2>
+<p>Last shift, a database export took every connection the consumer needed. Now <code>orchard</code> is behind again. Before asking the owner to pause the export, check whether consumers are waiting for connections today.</p>
+<p class="source">Fictional handover · The operator reads offsets and application metrics separately. Both diagrams use fixed examples.</p>
+<figure class="mem-map">
+<figcaption>01 / What survives when you quit?</figcaption>
+<div class="mem-toggle" role="group" aria-label="Compare work directories" hidden>
+<button type="button">Normal run</button><button type="button">Temporary Sandbox</button></div>
+
+<div class="mem-result" aria-live="polite" aria-atomic="true">
+<div><strong>Normal run → files remain</strong>Return to the same working directory next shift. Steps 1 and 2 show the default triage output.<ol class="mem-flow">
+<li><strong>Run triage</strong><small>Local delivery</small><span>The Markdown report in <code>outbox/</code> separates observations from missing checks. The action in <code>memory/actions/</code> points back to it.</span></li>
+<li><strong>Trace the check</strong><small>Same correlation ID</small><span>Follow the action’s <code>correlation_id</code> to the audit row in <code>outbox/audit/</code>. It records a request hash and structured fields. A report entry alone cannot establish approval. By default, the CLI also saves traces in <code>memory/traces/</code>.</span></li>
+<li><strong>Hand over</strong><small>Operator step</small><span>Run <code>journal</code> for a daily summary in <code>outbox/journal/</code>. Scheduled generation needs configuration. Inspect linked events with <code>journal timeline</code>. Record why the team limited export concurrency with <code>memory decision</code>.</span></li>
+<li><strong>Confirm the cause</strong><small>Human judgment</small><span>After checking recovery, use <code>memory incident record</code> to save the cause and verified checks in <code>memory/incidents/</code>. A report alone creates no confirmed incident.</span></li>
+</ol></div>
+<div><strong>Temporary Sandbox → scratch files removed</strong>Follow the same alert through an offline rehearsal.
+<ol class="mem-flow">
+<li><strong>Read a sample</strong><small>Isolated command</small><span>Use synthetic observations with <code>--offline</code> and <code>--no-llm</code>. The launcher excludes your kubeconfig.</span></li>
+<li><strong>Inspect the report</strong><small>Temporary directory</small><span>Read the terminal output. The report, memory and state belong to this rehearsal. External delivery is blocked.</span></li>
+<li><strong>Exit normally</strong><small>Default cleanup</small><span>The launcher removes the temporary directory. A supplied <code>--workdir</code> or <code>--keep-workdir</code> retains files. Protect any copies you made separately.</span></li>
+</ol></div>
+</div></figure>
+<p><strong>Protect the working directory.</strong> Restrict access to reports, memory, <code>.state/</code> and backups. Remove secrets before collection. Scrubbing can miss them. Chat can send pasted history or tool output to its provider. Hosted summaries and configured delivery can also carry incident details. <a href="#privacy">Check each route</a>.</p>
+<figure class="mem-map">
+<figcaption>02 / Which read comes next?</figcaption>
+<div class="mem-record"><b>Last shift · fictional record for comparison</b><strong>demo / inc_042 · orchard lag</strong>Export exhausted the database pool. After the owner reduced concurrency, lag fell and delivery met target.</div>
+<div class="mem-toggle" role="group" aria-label="Compare the previous incident with current readings" hidden>
+<button type="button">Similar signs</button><button type="button">Conflicting signs</button><button type="button">No match</button></div>
+<div class="mem-result" aria-live="polite" aria-atomic="true">
+<div><strong>1 · The old clue fits</strong>
+<div class="mem-data"><b>2 / Five minutes · lag 600 → 2,400</b><div>Lag growth by partition · offsets</div><div class="mem-bar"><span>P0</span><i aria-hidden="true" style="--portion:25%"></i><span>+450</span></div><div class="mem-bar"><span>P1</span><i aria-hidden="true" style="--portion:25%"></i><span>+450</span></div><div class="mem-bar"><span>P2</span><i aria-hidden="true" style="--portion:25%"></i><span>+450</span></div><div class="mem-bar"><span>P3</span><i aria-hidden="true" style="--portion:25%"></i><span>+450</span></div><strong>Pool wait p95 2 s</strong></div>
+<strong>3 · Inspect connection owners</strong>Compare active database sessions with the export schedule. Broad lag growth and long waits suggest a slow sink. Another client could be holding the connections.</div>
+<div><strong>1 · The old clue conflicts</strong>
+<div class="mem-data"><b>2 / Five minutes · lag 600 → 2,400</b><div>Lag growth by partition · offsets</div><div class="mem-bar"><span>P0</span><i aria-hidden="true" style="--portion:0%"></i><span>0</span></div><div class="mem-bar"><span>P1</span><i aria-hidden="true" style="--portion:0%"></i><span>0</span></div><div class="mem-bar"><span>P2</span><i aria-hidden="true" style="--portion:0%"></i><span>0</span></div><div class="mem-bar"><span>P3</span><i aria-hidden="true" style="--portion:100%"></i><span>+1,800</span></div><strong>Pool wait p95 4 ms</strong></div>
+<strong>3 · Check partition 3</strong>Compare arrivals and committed offsets with its peers. Look for a traffic spike or key skew. Flat commits at normal input point toward its assigned consumer.</div>
+<div><strong>1 · Suppose this shift finds no match</strong>
+<div class="mem-data"><b>2 / Five minutes · lag 600 → 2,400</b><div>Lag growth by partition · offsets</div><div class="mem-bar"><span>P0</span><i aria-hidden="true" style="--portion:0%"></i><span>unknown</span></div><div class="mem-bar"><span>P1</span><i aria-hidden="true" style="--portion:0%"></i><span>unknown</span></div><div class="mem-bar"><span>P2</span><i aria-hidden="true" style="--portion:0%"></i><span>unknown</span></div><div class="mem-bar"><span>P3</span><i aria-hidden="true" style="--portion:0%"></i><span>unknown</span></div><strong>Pool wait unknown</strong></div>
+<strong>3 · Establish the pattern</strong>Read committed and end offsets twice per partition. Find out whether one partition or the whole group is falling behind. An empty search says nothing about workload health.</div>
+</div>
+<div class="mem-end"><b>4 / Verify recovery in every case</b>Watch lag drain under normal input. Confirm downstream receipts and end-to-end latency against the workload objective with the usual competing jobs running. Record the window and the result.</div>
+</figure>
+<h3>How does a clue surface?</h3>
+<p><strong>During triage</strong>, up to three past incidents from the same environment can appear separately from observations. A finding key, resource or even a shared finding kind can match. The alert text alone won’t retrieve the export story.</p>
+<p><strong>For a keyword search</strong>, run this in the harness folder with Node’s <code>node:sqlite</code> available. It searches demo and global records through a rebuildable SQLite index. The fictional incident above is absent from a clean install.</p>
+<pre><code>node src/cli.mjs memory recall --env demo orchard</code></pre>
+<p><strong>For longer-term lessons</strong>, <code>memory dream</code> can summarize history and queue suggestions. Review candidates before applying or dismissing them. A person still supplies the cause for a new incident. This workflow trains no model and grants no permission to act. The journal flags temporary decisions due for review. Automatic decision expiry is unimplemented in v0.3.0.</p>
+<div class="citations"><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/memory-architecture.md">Memory architecture ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/journal.md">Daily journal ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/src/cli.mjs#L509-L531">Report and audit writes ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/src/incidents-memory.mjs#L376-L454">Incident matching ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/src/memory-index.mjs">Keyword search ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/src/memory-dream.mjs">Review and apply ↗</a><a href="#sandbox">Sandbox lifecycle ↓</a></div>
+</section>
 <section id="privacy"><b>Harness v0.3.0 / Privacy</b>
 <h2>What can leave your machine?</h2>
 <p>Sandbox isolates commands. Private and Hybrid control model requests. Check cluster access, report delivery and chat settings separately. For example, a chat tool can send the full session to its own provider.</p>
@@ -734,7 +836,7 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <p>Use <code>--no-llm</code> and local delivery as in the <a href="#daily">shift check</a>. Already running Ollama or oMLX?</p>
 <p>Adapt the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/config/llm.single-local.example.json">single-local example</a> as <code>config/llm.json</code>. Keep <code>mode</code> set to <code>single</code>. Set <code>default</code> to <code>ollama</code> or <code>omlx</code> and enter the installed model ID in that entry. Verify the server runs locally without forwarding. For Ollama the example uses <code>http://127.0.0.1:11434/v1</code>. Follow the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/how-to.md#use-the-local-summarizer">summarizer setup</a>. To try it on the sample, replace <code>--no-llm</code> with <code>--llm ollama</code> or <code>--llm omlx</code>. Compare the summary with Observed and Not checked. Single can also select a hosted model. If the sole local provider fails, there is no hosted fallback.</p>
 <h3>Check the other routes</h3>
-<p>For option scoring, a <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/verifier.md">private session</a> refuses remote scoring. Cluster reads contact your configured services. Keep reports, local memory and traces protected. Leave Slack, Teams and email unconfigured, use local delivery for schedules and alerts, and review bundles before sharing. Pi has its own provider and can send the entire session, including tool output. <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/pi.md#two-model-lists-on-purpose">Pi settings ↗</a> · <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/memory-architecture.md">Local records ↗</a></p>
+<p>For option scoring, a <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/verifier.md">private session</a> refuses remote scoring. Cluster reads contact your configured services. Restrict access to <a href="#memory">saved reports, memory and traces</a>. Leave Slack, Teams and email unconfigured, use local delivery for schedules and alerts, and review bundles before sharing. Pi has its own provider and can send the entire session, including tool output. <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/pi.md#two-model-lists-on-purpose">Pi settings ↗</a> · <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/memory-architecture.md">Local records ↗</a></p>
 <p>Setup can download software and models. The release list is included in this paper and works offline.</p></section>
 <section id="install"><b>Install / Stable releases</b>
 <h2>Kafka SRE Assistant</h2>
@@ -837,7 +939,7 @@ Save the tested limit and observation window. No offset reset or verifier call w
 <p>Pi and Claude Code use hooks. OpenCode uses a read-only launcher with command shims. Direct paths, other clients and reply text can bypass that boundary. Scripts can conceal effects from classification. The basic triage reads and standalone gate command do not invoke the verifier.</p>
 <p>Only a clean verification pass can preserve an existing allow or prompt decision on covered commands. Stop on repair, escalation, refusal or service failure. Check the loopback service, pinned versions and evidence freshness. Review a corrected proposal again before proceeding.</p>
 <h3>What persists</h3>
-<p>Daily journals, decisions and action records support follow-up. Link an action to its audit entry and the workload outcome. Review lessons from offline consolidation before reuse. Restrict access to saved reports and review what leaves the machine through remote inference or optional delivery. Remove secrets before collection. Shell substitutions can evade preview-model log masking.</p>
+<p>A <a href="#memory">past incident</a> can guide the next read. An earlier approval applies only to its original action. Remove secrets before collection. Shell substitutions can evade preview-model log masking.</p>
 <div class="citations"><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/drift.md">Gate limits ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/opencode.md">Launcher ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/memory-architecture.md">Memory ↗</a> <a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/README.md">Model limitations ↗</a></div></section>
 <section id="evaluation"><b>07 / Evaluation</b><h2>What the tests establish</h2>
 <p>The v0.3.0 safety guide reports zero bypasses across 2,118 checks on 93 forbidden cases. That result applies to a fixed corpus. A new wrapper, configuration or credential scope needs its own evaluation.</p>
@@ -1113,5 +1215,21 @@ if(location.protocol==='https:' && navigator.onLine){
  choose(0)
  diagram.dataset.ready = ''
  group.hidden = false
+}
+
+for (const diagram of document.querySelectorAll('.mem-map')) {
+  const group = diagram.querySelector('.mem-toggle')
+  const buttons = group.querySelectorAll('button')
+  const panels = diagram.querySelector('.mem-result').children
+  function select(index) {
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index))
+      panels[i].classList.toggle('chosen', i === index)
+    })
+    diagram.dataset.view = index
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => select(i)))
+  select(0)
+  group.hidden = false
 }
 </script></body></html>
