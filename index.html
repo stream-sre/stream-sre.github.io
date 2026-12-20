@@ -384,6 +384,58 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 #privacy{break-before:page}
 .trail span{padding:0}
 }
+
+#sandbox{scroll-margin-top:155px;font-size:clamp(30px,3vw,40px)}
+#sandbox a{color:var(--green)}
+.cases:not([hidden]),.trace,.ports{display:grid;gap:12px;padding:18px}
+.cases:not([hidden]){grid-template-columns:repeat(3,1fr)}
+.cases button{font-weight:bold;min-height:44px;border-color:#90b4b0}
+.cases button[aria-pressed=true]{color:var(--ink);background:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.cases button:focus-visible{outline:3px solid white;outline-offset:3px}
+.verdict{background:#e4efe8;color:var(--ink);padding:14px 18px}
+.verdict div+div{margin-top:8px}
+.trace{grid-template-columns:1fr 22% 1.65fr;align-items:center}
+.inputs,.cell{padding:16px;border:1px solid #90b4b0;border-radius:10px;overflow-wrap:anywhere}
+.trace strong,.ports b{display:block}
+.inputs strong,.cell strong{margin-top:8px}
+.cell{border:2px dashed var(--mint);background:#224451}
+.cell strong{background:var(--ink);padding:9px;border-radius:6px}
+.cell span{display:block;margin-top:8px}
+.gate{text-align:center}
+.gate strong{color:var(--mint);font-size:18px;border-top:2px solid;padding-top:6px}
+.ports{border-top:1px solid #496571;grid-template-columns:repeat(4,1fr)}
+.rehearsal code{font-size:.94em;white-space:nowrap}
+.trace .stop,.ports .host{display:none}
+@media screen{
+.rehearsal[data-mode] .verdict div{margin:0}
+.rehearsal[data-mode=offline] :is(.host,.stop),
+.rehearsal[data-mode=host] :is(.offline,.stop),
+.rehearsal[data-mode=stop] :is(.offline,.host,.pass){display:none}
+.rehearsal[data-mode=host] .ports .host{display:inline}
+.rehearsal[data-mode=stop] .stop{display:block}
+.rehearsal[data-mode=stop] .cell{background:transparent;border-style:dotted}
+}
+@media screen and (max-width:820px){
+.ports,.cases:not([hidden]){grid-template-columns:1fr 1fr}
+.cases button:last-child{grid-column:1/-1}
+.trace{grid-template-columns:1fr}
+.gate strong{border:0;padding:0;margin:0}
+.gate .pass{font-size:0}
+.gate .pass:after{content:"Read files ↓";font-size:18px}
+}
+@media screen and (max-width:520px){
+.cases:not([hidden]),.trace,.ports{padding:12px;gap:8px}
+.cases button{padding:6px}
+.ports{grid-template-columns:1fr}
+.ports b{display:inline;margin-right:8px}
+}
+@media print{
+.cases:not([hidden]){display:none}
+.trace,.ports{padding:8px;gap:6px}
+.inputs,.cell{padding:8px}
+}
+.baseline{padding:12px 18px 0;color:var(--mint);font-weight:bold}
+@media screen{.rehearsal[data-mode] .baseline{display:none}}
 </style></head>
 <body id="top">
 <header><div class="rail">
@@ -508,7 +560,7 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <p>Sandbox controls where a command runs. Choose the model route separately. You can rehearse in a sandbox with the model off.</p>
 <figure class="routes">
 <figcaption>01 / Where does the work happen?</figcaption>
-<div><strong>Sandbox</strong><span>Sample incident</span><i>→</i><span>Isolated run<br>Network off by default</span></div>
+<div><strong><a href="#sandbox">Sandbox</a></strong><span>Sample incident</span><i>→</i><span>Isolated run<br>Network off by default</span></div>
 <div><strong>Private</strong><span>Local facts</span><i>→</i><span>Local model or no model</span></div>
 <div><strong><a href="#hybrid">Hybrid</a></strong><span>Caller’s flag</span><i>→</i><span>Private → local only<br>Ordinary → hosted first</span></div>
 </figure>
@@ -542,16 +594,48 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <p>The harness tries the local model after a connection failure, a timeout or HTTP 429, 500, 502, 503 or 504. Other HTTP errors, refusals and programming errors do not trigger fallback.</p>
 <p>In <code>config/llm.json</code>, set <code>mode</code> to <code>hybrid</code>. Name a loopback model under <code>local</code> and a hosted model under <code>remote</code>. Set <code>allowRemote</code> to <code>true</code> on the hosted entry. Verify the local server does not forward requests.</p>
 <div class="citations"><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/config/llm.hybrid.example.json">Hybrid example ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/pi.md#one-place-or-both">Routing rules ↗</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/src/llm.mjs">Summary code ↗</a></div>
-<h3>Rehearse or keep inference local</h3>
-<div class="paths">
-<div><h3>Sandbox</h3><b>Rehearse with sample data</b>
-<p>Try a bundled incident in a temporary read-only environment. Networking defaults to <code>none</code>, delivery is blocked and <code>--offline</code> excludes your kubeconfig. If the isolation backend is unavailable, the command stops.</p>
-<pre><code>node src/cli.mjs sandbox run --offline -- triage --file incidents/example-lag.json --config config/clusters.example.json --no-llm</code></pre>
-<p>The work directory normally disappears on exit. Supplying or keeping a directory retains files. Granting host networking changes what can leave. <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/sandbox.md">Sandbox limits ↗</a></p></div>
-<div><h3>Private</h3><b>Keep a report on this machine</b>
-<p>Use <code>--no-llm</code> and local delivery as in the <a href="#daily">shift check</a>. Already running Ollama or oMLX?</p>
-<p>Adapt the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/config/llm.single-local.example.json">single-local example</a> as <code>config/llm.json</code>. Keep <code>mode</code> set to <code>single</code>. Set <code>default</code> to <code>ollama</code> or <code>omlx</code> and enter the installed model ID in that entry. Verify the server runs locally without forwarding. For Ollama the example uses <code>http://127.0.0.1:11434/v1</code>. Follow the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/how-to.md#use-the-local-summarizer">summarizer setup</a>. To try it on the sample, replace <code>--no-llm</code> with <code>--llm ollama</code> or <code>--llm omlx</code>. Compare the summary with Observed and Not checked. Single can also select a hosted model. If the sole local provider fails, there is no hosted fallback.</p></div>
+<h3 id="sandbox" tabindex="-1"><a href="#sandbox">Sandbox</a> · Trace a rehearsal</h3>
+<p>Sandbox controls where triage runs. Private controls model routing. Compare the same fictional orders-group incident below. This diagram runs no commands and makes no connections.</p>
+<figure class="rehearsal">
+<figcaption>03 / Consumer lag · isolation boundary</figcaption>
+<div class="cases" role="group" aria-label="Rehearsal scenario" hidden>
+<button data-case="offline">Offline rehearsal</button>
+<button data-case="host">Host network</button>
+<button data-case="stop">Backend unavailable</button>
 </div>
+<div class="verdict" aria-live="polite" aria-atomic="true">
+<div class="offline"><strong>Offline rehearsal.</strong> Triage reads the sample and writes a local report. The default network setting blocks outbound connections.</div>
+<div class="host"><strong>Host network.</strong> With <code>--network host</code>, the backend no longer filters destinations. Data could leave. The same sample still produces a local report with no kubeconfig, model or external delivery.</div>
+<div class="stop"><strong>Backend unavailable.</strong> If no backend is available, the launcher exits before creating the work directory. It never retries triage outside isolation.</div>
+</div>
+<div class="baseline">Offline rehearsal ↓</div>
+<div class="trace">
+<div class="inputs"><b>Host / bundled files</b><strong>Consumer lag</strong>example-lag.json<strong>Cluster settings</strong>clusters.example.json</div>
+<div class="gate"><span>Backend check</span><strong class="pass">Read files →</strong><strong class="stop">✕ Refused</strong></div>
+<div class="cell">
+<div class="pass">
+<b>Isolated rehearsal</b>
+<strong>Triage · read-only cluster trust</strong>
+<span>↓ Write to temporary outbox</span>
+<strong>Local Markdown report</strong>
+</div>
+<div class="stop"><b>No isolated process</b><strong>Triage never starts</strong>No report or scratch files</div>
+</div>
+</div>
+<div class="ports pass">
+<div><b>Network</b><span class="offline">✕ Blocked by default</span><span class="host">↗ Host access allowed</span></div>
+<div><b>Kubeconfig</b>✕ Excluded by <code>--offline</code></div>
+<div><b>Model</b>✕ Off with <code>--no-llm</code></div>
+<div><b>Delivery</b>✕ Slack, Teams and email refused</div>
+</div>
+</figure>
+<h3>Try the offline rehearsal</h3>
+<p>Use the bundled example in a fresh checkout. The sandbox can read the repository. The command sets <code>KUBECONFIG</code> to <code>/dev/null</code> via <code>--offline</code>. Network isolation comes from the separate default of <code>none</code>.</p>
+<pre><code>node src/cli.mjs sandbox run --offline -- triage --file incidents/example-lag.json --config config/clusters.example.json --no-llm</code></pre>
+<p>Read the report in the terminal. On normal exit the launcher removes the temporary directory, including the outbox, launch audit, memory and state. Using <code>--keep-workdir</code> or supplying a <code>--workdir</code> retains those files. <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/sandbox.md">Sandbox limits ↗</a></p>
+<h3>Private · Keep a report on this machine</h3>
+<p>Use <code>--no-llm</code> and local delivery as in the <a href="#daily">shift check</a>. Already running Ollama or oMLX?</p>
+<p>Adapt the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/config/llm.single-local.example.json">single-local example</a> as <code>config/llm.json</code>. Keep <code>mode</code> set to <code>single</code>. Set <code>default</code> to <code>ollama</code> or <code>omlx</code> and enter the installed model ID in that entry. Verify the server runs locally without forwarding. For Ollama the example uses <code>http://127.0.0.1:11434/v1</code>. Follow the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/how-to.md#use-the-local-summarizer">summarizer setup</a>. To try it on the sample, replace <code>--no-llm</code> with <code>--llm ollama</code> or <code>--llm omlx</code>. Compare the summary with Observed and Not checked. Single can also select a hosted model. If the sole local provider fails, there is no hosted fallback.</p>
 <h3>Check the other routes</h3>
 <p>For option scoring, a <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/verifier.md">private session</a> refuses remote scoring. Cluster reads contact your configured services. Keep reports, local memory and traces protected. Leave Slack, Teams and email unconfigured, use local delivery for schedules and alerts, and review bundles before sharing. Pi has its own provider and can send the entire session, including tool output. <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/pi.md#two-model-lists-on-purpose">Pi settings ↗</a> · <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/memory-architecture.md">Local records ↗</a></p>
 <p>Setup can download software and models. This paper separately checks public GitHub releases when opened online. Open a saved HTML copy offline to use its embedded snapshot.</p></section>
@@ -616,31 +700,31 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <div class="timeline" hidden role="group" aria-label="Investigation stage"></div>
 <div class="findings" aria-live="polite" aria-atomic="true">
 <div data-link="Compare rates">
-<strong>09:00 · Partial report</strong>
+<strong>Step 1 · Partial report</strong>
 <h4>12,000 offsets behind</h4>
 One partition accounts for 10,000. Yesterday’s traffic split looks similar. Broker metrics are 15 minutes old and database timings are missing.
 <div>Stop at unknown</div>
 Report the skew. Request fresh fetch latency, replica health and pool waits before assigning a cause.</div>
 <div data-link="Refresh evidence">
-<strong>09:05 · Test a theory</strong>
+<strong>Step 2 · Test a theory</strong>
 <h4>30,000 offsets behind</h4>
 Observed growth is 60 offsets/s. The hot partition receives 110 records/s and completes 50. Membership is stable with no matching rebalance.
 <div>Possible model hypothesis</div>
 A slow sink could limit completions. Measure connection waits to test that idea. Adding consumers cannot split this partition.</div>
 <div data-link="Measure impact">
-<strong>09:10 · Owner decision</strong>
+<strong>Step 3 · Owner decision</strong>
 <h4>48,000 offsets behind</h4>
 Fresh reads show normal broker fetch latency and healthy replicas. A competing export has exhausted the database pool.
 <div>Proposal → human decision</div>
 The operator suggests pausing the export. The application owner chooses to pause the export and watches waits. If they persist, check locks and slow queries.</div>
 <div data-link="Restore load">
-<strong>09:20 · Check delivery</strong>
+<strong>Step 4 · Check delivery</strong>
 <h4>3,000 offsets behind</h4>
 185 completions/s against 110 arrivals/s drain 45,000 offsets in ten minutes.
 <div>Check the workload</div>
 Match receipts to completed work, check the oldest order’s age and look for duplicate writes. Falling lag alone cannot prove delivery.</div>
 <div>
-<strong>09:30 · Confirm stability</strong>
+<strong>Step 5 · Confirm stability</strong>
 <h4>Lag holds near 3,000</h4>
 The owner restarts the export at lower concurrency. Pool waits stay low and delivery latency meets the workload objective.
 <div>Close the observation window</div>
@@ -1117,5 +1201,18 @@ if(location.protocol==='https:' && navigator.onLine){
  options.forEach((option,i)=>option.addEventListener('click',()=>showRoute(i)))
  showRoute(1)
  choices.hidden=false
+}
+
+{
+ const diagram = document.querySelector('.rehearsal')
+ const group = diagram.querySelector('.cases')
+ const buttons = group.querySelectorAll('button')
+ function selectCase(button) {
+  diagram.dataset.mode = button.dataset.case
+  for (const option of buttons) option.setAttribute('aria-pressed', String(option === button))
+ }
+ for (const button of buttons) button.addEventListener('click', () => selectCase(button))
+ selectCase(buttons[0])
+ group.hidden = false
 }
 </script></body></html>
