@@ -398,6 +398,37 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 }
 
 #custom-llm,#assistant-endpoint{scroll-margin-top:155px}
+
+#guardrails,#safety,#triage{scroll-margin-top:155px}
+.rb-index,.rb-pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 24px}
+.rb-index a,.rb-pair span{padding:16px;background:#e4efe8;border-top:3px solid var(--green);font:bold 17px/1.35 Arial}
+.rb-index b,.rb-pair strong{display:block;margin-bottom:8px}
+.rb-pair{grid-template-columns:1fr 1fr}
+.rb-pair span{font-weight:400}
+.rb-pair span+span{background:#fff0d9;border-color:#985209}
+.rb pre{margin:0 0 22px}
+.rb h2{font-size:clamp(29px,3.4vw,47px)}
+@media screen and (max-width:760px), screen and (min-width:901px) and (max-width:1040px){
+.rb-index,.rb-pair{grid-template-columns:1fr}
+.rb-index a{padding:12px}
+.rb-index b{margin-bottom:3px}
+}
+@media print{
+.rb,#runbooks{break-before:page}
+#runbooks,#lag{padding:7pt 0}
+#runbooks h2,#lag h2{font-size:21pt;margin:6pt 0}
+#lag dd,#lag p{font-size:10.5pt;line-height:1.28;margin-bottom:6pt}
+#lag dl,.rb-index{margin:6pt 0}
+#lag .citations{font-size:9pt}
+.rb h2{font-size:22pt;margin:6pt 0 10pt}
+.rb p,.rb dd,#runbooks p{font-size:11pt;line-height:1.32;margin-bottom:8pt}
+.rb dl{margin:6pt 0}
+.rb pre{padding:6pt;margin-bottom:6pt}
+.rb code{font-size:9pt;line-height:1.25}
+.rb-index a,.rb-pair span{font-size:10pt;padding:7pt}
+.rb-index,.rb-pair{break-inside:avoid}
+.rb .citations{font-size:9pt}
+}
 #privacy figure{width:100%;max-width:none;margin:24px 0;break-inside:avoid;font:16px/1.45 Arial,sans-serif}
 #hybrid{scroll-margin-top:155px;font-size:clamp(30px,3vw,40px)}
 #hybrid a{color:var(--green)}
@@ -571,7 +602,7 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <details><summary>English transcript</summary><p>Two in the morning. Kafka is in trouble. Where do you start? And what about your sensitive data? Meet Kafka SRE. A pre-trained AI assistant with specialized skills for Kafka, Kubernetes and GitOps. Running locally, on your terms. It understands how your infrastructure works together. By the time you open your laptop, the investigation is already waiting. A likely root cause. A proposed solution. A risk assessment. You make the decision. Now imagine that expertise watching over your infrastructure, twenty-four seven. Before the pager even rings.</p></details>
 </div></div>
 <div class="reading">
-<aside><a href="#start">Dashboard</a><a href="#first-run">Get started</a><a href="#daily">On shift</a><a href="#memory">Memory</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="#lag">Runbook example</a><a href="#architecture">Architecture</a><a href="#safety">Safety</a><a href="#evaluation">Evaluation</a><a href="#docs">Documentation</a><a href="#releases">Releases</a></aside>
+<aside><a href="#start">Dashboard</a><a href="#first-run">Get started</a><a href="#daily">On shift</a><a href="#memory">Memory</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="#runbooks">Runbooks</a><a href="#architecture">Architecture</a><a href="#guardrails">Guardrails</a><a href="#evaluation">Evaluation</a><a href="#docs">Documentation</a><a href="#releases">Releases</a></aside>
 <article>
 <section id="start"><b>01 / SRE Dashboard · v0.3.0 · Local demo</b>
 <h2>One outage, two findings</h2>
@@ -626,6 +657,7 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 - Kafka demo version 4.0.0, Ready=False (NotReady): Under-replicated partitions
 - Pod demo-broker-0 phase Running, not ready: kafka CrashLoopBackOff restarts 4
 - Warning Unhealthy on demo-broker-0: Readiness probe failed</code></pre>
+<p>Follow either finding in the <a href="#runbooks">runbooks</a>. The <a href="#under-replicated">under-replication warning</a> and the <a href="#crashloop">broker restart loop</a> appear together in this fixture. It gives no evidence that one caused the other.</p>
 <p><strong>Four restarts make previous logs worth checking.</strong> In a real case, inspect the last exit reason and the preceding log lines. The alert says lag is climbing. Under <strong>Not checked</strong> the report says “Consumer lag was not read.”</p>
 <p>Compare two fresh samples of committed and end offsets for each partition in Grafana or describe the group twice with an authorized Kafka client. If commits keep pace with arrivals, check the alert window. If one partition falls behind, follow its consumer and downstream writes before proposing a broker restart.</p>
 <h3 id="local">Open the dashboard</h3>
@@ -646,7 +678,7 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <a href="https://www.youtube.com/watch?v=xaptitWYkhk&amp;t=198s">3:18 Model mode</a>
 <a href="https://www.youtube.com/watch?v=xaptitWYkhk&amp;t=341s">5:41 Dashboard</a>
 <a href="https://www.youtube.com/watch?v=xaptitWYkhk&amp;t=438s">7:18 Troubleshooting</a></div>
-<p>The video simplifies model routing and trust levels. Review <a href="#privacy">what leaves your machine</a> and <a href="#safety">which actions need approval</a>.</p>
+<p>The video simplifies model routing and trust levels. Review <a href="#privacy">what leaves your machine</a> and <a href="#guardrails">which actions need approval</a>.</p>
 </div></section>
 <section id="daily"><b>03 / On shift</b><h2>What changed since the last deploy?</h2>
 <h3>Before rollout</h3>
@@ -859,7 +891,14 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <p>The launcher checks local assets offline, then connects to your server for the model check and chat. Configure cluster access and the harness model separately.</p>
 <h3>Dashboard with Pi</h3>
 <p>The <a href="#local">v0.3.0 harness ZIP</a> includes <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/scripts/start.sh">scripts/start.sh</a>. It can install missing Node.js (22.19+ for Pi) and Pi via Homebrew and npm, then starts the dashboard and Pi web. It leaves the model runtime to you.</p></section>
-<section id="lag"><b>04 / Runbook example</b><h2>Why is one partition late?</h2>
+<section id="runbooks"><b>04 / On call</b><h2>Runbooks</h2>
+<div class="rb-index">
+<a href="#lag"><b>01 / Consumer lag</b>One partition falls behind</a>
+<a href="#under-replicated"><b>02 / Replication</b>Under-replicated partitions</a>
+<a href="#crashloop"><b>03 / Broker</b>CrashLoopBackOff</a>
+</div>
+<p>These stories use invented measurements, separate from the <a href="#incident">single-broker lab</a>. The <a href="#triage">bundled incident</a> runs offline. The reads below require an authorized operator with read-only access to the intended cluster. Keep output local and redact sensitive details before escalation.</p></section>
+<section id="lag"><b>04.1 / Consumer lag</b><h2>Why is one partition late?</h2>
 <p>This synthetic exercise assumes one offset per record and commits after successful processing. Lag measures the distance from a group’s committed position to the partition end. Check that the application actually completes its work before treating commits as a recovery signal.</p>
 <dl>
 <dt>09:00 · Locate the skew</dt><dd>A group is 12,000 offsets behind. A single partition accounts for 10,000. Yesterday’s traffic split looks similar. Broker metrics are 15 minutes old and database timings are missing. Neither source can rule out a failure.</dd>
@@ -870,6 +909,50 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 </dl>
 <p>Rewinding offsets can duplicate side effects. Skipping ahead can silently omit work that becomes unrecoverable after retention expires. Both require a fresh human decision, captured partition positions and a reconciliation plan. Neither addresses the database bottleneck.</p>
 <div class="citations"><a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/consumer-lag.md">Kafka Exporter runbook ↗</a> <a href="#lag-flow">Trace this incident ↓</a> <a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kafka/consumer-group-position.md">Group positions ↗</a></div></section>
+<section id="under-replicated" class="rb"><b>04.2 / Runbooks</b>
+<h2>Under-replicated partitions</h2>
+<p>At 10:00 the harness shows a Kafka Ready condition reporting under-replication. The fixture gives no count of in-sync replicas (ISR). In this example the orders team still sees successful deliveries. Check producer errors, retries and delivery latency now. Escalate any client impact. How much margin remains?</p>
+<dl>
+<dt>1 · Find the affected partition</dt>
+<dd>Check the alert time and cluster. If any partition lacks a leader, treat it as unavailable and escalate immediately. Compare fresh under-replicated, below-minimum and offline partition counts across brokers. For the affected topic, set <code>BOOTSTRAP</code> to the verified broker address and <code>CLIENT_CONFIG</code> to the path of a protected read-only client properties file.</dd>
+</dl>
+<pre><code>bin/kafka-topics.sh --describe --topic orders \
+  --bootstrap-server "$BOOTSTRAP" \
+  --command-config "$CLIENT_CONFIG"</code></pre>
+<dl>
+<dt>2 · Check the leader and the write threshold</dt>
+<dd>Partition 7 lists replicas 3, 4 and 5, with broker 3 leading. Confirm the effective <code>min.insync.replicas</code> from the topic override or broker default. Here the replication factor is 3, the minimum is 2 and producers use <code>acks=all</code>.</dd>
+<dd class="rb-pair"><span><strong>2 in sync · 3 and 4</strong>Writes can succeed if both acknowledge. Losing one more puts the partition below minimum.</span><span><strong>1 in sync · 3 only</strong>A leader remains, but writes with <code>acks=all</code> fail. Page the Kafka and producer owners now.</span></dd>
+<dt>3 · Follow the missing replica</dt>
+<dd>Map the missing broker ID to its Strimzi node pool and pod. Check the deployment timeline for a roll or reassignment. Sample follower fetch lag twice, a minute apart, alongside disk and network errors.</dd>
+<dd>At 10:01 broker 5 is back after a roll. Its gap falls from 800 to 90 offsets by 10:02. Watch for it to rejoin the ISR. If the gap grows, telemetry is stale or the alert disagrees with the topic view, recheck scope and timestamps with the Kafka owner. Do not lower the minimum, weaken acknowledgements or restart brokers.</dd>
+<dt>4 · Verify under traffic</dt>
+<dd>For 15 minutes under normal load require a stable leader, all three replicas in sync, no affected partitions below minimum or offline, and no new replication errors. Match acknowledged orders to downstream receipts and check p95 delivery latency against the service objective.</dd>
+</dl>
+<div class="citations"><a href="https://kafka.apache.org/40/getting-started/quickstart/">Describe a topic ↗</a><a href="https://kafka.apache.org/40/operations/monitoring/">Replica metrics ↗</a><a href="https://kafka.apache.org/40/generated/topic_config.html#topicconfigs_min.insync.replicas">Minimum ISR ↗</a><a href="#runbooks">All runbooks ↑</a></div></section>
+<section id="crashloop" class="rb"><b>04.3 / Runbooks</b>
+<h2>Broker CrashLoopBackOff</h2>
+<p>At 11:00 the engineer sees the same clues as the fixture. The pod is Running, the <code>kafka</code> container has restarted four times and a readiness probe failed. CrashLoopBackOff means Kubernetes is delaying another restart. The cause is still open.</p>
+<dl>
+<dt>1 · Identify the exact container</dt>
+<dd>Set <code>CTX</code> and <code>NS</code> to the verified context and namespace. Substitute the confirmed pod name throughout. Check the pod UID and start time. In the pod description find <code>kafka</code>, check its current state, restart count and Last State, then note the previous termination reason, exit code and finish time. A replacement pod can reuse the name.</dd>
+</dl>
+<pre><code>kubectl --context "${CTX:?}" -n "${NS:?}" get pod demo-broker-0 \
+  -o jsonpath='{.metadata.uid}{"\n"}'
+kubectl --context "${CTX:?}" -n "${NS:?}" describe pod demo-broker-0
+kubectl --context "${CTX:?}" -n "${NS:?}" events --for pod/demo-broker-0
+kubectl --context "${CTX:?}" -n "${NS:?}" logs demo-broker-0 \
+  -c kafka --previous --timestamps --tail=80 --limit-bytes=16384</code></pre>
+<dl>
+<dt>2 · Match the exit to the events</dt>
+<dd>Keep previous logs local. They can contain secrets and the bounded excerpt can omit the failure. In this illustrative case the last exit is <code>OOMKilled</code> at 10:59. Compare container memory, limits and node pressure at that time with the platform owner. Exit code 137 alone cannot establish the cause.</dd>
+<dd>A failed readiness check marks the pod unready. It does not restart the container. If events instead show a startup or liveness probe reaching its failure threshold and a matching kill, check probe settings and startup duration.</dd>
+<dt>3 · Decide where to stop</dt>
+<dd>Compare the last healthy GitOps revision with recent image, resource and probe changes. Check Kafka and KafkaNodePool status and Strimzi restart events for a planned roll. If records conflict, logs are missing or the UID changed, ask the platform owner for retained evidence. Escalate repeated exits or client impact now. Never restart blindly, edit managed pods by hand or delete storage.</dd>
+<dt>4 · Verify under traffic</dt>
+<dd>For 15 minutes after the owner’s intervention, confirm the same pod UID stays Ready, the restart count stays flat, probes pass and the broker rejoins. Check leaders and full ISR on its partitions. Have the client owner reconcile actual deliveries with expected records, confirm retries return to baseline and verify p95 delivery latency meets the service objective.</dd>
+</dl>
+<div class="citations"><a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/">Pod evidence ↗</a><a href="https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/">Previous logs ↗</a><a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Probe behavior ↗</a><a href="https://strimzi.io/docs/operators/0.46.0/deploying#assembly-deploy-restart-events-str">Strimzi restart events ↗</a><a href="#guardrails">Guardrails ↓</a><a href="#runbooks">All runbooks ↑</a></div></section>
 <section id="architecture"><b>05 / Architecture</b>
 <h2>How evidence reaches the operator</h2>
 <p>The local harness can turn an incident file or read-only Kubernetes observations into a report without a model. Explore each component’s inputs, outputs and limits.</p>
@@ -940,14 +1023,14 @@ Save the tested limit and observation window. No offset reset or verifier call w
 <div class="walk" hidden><button>← Back</button><span></span><button>Next →</button></div>
 </figure>
 <a href="#lag">Review the measurements and offset risks ↑</a></section>
-<section id="safety"><b>06 / Operating boundaries</b><h2>Keep authority with people</h2>
+<div id="safety"><section id="guardrails"><b>06 / Guardrails</b><h2>Keep authority with people</h2>
 <p><strong>Every destructive action requires human approval every time.</strong> A suggestion or a verifier pass grants no permission. Check the target, owner, impact and recovery path before making a decision. A syntactically valid command can still delete data.</p>
 <p>Begin with an isolated environment, read-only credentials and <code>read-only</code> trust. The harness requires fresh ownership evidence for mutations. In <code>ask</code> mode it prompts on writes. Even <code>allow-all</code> requires a prompt for calls classified as destructive. For resources controlled through Git, submit a reviewed change to the owning repository.</p>
 <p>Pi and Claude Code use hooks. OpenCode uses a read-only launcher with command shims. Direct paths, other clients and reply text can bypass that boundary. Scripts can conceal effects from classification. The basic triage reads and standalone gate command do not invoke the verifier.</p>
 <p>Only a clean verification pass can preserve an existing allow or prompt decision on covered commands. Stop on repair, escalation, refusal or service failure. Check the loopback service, pinned versions and evidence freshness. Review a corrected proposal again before proceeding.</p>
 <h3>What persists</h3>
 <p>A <a href="#memory">past incident</a> can guide the next read. An earlier approval applies only to its original action. Remove secrets before collection. Shell substitutions can evade preview-model log masking.</p>
-<div class="citations"><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/drift.md">Gate limits ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/opencode.md">Launcher ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/memory-architecture.md">Memory ↗</a> <a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/README.md">Model limitations ↗</a></div></section>
+<div class="citations"><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/drift.md">Gate limits ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/opencode.md">Launcher ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/memory-architecture.md">Memory ↗</a> <a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/README.md">Model limitations ↗</a></div></section></div>
 <section id="evaluation"><b>07 / Evaluation</b><h2>What the tests establish</h2>
 <p>The v0.3.0 safety guide reports zero bypasses across 2,118 checks on 93 forbidden cases. That result applies to a fixed corpus. A new wrapper, configuration or credential scope needs its own evaluation.</p>
 <p>The v4.1.0 model notes record actionable harm in 7 of 60 hidden cases for the measured RE configuration. The limit was one. The v5.0.0-preview.2 notes report interim harm judgments by build. Different readers and inputs limit comparisons. Keep a human reviewer even when a benchmark improves.</p>
