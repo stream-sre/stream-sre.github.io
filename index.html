@@ -214,12 +214,28 @@ function requireValid(ok) {
   if (!ok) throw Error('Incomplete or inconsistent public release data')
 }
 
+function retryDelay(headers, now){
+  const retry=headers.get('retry-after')?.trim()
+  const reset=headers.get('x-ratelimit-reset')
+  let delay=0
+  if(/^\d+$/.test(retry)) delay=Number(retry)*1000
+  else if(retry && new Date(retry).toUTCString()===retry) delay=Date.parse(retry)-now
+  if(/^\d+$/.test(reset)) delay=Math.max(delay,Number(reset)*1000-now)
+  return Math.min(3600000,delay>0?delay:600000)
+}
+
 async function readPublic(url, signal) {
   const response = await fetch(url, {
     signal, redirect:'error', credentials:'omit', referrerPolicy:'no-referrer',
     cache:'no-cache'
   })
-  requireValid(response.status===200 && response.url===url && !response.redirected &&
+  requireValid(response.url===url && !response.redirected)
+  if([403,429,503].includes(response.status)){
+    const error=Error('Public API unavailable')
+    error.delay=retryDelay(response.headers,Date.now())
+    throw error
+  }
+  requireValid(response.status===200 &&
     response.headers.get('content-type')?.startsWith('application/json'))
   const reader=response.body.getReader()
   const decoder=new TextDecoder('utf-8',{fatal:true})
@@ -231,6 +247,25 @@ async function readPublic(url, signal) {
     if(bytes>4194304){await reader.cancel(); throw Error('Oversized response')}
     json+=decoder.decode(value,{stream:true})
   }
+}
+
+function releaseRow(component,base,web,release,previous,asOf){
+  const {id,tag_name:tag,published_at:time,prerelease,name}=release
+  requireValid(release.draft===false && typeof prerelease==='boolean' &&
+    Number.isSafeInteger(id) && id>0 && release.url===base+'/releases/'+id &&
+    typeof time==='string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(time) &&
+    new Date(time).toISOString()===time.replace('Z','.000Z') && Date.parse(time)<=asOf &&
+    typeof tag==='string' && /^[a-zA-Z0-9][a-zA-Z0-9._+/-]{0,159}$/.test(tag) &&
+    !tag.includes('..') && !tag.includes('//') && !tag.includes('/.') && !tag.endsWith('/') &&
+    (name===null || typeof name==='string' && name.length<=256 && !/[\p{Cc}\p{Cf}]/u.test(name)))
+  const prefix=web+'/releases/tag/'
+  const url=prefix+encodeURIComponent(tag)
+  requireValid(release.html_url===url || release.html_url===prefix+tag)
+  const old=previous.find(row=>row[6]===id || (!row[6] && row[1]===tag))
+  const preview=prerelease || /(?:^|[-./_])(?:preview|alpha|beta|rc|dev|nightly|snapshot|pre)\d*(?:$|[-.+/_])/i.test(tag) ||
+    /^v?\d+\.\d+\.\d+-/.test(tag)
+  return [component,tag,time.slice(0,10),preview?'Preview':'Stable',
+    old?.[4] || '',url,id,time,name===tag?'':name||'']
 }
 
 async function componentRows([component,suffix,id], saved) {
@@ -248,22 +283,8 @@ async function componentRows([component,suffix,id], saved) {
     requireValid(Array.isArray(batch) && batch.length<=100)
     for(const release of batch){
       if(release.draft===true) continue
-      const {id,tag_name:tag,published_at:time,prerelease,name}=release
-      requireValid(release.draft===false && typeof prerelease==='boolean' &&
-        Number.isSafeInteger(id) && id>0 && release.url===base+'/releases/'+id &&
-        typeof time==='string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(time) &&
-        new Date(time).toISOString()===time.replace('Z','.000Z') && Date.parse(time)<=Date.now() &&
-        typeof tag==='string' && /^[a-zA-Z0-9][a-zA-Z0-9._+/-]{0,159}$/.test(tag) &&
-        !tag.includes('..') && !tag.includes('//') && !tag.includes('/.') && !tag.endsWith('/') &&
-        (name===null || typeof name==='string' && name.length<=256 && !/[\p{Cc}\p{Cf}]/u.test(name)))
-      const prefix=web+'/releases/tag/'
-      const url=prefix+encodeURIComponent(tag)
-      requireValid(release.html_url===url || release.html_url===prefix+tag)
-      const old=previous.find(row=>row[6]===id || (!row[6] && row[1]===tag))
-      const preview=prerelease || /(?:^|[-./_])(?:preview|alpha|beta|rc|dev|nightly|snapshot|pre)\d*(?:$|[-.+/_])/i.test(tag) ||
-        /^v?\d+\.\d+\.\d+-/.test(tag)
-      const row=[component,tag,time.slice(0,10),preview?'Preview':'Stable',
-        old?.[4] || '',url,id,time,name===tag?'':name||'']
+      const row=releaseRow(component,base,web,release,previous,Date.now())
+      const [,tag,,,,,id]=row
       if(rows.has(id)){
         requireValid(JSON.stringify(rows.get(id))===JSON.stringify(row))
         continue
@@ -278,6 +299,10 @@ async function componentRows([component,suffix,id], saved) {
   return [...rows.values()]
 }
 
+function byPublication(a,b){
+  return b[7].localeCompare(a[7]) || b[6]-a[6]
+}
+
 async function collect(saved){
   const failed=[]
   const groups=await Promise.all(sources.map(async source=>{
@@ -287,7 +312,111 @@ async function collect(saved){
       return saved.filter(row=>row[0]===source[0])
     }
   }))
-  return {failed,rows:groups.flat().sort((a,b)=>b[7].localeCompare(a[7]) || b[6]-a[6])}
+  return {failed,rows:groups.flat().sort(byPublication)}
+}
+// Fixed keys keep storage bounded across snapshot updates. File copies never use storage.
+const minute=60000, freshFor=12*minute, keepFor=30*24*60*minute
+const maxChars=512*1024
+function save(key,value){
+  try{
+    const text=JSON.stringify(value)
+    if(text.length<=maxChars) localStorage.setItem(key,text)
+  }catch{} // Storage may be disabled or full.
+}
+function load(key){
+  try{
+    const text=localStorage.getItem(key)
+    if(text && text.length<=maxChars) return JSON.parse(text)
+  }catch{}
+}
+
+function restore(state,now){
+  const {source:[component,suffix],key,baseline,rows}=state
+  const pause=load(key+'.retry')
+  if(Number.isSafeInteger(pause) && pause>now && pause<=now+60*minute) state.retry=pause
+  try{
+    const {at,items,base}=load(key)
+    requireValid(base===baseline && Number.isSafeInteger(at) && at<=now && now-at<=keepFor &&
+      Array.isArray(items) && items.length>=rows.length && items.length<=500)
+    const repo='aywengo/kafka-sre-'+suffix
+    const api='https://api.github.com/repos/'+repo
+    const ids=new Set(),tags=new Set()
+    const result=items.map(item=>{
+      requireValid(Array.isArray(item) && item.length===6)
+      const [tag,channel,url,id,time,name]=item
+      requireValid(!ids.has(id) && !tags.has(tag) && typeof name==='string')
+      ids.add(id)
+      tags.add(tag)
+      const row=releaseRow(component,api,'https://github.com/'+repo,{
+        id, tag_name:tag, name, draft:false, prerelease:channel==='Preview',
+        published_at:time, url:api+'/releases/'+id, html_url:url
+      },rows,at)
+      requireValid(row[3]===channel && row[5]===url)
+      return row
+    })
+    requireValid(rows.every(row=>ids.has(row[6])))
+    state.rows=result
+    state.at=at
+  }catch{} // Leave the entire component on its embedded baseline.
+}
+
+function utc(ms){
+  return new Date(ms).toISOString().slice(0,16).replace('T',' ')+' UTC'
+}
+
+async function refreshComponent(state){
+  try{
+    // Reject partial replies even if the missing ID only appeared after publication.
+    const rows=await componentRows(state.source,state.rows)
+    state.at=Date.now()
+    state.rows=rows
+    state.label='Checked GitHub '+utc(state.at)
+    save(state.key,{at:state.at,base:state.baseline,
+      items:rows.map(([,tag,,channel,,url,id,time,name])=>[tag,channel,url,id,time,name])})
+    save(state.key+'.retry',0)
+  }catch(error){
+    state.retry=Date.now()+(error.delay || 2*minute)
+    save(state.key+'.retry',state.retry)
+    state.label='Refresh failed · '+fallback(state)
+  }
+}
+function fallback(state){
+  const value=state.at?'Stale cache as of '+utc(state.at):'Saved snapshot '+snapshot.date
+  return value+(state.retry?' · Retry after '+utc(state.retry):'')
+}
+
+function startCatalog(){
+  if(location.protocol!=='https:'){
+    show(snapshot.rows,'Offline · showing saved data')
+    return
+  }
+  const now=Date.now()
+  const states=sources.map(source=>{
+    const rows=snapshot.rows.filter(row=>row[0]===source[0])
+    // Bind to exact upstream metadata, including same-day promotions and edits.
+    const baseline=JSON.stringify(rows.map(r=>[r[6],r[1],r[3],r[7],r[8]]))
+    const state={source,rows,baseline,key:'stream-sre.releases.v1.'+source[2]}
+    restore(state,now)
+    if(state.at && now-state.at<freshFor) state.label='Cached as of '+utc(state.at)
+    else if(!navigator.onLine || state.retry) state.label=fallback(state)
+    else state.pending=true
+    return state
+  })
+  function render(checking){
+    const labels=new Map()
+    for(const state of states){
+      const label=state.label || fallback(state)
+      if(!labels.has(label)) labels.set(label,[])
+      labels.get(label).push(state.source[0])
+    }
+    const summary=[...labels].map(([label,names])=>names.length===4?label:names.join(', ')+' · '+label)
+    if(checking) summary.unshift('Showing saved data while checking GitHub')
+    if(!navigator.onLine) summary.unshift('Offline')
+    show(states.flatMap(state=>state.rows).sort(byPublication),summary.join(' / '))
+  }
+  const pending=states.filter(state=>state.pending)
+  render(pending.length)
+  if(pending.length) Promise.all(pending.map(refreshComponent)).then(()=>render(false))
 }
 const add=(el,type,value)=>{
  const a=document.createElement(type)
@@ -398,12 +527,5 @@ function show(rows, message){
  renderReleases(rows)
 }
 
-const online=location.protocol==='https:' && navigator.onLine
-show(snapshot.rows,online?'Showing saved data while checking GitHub':'Offline · showing saved data')
-if(online){
- collect(snapshot.rows).then(({rows,failed})=>{
-   const checked='Checked GitHub '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC'
-   show(rows,failed.length?checked+' · Refresh failed, showing saved data for '+failed.join(', '):checked)
- }).catch(()=>show(snapshot.rows,'Refresh failed · showing saved data'))
-}
+startCatalog()
 </script></body></html>
