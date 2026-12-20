@@ -612,6 +612,21 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 #runbook-playground{break-before:page}
 #runbook-playground>p:first-of-type,#runbook-playground .citations{display:none}
 }
+
+.lp-actions{display:flex;flex-wrap:wrap;gap:8px}
+#lp-download{background:var(--green);color:white}
+#lp-download:hover{background:var(--ink)}
+.lp-install{margin-top:12px;padding:12px 14px;background:white;border-left:3px solid var(--green);font-size:15px;overflow-wrap:anywhere}
+.lp-install div{margin-top:8px}
+.lp-install code{font-size:14px}
+.lp-install a{color:var(--green);font-weight:bold}
+#lp-destination{display:block;color:var(--green);margin:5px 0;font-weight:bold}
+#lp-destination.lp-invalid{color:#912c12}
+#rb-verify,#lp-name{scroll-margin-top:155px}
+@media screen and (max-width:390px){
+.lp-actions{width:100%}
+.lp-actions button{flex:1;padding:8px 3px}
+}
 #privacy figure{width:100%;max-width:none;margin:24px 0;break-inside:avoid;font:16px/1.45 Arial,sans-serif}
 #hybrid{scroll-margin-top:155px;font-size:clamp(30px,3vw,40px)}
 #hybrid a{color:var(--green)}
@@ -1262,14 +1277,20 @@ kubectl --context "${CTX:?}" -n "${NS:?}" logs demo-broker-0 \
 </figure>
 <div id="runbook-playground">
 <h3>Runbook playground</h3>
-<p>Preview one local Markdown file against the four v0.3.0 examples. Use sanitized text only. Edits stay in this tab. The preview needs no model or verifier, reads no files and runs no commands. Copy your work before leaving.</p>
+<p>Preview one local Markdown file against the four v0.3.0 examples. Use sanitized text only. This page does not store drafts. The preview needs no model or verifier, reads no files and runs no commands. Copy or download your draft before leaving.</p>
 <div class="lp-editor" hidden>
 <div class="lp-top"><label for="lp-name">Local filename</label><button type="button" id="lp-blank">Start blank</button><button type="button" id="lp-reset">Reset example</button></div>
-<input id="lp-name" type="text" maxlength="120" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="lp-limits">
+<input id="lp-name" type="text" maxlength="120" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="lp-limits lp-destination">
 <label for="lp-text">Runbook Markdown</label>
 <textarea id="lp-text" rows="10" maxlength="12288" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-describedby="lp-limits"></textarea>
-<div class="lp-bottom"><span id="lp-limits">One .md filename · 120 characters<br>Markdown · 12,288 characters</span><button type="button" id="lp-copy">Copy Markdown</button></div>
-<div id="lp-copied" role="status"></div>
+<div class="lp-bottom"><span id="lp-limits">One .md filename · 120 characters<br>Markdown · 12,288 characters</span><div class="lp-actions"><button type="button" id="lp-copy">Copy Markdown</button><button type="button" id="lp-download" aria-describedby="lp-destination">Download .md</button></div></div>
+<div id="lp-copied" role="status" aria-atomic="true"></div>
+<div class="lp-install">
+<strong>Downloading saves a draft. It doesn’t install it.</strong>
+<code id="lp-destination" dir="ltr"></code>
+Create <code>runbooks/</code> in the extracted harness root (the folder containing <code>src/</code>) if needed. Move the file there from Downloads. Use an unused name and leave <code>examples/runbooks/</code> intact. A matching filename hides a bundled example.
+<div>From the root, run <code>node src/cli.mjs runbooks</code>. Look for <code>(own)</code> beside the runbook name and resolve any <code>PROBLEM:</code> lines. <a href="#rb-verify">Verify the example match ↓</a></div>
+</div>
 <div class="lp-line"><label for="lp-sample">Sample finding</label><select id="lp-sample"><option value="Pod demo-broker-0 phase Running, not ready: kafka CrashLoopBackOff restarts 4">Unready broker</option><option value="Kafka demo version 4.0.0, Ready=False (NotReady): Under-replicated partitions">Under-replication</option><option value="Disk demo-broker-1 (data-0-demo-broker-1) 18.4% free, 147.2 of 800.0 GiB, below the 20% minimum">broker-disk-low</option><option value="demo is unreachable: Unable to connect to the server: dial tcp 127.0.0.1:6443: connect: connection refused">cluster-unreadable</option><option value="KafkaConnector sink-orders (east-connect) Ready=False (NotReady), connector state FAILED, tasks not ready: task-0, task-1 FAILED: Cannot convert the record value to the column type">connector-task-failed</option><option value="">Custom text</option></select></div>
 <label for="lp-finding">Finding or gap · up to 1,024 characters</label>
 <textarea id="lp-finding" rows="3" maxlength="1024" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
@@ -1277,7 +1298,7 @@ kubectl --context "${CTX:?}" -n "${NS:?}" logs demo-broker-0 \
 <div id="lp-summary" role="status" aria-atomic="true"></div>
 <div id="lp-results"></div>
 </div>
-<p class="lp-fallback">With scripting off or on paper, follow the CLI exercise below to test your file.</p>
+<p class="lp-fallback">With scripting off or on paper, save your Markdown under runbooks/ in the extracted harness root. Follow the CLI exercise below to test your file.</p>
 <div class="citations"><a href="#rb-offline">Verify with the offline CLI ↓</a><a href="#runbook-flow">Compare the preset paths ↑</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/src/runbooks.mjs">v0.3.0 parser ↗</a></div>
 </div>
 <script id="lp-worker" type="text/plain">/* Derived from aywengo/kafka-sre-harness-local v0.3.0 (96e9155c8d615ac6bc95d2f3783beed6d3197ca7).
@@ -2940,7 +2961,7 @@ all replicas in sync, matching order receipts and p95 latency on target.
 The pod reads cannot confirm client deliveries.</code></pre>
 </div>
 <div class="rb-proof">
-<h3>4 · Prove your file matched</h3>
+<h3 id="rb-verify">4 · Prove your file matched</h3>
 <p>Run the same two commands again. The CLI rereads the folders each time. Resolve any <code>PROBLEM:</code> lines before using the procedure.</p>
 <pre id="rb-repeat"><code>node src/cli.mjs runbooks
 node src/cli.mjs runbooks --match 'Pod demo-broker-0 phase Running, not ready: kafka CrashLoopBackOff restarts 4'</code></pre>
@@ -3349,6 +3370,19 @@ for (const figure of document.querySelectorAll('.rv, #runbook-flow')) {
   const filename=field('name'), markdown=field('text'), sample=field('sample'), finding=field('finding')
   const summary=field('summary'), results=field('results')
   let pending=null, timer, copyVersion=0
+  const validFilename = file => /^[^/\\\x00-\x1f]{1,117}\.md$/.test(file)
+  function destination() {
+    const file=filename.value
+    const box=field('destination')
+    const reserved=/^(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³]) *(?:\.|$)/i
+    const safe=validFilename(file) && /^[\p{L}\p{N}_][\p{L}\p{M}\p{N}_. -]*\.md$/u.test(file)
+      && !file.includes('..') && !file.includes(' .md') && !reserved.test(file)
+      && new TextEncoder().encode(file).length<=255
+    box.textContent=safe ? 'kafka-sre-harness-local-0.3.0/runbooks/'+file
+      : 'Use a plain .md filename such as orders-broker.md. Avoid paths, reserved names and special characters.'
+    box.classList.toggle('lp-invalid',!safe)
+    return safe
+  }
   function stop() {
     clearTimeout(timer)
     if (pending) pending.terminate()
@@ -3364,6 +3398,7 @@ for (const figure of document.querySelectorAll('.rv, #runbook-flow')) {
   function reset(blank) {
     invalidate()
     filename.value=blank?'team.md':'orders-broker.md'
+    destination()
     markdown.value=blank?'':document.querySelector('#rb-markdown code').textContent
     markdown.scrollTop=0
     sample.selectedIndex=0
@@ -3393,7 +3428,7 @@ for (const figure of document.querySelectorAll('.rv, #runbook-flow')) {
   function test() {
     invalidate()
     const file=filename.value
-    if (!/^[^/\\\x00-\x1f]{1,117}\.md$/.test(file)) {
+    if (!validFilename(file)) {
       summary.textContent='Invalid filename. Enter a single filename ending in .md, without a folder.'
       return
     }
@@ -3433,6 +3468,7 @@ for (const figure of document.querySelectorAll('.rv, #runbook-flow')) {
   }
   for(const input of [filename,markdown,finding]) input.addEventListener('input',()=>{
     invalidate()
+    if(input===filename) destination()
     if(input===finding) sample.value=''
   })
   sample.onchange=()=>{
@@ -3443,6 +3479,29 @@ for (const figure of document.querySelectorAll('.rv, #runbook-flow')) {
   field('test').onclick=test
   field('reset').onclick=()=>reset(false)
   field('blank').onclick=()=>{reset(true); markdown.focus()}
+  field('download').onclick=()=>{
+    copyVersion++
+    const status=field('copied')
+    if(!destination()) {
+      status.textContent='Invalid filename. Enter a plain name ending in .md, without a folder.'
+      filename.focus()
+      return
+    }
+    const link=document.createElement('a')
+    try {
+      const file=new Blob([markdown.value],{type:'text/markdown;charset=utf-8'})
+      link.href=URL.createObjectURL(file)
+      link.download=filename.value
+      document.body.append(link)
+      link.click()
+      status.textContent='Download requested for '+link.download+'.'
+    } catch {
+      status.textContent='Download unavailable. Use Copy Markdown and save the text locally.'
+    } finally {
+      link.remove()
+      if(link.href) setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+    }
+  }
   field('copy').onclick=async()=>{
     const version=++copyVersion
     if(!markdown.value) {field('copied').textContent='Write some Markdown first.';return}
