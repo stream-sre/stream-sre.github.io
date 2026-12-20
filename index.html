@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self'; frame-src https://www.youtube-nocookie.com/embed/xaptitWYkhk; connect-src https://api.github.com/repos/aywengo/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self'; frame-src https://www.youtube-nocookie.com/embed/xaptitWYkhk; connect-src 'none'">
 <link rel="icon" href="data:,"><title>Stream SRE · AI-powered site reliability engineering for Apache Kafka</title>
 <style>:root{--ink:#102c38;--green:#00694e;--line:#c6d6d1;--mint:#9aefcf;--paper:#f8faf6}
 *{box-sizing:border-box}
@@ -735,7 +735,7 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <p>Adapt the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/config/llm.single-local.example.json">single-local example</a> as <code>config/llm.json</code>. Keep <code>mode</code> set to <code>single</code>. Set <code>default</code> to <code>ollama</code> or <code>omlx</code> and enter the installed model ID in that entry. Verify the server runs locally without forwarding. For Ollama the example uses <code>http://127.0.0.1:11434/v1</code>. Follow the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/how-to.md#use-the-local-summarizer">summarizer setup</a>. To try it on the sample, replace <code>--no-llm</code> with <code>--llm ollama</code> or <code>--llm omlx</code>. Compare the summary with Observed and Not checked. Single can also select a hosted model. If the sole local provider fails, there is no hosted fallback.</p>
 <h3>Check the other routes</h3>
 <p>For option scoring, a <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/verifier.md">private session</a> refuses remote scoring. Cluster reads contact your configured services. Keep reports, local memory and traces protected. Leave Slack, Teams and email unconfigured, use local delivery for schedules and alerts, and review bundles before sharing. Pi has its own provider and can send the entire session, including tool output. <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/pi.md#two-model-lists-on-purpose">Pi settings ↗</a> · <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/memory-architecture.md">Local records ↗</a></p>
-<p>Setup can download software and models. This paper separately checks public GitHub releases when opened online. Open a saved HTML copy offline to use its embedded snapshot.</p></section>
+<p>Setup can download software and models. The release list is included in this paper and works offline.</p></section>
 <section id="install"><b>Install / Stable releases</b>
 <h2>Kafka SRE Assistant</h2>
 <p>Already have a local endpoint? <a href="#privacy">Configure the harness directly</a>. The optional v4.1.0 source installer sets up local documentation search and model chat on a Mac. For the dashboard alone, <a href="#local">start the lightweight harness</a> with Node.js 20+. <a href="#walkthrough">Watch the harness walkthrough</a>.</p>
@@ -857,220 +857,6 @@ Save the tested limit and observation window. No offset reset or verifier call w
 <footer>Stream SRE is an independent project with no affiliation to the Apache Software Foundation. Apache Kafka and Kafka are trademarks of the Apache Software Foundation.</footer>
 <script>const catalog={"docs": [["Harness", "Harness overview", "Guide", "Supported sessions, write controls and local operation.", "README.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/README.md"], ["Harness", "Claude", "Configuration", "Example fields for claude setup.", "config/claude.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/claude.example.json"], ["Harness", "Clusters", "Configuration", "Example fields for clusters setup.", "config/clusters.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/clusters.example.json"], ["Harness", "Dashboard", "Configuration", "Example fields for dashboard setup.", "config/dashboard.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/dashboard.example.json"], ["Harness", "Debug", "Configuration", "Example fields for debug setup.", "config/debug.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/debug.example.json"], ["Harness", "Dig", "Configuration", "Example fields for dig setup.", "config/dig.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/dig.example.json"], ["Harness", "Dream", "Configuration", "Example fields for dream setup.", "config/dream.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/dream.example.json"], ["Harness", "Journal", "Configuration", "Example fields for journal setup.", "config/journal.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/journal.example.json"], ["Harness", "Llm", "Configuration", "Example fields for llm setup.", "config/llm.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/llm.example.json"], ["Harness", "Llm.hybrid", "Configuration", "Example fields for llm.hybrid setup.", "config/llm.hybrid.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/llm.hybrid.example.json"], ["Harness", "Llm.single local", "Configuration", "Example fields for llm.single-local setup.", "config/llm.single-local.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/llm.single-local.example.json"], ["Harness", "Llm.single remote", "Configuration", "Example fields for llm.single-remote setup.", "config/llm.single-remote.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/llm.single-remote.example.json"], ["Harness", "Opencode", "Configuration", "Example fields for opencode setup.", "config/opencode.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/opencode.example.json"], ["Harness", "Option eval calibration", "Configuration", "Example fields for option-eval-calibration setup.", "config/option-eval-calibration.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/option-eval-calibration.example.json"], ["Harness", "Option eval", "Configuration", "Example fields for option-eval setup.", "config/option-eval.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/option-eval.example.json"], ["Harness", "Schedules", "Configuration", "Example fields for schedules setup.", "config/schedules.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/schedules.example.json"], ["Harness", "Slack", "Configuration", "Example fields for slack setup.", "config/slack.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/slack.example.json"], ["Harness", "Verifier", "Configuration", "Example fields for verifier setup.", "config/verifier.example.json", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/config/verifier.example.json"], ["Harness", "Agentevals replay", "Guide", "Score investigation order offline with synthetic traces.", "docs/agentevals-replay.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/agentevals-replay.md"], ["Harness", "Architecture", "Guide", "Follow a scheduled tick from collection through reporting.", "docs/architecture.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/architecture.md"], ["Harness", "Audit", "Safety", "Inspect gate records, their fields and omissions.", "docs/audit.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/audit.md"], ["Harness", "Dgx spark", "Guide", "Connect the summarizer to a loopback model server.", "docs/dgx-spark.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/dgx-spark.md"], ["Harness", "Drift", "Safety", "Compare gate decisions with the pinned safety vocabulary.", "docs/drift.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/drift.md"], ["Harness", "Faq", "Guide", "Troubleshoot context selection, reads and data flows.", "docs/faq.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/faq.md"], ["Harness", "Gitops", "Guide", "Check a proposed manifest and review its diff.", "docs/gitops.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/gitops.md"], ["Harness", "How to", "Guide", "Configure environments, schedules and delivery channels.", "docs/how-to.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/how-to.md"], ["Harness", "Incidents", "Guide", "Trace a finding from detection to a recorded lesson.", "docs/incidents.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/incidents.md"], ["Harness", "Journal", "Guide", "Review daily records for a single environment.", "docs/journal.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/journal.md"], ["Harness", "Memory architecture", "Guide", "Connect decisions and actions with retained audit evidence.", "docs/memory-architecture.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/memory-architecture.md"], ["Harness", "Omlx", "Guide", "Set up local inference on Apple Silicon.", "docs/omlx.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/omlx.md"], ["Harness", "Opencode", "Guide", "Identify which commands the launcher can intercept.", "docs/opencode.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/opencode.md"], ["Harness", "Pi", "Guide", "Review interactive sessions and model options.", "docs/pi.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/pi.md"], ["Harness", "Quick start", "Guide", "Rehearse triage on a saved example and read the output.", "docs/quick-start.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/quick-start.md"], ["Harness", "Runbooks", "Guide", "Write procedures for a specific finding.", "docs/runbooks.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/runbooks.md"], ["Harness", "Safety eval", "Safety", "Inspect negative cases, controls and documented blind spots.", "docs/safety-eval.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/safety-eval.md"], ["Harness", "Sandbox", "Safety", "Select an isolated backend for a rehearsal.", "docs/sandbox.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/sandbox.md"], ["Harness", "Verifier", "Safety", "Check service pins, verdicts and failure handling.", "docs/verifier.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/verifier.md"], ["Harness", "Broker disk low", "Runbook", "Diagnostic procedure for broker disk low (local example).", "examples/runbooks/broker-disk-low.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/examples/runbooks/broker-disk-low.md"], ["Harness", "Broker pod not ready", "Runbook", "Diagnostic procedure for broker pod not ready (local example).", "examples/runbooks/broker-pod-not-ready.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/examples/runbooks/broker-pod-not-ready.md"], ["Harness", "Cluster unreadable", "Runbook", "Diagnostic procedure for cluster unreadable (local example).", "examples/runbooks/cluster-unreadable.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/examples/runbooks/cluster-unreadable.md"], ["Harness", "Connector task failed", "Runbook", "Diagnostic procedure for connector task failed (local example).", "examples/runbooks/connector-task-failed.md", "https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/examples/runbooks/connector-task-failed.md"], ["Model", "Model overview", "Guide", "Serving options, training history and known limits.", "README.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/README.md"], ["Model", "Consumer group position", "Runbook", "Diagnostic procedure for consumer group position (kafka).", "data/runbooks/runbooks/kafka/consumer-group-position.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kafka/consumer-group-position.md"], ["Model", "Geo replication mirrormaker2", "Runbook", "Diagnostic procedure for geo replication mirrormaker2 (kafka).", "data/runbooks/runbooks/kafka/geo-replication-mirrormaker2.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kafka/geo-replication-mirrormaker2.md"], ["Model", "Graceful shutdown and leadership", "Runbook", "Diagnostic procedure for graceful shutdown and leadership (kafka).", "data/runbooks/runbooks/kafka/graceful-shutdown-and-leadership.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kafka/graceful-shutdown-and-leadership.md"], ["Model", "Kraft controller membership", "Runbook", "Diagnostic procedure for kraft controller membership (kafka).", "data/runbooks/runbooks/kafka/kraft-controller-membership.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kafka/kraft-controller-membership.md"], ["Model", "Kraft quorum debugging", "Runbook", "Diagnostic procedure for kraft quorum debugging (kafka).", "data/runbooks/runbooks/kafka/kraft-quorum-debugging.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kafka/kraft-quorum-debugging.md"], ["Model", "Monitoring key metrics", "Runbook", "Diagnostic procedure for monitoring key metrics (kafka).", "data/runbooks/runbooks/kafka/monitoring-key-metrics.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kafka/monitoring-key-metrics.md"], ["Model", "Partition reassignment and throttling", "Runbook", "Diagnostic procedure for partition reassignment and throttling (kafka).", "data/runbooks/runbooks/kafka/partition-reassignment-and-throttling.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kafka/partition-reassignment-and-throttling.md"], ["Model", "Schema registry wire format and magic byte", "Runbook", "Diagnostic procedure for schema registry wire format and magic byte (kafka).", "data/runbooks/runbooks/kafka/schema-registry-wire-format-and-magic-byte.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kafka/schema-registry-wire-format-and-magic-byte.md"], ["Model", "Container cpu throttling metrics", "Runbook", "Diagnostic procedure for container cpu throttling metrics (kubernetes).", "data/runbooks/runbooks/kubernetes/container-cpu-throttling-metrics.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kubernetes/container-cpu-throttling-metrics.md"], ["Model", "Alertmanager and grafana", "Runbook", "Diagnostic procedure for alertmanager and grafana (strimzi).", "data/runbooks/runbooks/strimzi/alertmanager-and-grafana.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/alertmanager-and-grafana.md"], ["Model", "Broker storage issues", "Runbook", "Diagnostic procedure for broker storage issues (strimzi).", "data/runbooks/runbooks/strimzi/broker-storage-issues.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/broker-storage-issues.md"], ["Model", "Cluster recovery from persistent volumes", "Runbook", "Diagnostic procedure for cluster recovery from persistent volumes (strimzi).", "data/runbooks/runbooks/strimzi/cluster-recovery-from-persistent-volumes.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/cluster-recovery-from-persistent-volumes.md"], ["Model", "Connect restart connector and task", "Runbook", "Diagnostic procedure for connect restart connector and task (strimzi).", "data/runbooks/runbooks/strimzi/connect-restart-connector-and-task.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/connect-restart-connector-and-task.md"], ["Model", "Consumer lag", "Runbook", "Diagnostic procedure for consumer lag (strimzi).", "data/runbooks/runbooks/strimzi/consumer-lag.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/consumer-lag.md"], ["Model", "Cr status and conditions", "Runbook", "Diagnostic procedure for cr status and conditions (strimzi).", "data/runbooks/runbooks/strimzi/cr-status-and-conditions.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/cr-status-and-conditions.md"], ["Model", "Cruise control anomaly alerts", "Runbook", "Diagnostic procedure for cruise control anomaly alerts (strimzi).", "data/runbooks/runbooks/strimzi/cruise-control-anomaly-alerts.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/cruise-control-anomaly-alerts.md"], ["Model", "Delete kafka node annotation", "Runbook", "Diagnostic procedure for delete kafka node annotation (strimzi).", "data/runbooks/runbooks/strimzi/delete-kafka-node-annotation.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/delete-kafka-node-annotation.md"], ["Model", "Drain cleaner", "Runbook", "Diagnostic procedure for drain cleaner (strimzi).", "data/runbooks/runbooks/strimzi/drain-cleaner.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/drain-cleaner.md"], ["Model", "Expired ca certificates", "Runbook", "Diagnostic procedure for expired ca certificates (strimzi).", "data/runbooks/runbooks/strimzi/expired-ca-certificates.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/expired-ca-certificates.md"], ["Model", "Kafka restart events", "Runbook", "Diagnostic procedure for kafka restart events (strimzi).", "data/runbooks/runbooks/strimzi/kafka-restart-events.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/kafka-restart-events.md"], ["Model", "Kafkarebalance notready and refresh", "Runbook", "Diagnostic procedure for kafkarebalance notready and refresh (strimzi).", "data/runbooks/runbooks/strimzi/kafkarebalance-notready-and-refresh.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/kafkarebalance-notready-and-refresh.md"], ["Model", "Kafkarebalance tracking and stopping", "Runbook", "Diagnostic procedure for kafkarebalance tracking and stopping (strimzi).", "data/runbooks/runbooks/strimzi/kafkarebalance-tracking-and-stopping.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/kafkarebalance-tracking-and-stopping.md"], ["Model", "Kube state metrics cr monitoring", "Runbook", "Diagnostic procedure for kube state metrics cr monitoring (strimzi).", "data/runbooks/runbooks/strimzi/kube-state-metrics-cr-monitoring.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/kube-state-metrics-cr-monitoring.md"], ["Model", "Lock acquisition warnings", "Runbook", "Diagnostic procedure for lock acquisition warnings (strimzi).", "data/runbooks/runbooks/strimzi/lock-acquisition-warnings.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/lock-acquisition-warnings.md"], ["Model", "Manual rolling update", "Runbook", "Diagnostic procedure for manual rolling update (strimzi).", "data/runbooks/runbooks/strimzi/manual-rolling-update.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/manual-rolling-update.md"], ["Model", "Mirrormaker2 restart connector and task", "Runbook", "Diagnostic procedure for mirrormaker2 restart connector and task (strimzi).", "data/runbooks/runbooks/strimzi/mirrormaker2-restart-connector-and-task.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/mirrormaker2-restart-connector-and-task.md"], ["Model", "Node maintenance kubernetes upgrade", "Runbook", "Diagnostic procedure for node maintenance kubernetes upgrade (strimzi).", "data/runbooks/runbooks/strimzi/node-maintenance-kubernetes-upgrade.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/node-maintenance-kubernetes-upgrade.md"], ["Model", "Operator logs", "Runbook", "Diagnostic procedure for operator logs (strimzi).", "data/runbooks/runbooks/strimzi/operator-logs.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/operator-logs.md"], ["Model", "Prometheus alert rules", "Runbook", "Diagnostic procedure for prometheus alert rules (strimzi).", "data/runbooks/runbooks/strimzi/prometheus-alert-rules.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/prometheus-alert-rules.md"], ["Model", "Topic not ready", "Runbook", "Diagnostic procedure for topic not ready (strimzi).", "data/runbooks/runbooks/strimzi/topic-not-ready.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/topic-not-ready.md"], ["Model", "Upgrade kafka cluster", "Runbook", "Diagnostic procedure for upgrade kafka cluster (strimzi).", "data/runbooks/runbooks/strimzi/upgrade-kafka-cluster.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/upgrade-kafka-cluster.md"], ["Model", "Upgrade kafka version error", "Runbook", "Diagnostic procedure for upgrade kafka version error (strimzi).", "data/runbooks/runbooks/strimzi/upgrade-kafka-version-error.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/upgrade-kafka-version-error.md"], ["Model", "Upgrade status and kraft requirement", "Runbook", "Diagnostic procedure for upgrade status and kraft requirement (strimzi).", "data/runbooks/runbooks/strimzi/upgrade-status-and-kraft-requirement.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/upgrade-status-and-kraft-requirement.md"], ["Model", "User not ready", "Runbook", "Diagnostic procedure for user not ready (strimzi).", "data/runbooks/runbooks/strimzi/user-not-ready.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/user-not-ready.md"], ["Model", "Dgx spark serving", "Guide", "Compare preview build formats and measured serving limits.", "docs/dgx-spark-serving.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/docs/dgx-spark-serving.md"], ["Model", "Public bundle", "Guide", "Inspect offline knowledge sources and their licenses.", "docs/public_bundle.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/docs/public_bundle.md"], ["Model", "Verifier contract", "Guide", "Interpret verification results in the retrieval runtime.", "docs/verifier-contract.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/docs/verifier-contract.md"], ["Model", "Actions", "Guide", "Inspect action classes and required evidence.", "kafka_sre_rag/ontology/operational/actions.yaml", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/kafka_sre_rag/ontology/operational/actions.yaml"], ["Model", "Causal", "Guide", "Trace competing explanations for an observation.", "kafka_sre_rag/ontology/operational/causal.yaml", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/kafka_sre_rag/ontology/operational/causal.yaml"], ["Model", "Collectors", "Guide", "Match evidence requirements to collection methods.", "kafka_sre_rag/ontology/operational/collectors.yaml", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/kafka_sre_rag/ontology/operational/collectors.yaml"], ["Model", "Ownership", "Guide", "Determine which controller owns a change.", "kafka_sre_rag/ontology/operational/ownership.yaml", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/kafka_sre_rag/ontology/operational/ownership.yaml"], ["Model", "kafka-sre-27b-v2-retrieval-only", "Model card", "Artifact scope, intended use and limitations.", "model_cards/kafka-sre-27b-v2-retrieval-only.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/model_cards/kafka-sre-27b-v2-retrieval-only.md"], ["Model", "kafka-sre-fact-entries-v4", "Model card", "Artifact scope, intended use and limitations.", "model_cards/kafka-sre-fact-entries-v4.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/model_cards/kafka-sre-fact-entries-v4.md"], ["Model", "kafka-sre-gemma4-31b-fp8", "Model card", "Artifact scope, intended use and limitations.", "model_cards/kafka-sre-gemma4-31b-fp8.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/model_cards/kafka-sre-gemma4-31b-fp8.md"], ["Model", "kafka-sre-gemma4-31b-gguf", "Model card", "Artifact scope, intended use and limitations.", "model_cards/kafka-sre-gemma4-31b-gguf.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/model_cards/kafka-sre-gemma4-31b-gguf.md"], ["Model", "kafka-sre-gemma4-31b-nvfp4", "Model card", "Artifact scope, intended use and limitations.", "model_cards/kafka-sre-gemma4-31b-nvfp4.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/model_cards/kafka-sre-gemma4-31b-nvfp4.md"], ["Model", "kafka-sre-v4.0.0", "Model card", "Artifact scope, intended use and limitations.", "model_cards/kafka-sre-v4.0.0.md", "https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/model_cards/kafka-sre-v4.0.0.md"], ["Verifier", "Verifier overview", "Guide", "Service transports and deterministic checks.", "README.md", "https://github.com/aywengo/kafka-sre-verifier-mcp/blob/9e03b0069d5fb3f791147c8a3d3d2d2713949e93/README.md"], ["Verifier", "Audit v1", "Safety", "Understand the fields written for a verification call.", "docs/audit-v1.md", "https://github.com/aywengo/kafka-sre-verifier-mcp/blob/9e03b0069d5fb3f791147c8a3d3d2d2713949e93/docs/audit-v1.md"], ["Verifier", "Cloud deployment", "Safety", "Inspect container requirements and deployment assumptions.", "docs/cloud-deployment.md", "https://github.com/aywengo/kafka-sre-verifier-mcp/blob/9e03b0069d5fb3f791147c8a3d3d2d2713949e93/docs/cloud-deployment.md"], ["Verifier", "Cloud integration", "Safety", "Review proposed tenant and trust boundaries.", "docs/cloud-integration.md", "https://github.com/aywengo/kafka-sre-verifier-mcp/blob/9e03b0069d5fb3f791147c8a3d3d2d2713949e93/docs/cloud-integration.md"], ["Verifier", "Contract v1", "Safety", "Compare request formats, verdicts and errors.", "docs/contract-v1.md", "https://github.com/aywengo/kafka-sre-verifier-mcp/blob/9e03b0069d5fb3f791147c8a3d3d2d2713949e93/docs/contract-v1.md"], ["Ontology", "Ontology overview", "Guide", "Contract definitions and versioning rules.", "README.md", "https://github.com/aywengo/kafka-sre-ontology/blob/97b7c5fec8ea7598efd30608c633089a6e914057/README.md"], ["Ontology", "Safety", "Safety", "Compare permissions for reads, writes and destructive calls.", "definitions/safety.yaml", "https://github.com/aywengo/kafka-sre-ontology/blob/97b7c5fec8ea7598efd30608c633089a6e914057/definitions/safety.yaml"], ["Ontology", "Verification", "Safety", "Look up verdict and evidence labels.", "definitions/verification.yaml", "https://github.com/aywengo/kafka-sre-ontology/blob/97b7c5fec8ea7598efd30608c633089a6e914057/definitions/verification.yaml"], ["Ontology", "Ci integration", "Safety", "Check vocabulary drift during continuous integration.", "docs/ci-integration.md", "https://github.com/aywengo/kafka-sre-ontology/blob/97b7c5fec8ea7598efd30608c633089a6e914057/docs/ci-integration.md"], ["Ontology", "Actions", "Safety", "Inspect action classes and required evidence.", "operational/actions.yaml", "https://github.com/aywengo/kafka-sre-ontology/blob/97b7c5fec8ea7598efd30608c633089a6e914057/operational/actions.yaml"], ["Ontology", "Causal", "Safety", "Trace competing explanations for an observation.", "operational/causal.yaml", "https://github.com/aywengo/kafka-sre-ontology/blob/97b7c5fec8ea7598efd30608c633089a6e914057/operational/causal.yaml"], ["Ontology", "Collectors", "Safety", "Match evidence requirements to collection methods.", "operational/collectors.yaml", "https://github.com/aywengo/kafka-sre-ontology/blob/97b7c5fec8ea7598efd30608c633089a6e914057/operational/collectors.yaml"], ["Ontology", "Config invariants", "Safety", "Check relationships between configuration values.", "operational/config_invariants.yaml", "https://github.com/aywengo/kafka-sre-ontology/blob/97b7c5fec8ea7598efd30608c633089a6e914057/operational/config_invariants.yaml"], ["Ontology", "Ownership", "Safety", "Determine which controller owns a change.", "operational/ownership.yaml", "https://github.com/aywengo/kafka-sre-ontology/blob/97b7c5fec8ea7598efd30608c633089a6e914057/operational/ownership.yaml"]], "refs": [["Harness", "https://github.com/aywengo/kafka-sre-harness-local/tree/0065505116c2af80a017f20ef53cd9606c1ce1f1", "0065505116c2", []], ["Model", "https://github.com/aywengo/kafka-sre-llm/tree/dd444357075ad3cff809ffc6c51465d0eb541b7c", "dd444357075a", ["v3.0.0", "v3.0.1"]], ["Verifier", "https://github.com/aywengo/kafka-sre-verifier-mcp/tree/9e03b0069d5fb3f791147c8a3d3d2d2713949e93", "9e03b0069d5f", []], ["Ontology", "https://github.com/aywengo/kafka-sre-ontology/tree/97b7c5fec8ea7598efd30608c633089a6e914057", "97b7c5fec8ea", []]]};
 const snapshot={"date":"2026-12-20","rows":[["Harness","v0.3.0","2026-12-17","Stable","Sandbox rehearsal, diagnosis receipts and offline consolidation. Check verifier and ontology pins together.","https://github.com/aywengo/kafka-sre-harness-local/releases/tag/v0.3.0",485690596,"2026-12-17T01:21:18Z","v0.3.0: Layered sandbox, Verified SRE Dreaming, diagnose CLI, harm minimization, and 2-axis Ask option scorer"],["Harness","v0.2.1","2026-12-10","Stable","Corrects temperature handling for Claude Sonnet 5.5 and expands offline checks.","https://github.com/aywengo/kafka-sre-harness-local/releases/tag/v0.2.1",476646089,"2026-12-10T12:35:15Z","v0.2.1: Anthropic Messages temperature compatibility & expanded offline verification"],["Harness","v0.2.0","2026-12-08","Stable","Adds decision history, audit links and local full-text recall.","https://github.com/aywengo/kafka-sre-harness-local/releases/tag/v0.2.0",473986222,"2026-12-08T16:05:54Z","v0.2.0: Verified operational memory, ADRs, linked timelines, FTS5 recall, and verifier v0.1.1"],["Verifier","v0.1.1","2026-12-08","Stable","Adds in-process Python verification and command parity. Use the revision expected by your client.","https://github.com/aywengo/kafka-sre-verifier-mcp/releases/tag/v0.1.1",473826320,"2026-12-08T14:06:39Z","v0.1.1: In-process Python API, command/env parity, judge.enabled audit parity, and native multi-arch GHCR image"],["Harness","v0.1.0","2026-12-07","Stable","Introduces incident triage and delivery with a local write gate.","https://github.com/aywengo/kafka-sre-harness-local/releases/tag/v0.1.0",471931499,"2026-12-07T07:16:00Z","v0.1.0: Local-first Kafka SRE harness with verifier, GitOps propose & safety eval"],["Verifier","v0.1.0","2026-12-07","Stable","Introduces read-only verification over local HTTP and MCP.","https://github.com/aywengo/kafka-sre-verifier-mcp/releases/tag/v0.1.0",471931282,"2026-12-07T07:15:44Z","v0.1.0: Deterministic Kafka SRE verifier MCP + cloud readiness"],["Ontology","v0.3.0","2026-12-07","Stable","Defines ownership, action and evidence terms alongside verdicts and drift checks. Match the contract digest.","https://github.com/aywengo/kafka-sre-ontology/releases/tag/v0.3.0",471850571,"2026-12-07T05:28:12Z","v0.3.0: Verification verdict contracts & extended CLI/MCP drift"],["Model","v5.0.0-preview.2","2026-12-06","Preview","Adds NVIDIA and llama.cpp builds. Review output for incomplete credential redaction.","https://github.com/aywengo/kafka-sre-llm/releases/tag/v5.0.0-preview.2",470862424,"2026-12-06T03:19:04Z","v5.0.0-preview.2: Gemma 4 31B fine-tuned for the kafka-sre-llm retrieval runtime, NVIDIA builds (M8 preview)"],["Model","v5.0.0-preview.1","2026-12-05","Preview","Introduces a fine-tuned Gemma 4 31B checkpoint for supervised experiments.","https://github.com/aywengo/kafka-sre-llm/releases/tag/v5.0.0-preview.1",469936544,"2026-12-05T02:00:11Z","v5.0.0-preview.1: Gemma 4 31B fine-tuned for the kafka-sre-llm retrieval runtime (M8 preview)"],["Model","v4.1.0","2026-11-29","Stable","Locks installer dependencies and records RE evaluations. Installer B needs macOS 14+ and Python 3.12 or 3.13.","https://github.com/aywengo/kafka-sre-llm/releases/tag/v4.1.0",462450530,"2026-11-29T15:28:13Z","v4.1.0: installer B (hash-locked dependencies), and RE as a named, measured configuration"],["Model","v4.0.1","2026-11-28","Stable","Adds the first installer while retaining v4.0.0 results.","https://github.com/aywengo/kafka-sre-llm/releases/tag/v4.0.1",461868995,"2026-11-28T21:21:58Z",""],["Model","v4.0.0","2026-11-28","Stable","Uses Gemma 4 31B for retrieval. The measured configuration missed the harm target.","https://github.com/aywengo/kafka-sre-llm/releases/tag/v4.0.0",461385470,"2026-11-28T07:36:26Z",""],["Model","v3.2.0","2026-11-22","Stable","Documents ranking and factuality experiments that missed their targets.","https://github.com/aywengo/kafka-sre-llm/releases/tag/v3.2.0",454714001,"2026-11-22T20:03:34Z",""],["Model","v3.1.1","2026-11-22","Stable","Repairs setup from a clean checkout without changing the evaluation.","https://github.com/aywengo/kafka-sre-llm/releases/tag/v3.1.1",454390577,"2026-11-22T11:13:35Z","v3.1.1: the published setup works from a fresh clone"],["Model","v3.1.0","2026-11-21","Stable","Adds streaming, retrieval and answer checking on the base model.","https://github.com/aywengo/kafka-sre-llm/releases/tag/v3.1.0",454054100,"2026-11-21T23:19:42Z",""]]};
-const sources = [
-  ['Harness','harness-local',1476514490],
-  ['Model','llm',1446072445],
-  ['Verifier','verifier-mcp',1485188692],
-  ['Ontology','ontology',1475702965]
-]
-function requireValid(ok) {
-  if (!ok) throw Error('Incomplete or inconsistent public release data')
-}
-
-function retryDelay(headers, now){
-  const retry=headers.get('retry-after')?.trim()
-  const reset=headers.get('x-ratelimit-reset')
-  let delay=0
-  if(/^\d+$/.test(retry)) delay=Number(retry)*1000
-  else if(retry && new Date(retry).toUTCString()===retry) delay=Date.parse(retry)-now
-  if(/^\d+$/.test(reset)) delay=Math.max(delay,Number(reset)*1000-now)
-  return Math.min(3600000,delay>0?delay:600000)
-}
-
-async function readPublic(url, signal) {
-  const response = await fetch(url, {
-    signal, redirect:'error', credentials:'omit', referrerPolicy:'no-referrer',
-    cache:'no-cache'
-  })
-  requireValid(response.url===url && !response.redirected)
-  if([403,429,503].includes(response.status)){
-    const error=Error('Public API unavailable')
-    error.delay=retryDelay(response.headers,Date.now())
-    throw error
-  }
-  requireValid(response.status===200 &&
-    response.headers.get('content-type')?.startsWith('application/json'))
-  const reader=response.body.getReader()
-  const decoder=new TextDecoder('utf-8',{fatal:true})
-  let bytes=0, json=''
-  for (;;) {
-    const {value,done}=await reader.read()
-    if(done) return JSON.parse(json+decoder.decode())
-    bytes+=value.length
-    if(bytes>4194304){await reader.cancel(); throw Error('Oversized response')}
-    json+=decoder.decode(value,{stream:true})
-  }
-}
-
-function releaseRow(component,base,web,release,previous,asOf){
-  const {id,tag_name:tag,published_at:time,prerelease,name}=release
-  requireValid(release.draft===false && typeof prerelease==='boolean' &&
-    Number.isSafeInteger(id) && id>0 && release.url===base+'/releases/'+id &&
-    typeof time==='string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(time) &&
-    new Date(time).toISOString()===time.replace('Z','.000Z') && Date.parse(time)<=asOf &&
-    typeof tag==='string' && /^[a-zA-Z0-9][a-zA-Z0-9._+/-]{0,159}$/.test(tag) &&
-    !tag.includes('..') && !tag.includes('//') && !tag.includes('/.') && !tag.endsWith('/') &&
-    (name===null || typeof name==='string' && name.length<=256 && !/[\p{Cc}\p{Cf}]/u.test(name)))
-  const prefix=web+'/releases/tag/'
-  const url=prefix+encodeURIComponent(tag)
-  requireValid(release.html_url===url || release.html_url===prefix+tag)
-  const old=previous.find(row=>row[6]===id || (!row[6] && row[1]===tag))
-  const preview=prerelease || /(?:^|[-./_])(?:preview|alpha|beta|rc|dev|nightly|snapshot|pre)\d*(?:$|[-.+/_])/i.test(tag) ||
-    /^v?\d+\.\d+\.\d+-/.test(tag)
-  return [component,tag,time.slice(0,10),preview?'Preview':'Stable',
-    old?.[4] || '',url,id,time,name===tag?'':name||'']
-}
-
-async function componentRows([component,suffix,id], saved) {
-  const repo='aywengo/kafka-sre-'+suffix
-  const base='https://api.github.com/repos/'+repo
-  const web='https://github.com/'+repo
-  const previous=saved.filter(row=>row[0]===component)
-  const rows=new Map(), tags=new Set()
-  const signal=AbortSignal.timeout(15000)
-  const info=await readPublic(base,signal)
-  requireValid(info.id===id && info.full_name===repo && info.private===false && info.visibility==='public')
-  for(let page=1;;page++){
-    requireValid(page<=5)
-    const batch=await readPublic(base+'/releases?per_page=100&page='+page,signal)
-    requireValid(Array.isArray(batch) && batch.length<=100)
-    for(const release of batch){
-      if(release.draft===true) continue
-      const row=releaseRow(component,base,web,release,previous,Date.now())
-      const [,tag,,,,,id]=row
-      if(rows.has(id)){
-        requireValid(JSON.stringify(rows.get(id))===JSON.stringify(row))
-        continue
-      }
-      requireValid(!tags.has(tag))
-      tags.add(tag)
-      rows.set(id,row)
-    }
-    if(batch.length<100) break
-  }
-  requireValid(rows.size && previous.every(row=>row[6]?rows.has(row[6]):tags.has(row[1])))
-  return [...rows.values()]
-}
-
-function byPublication(a,b){
-  return b[7].localeCompare(a[7]) || b[6]-a[6]
-}
-
-async function collect(saved){
-  const failed=[]
-  const groups=await Promise.all(sources.map(async source=>{
-    try{return await componentRows(source,saved)}
-    catch{
-      failed.push(source[0])
-      return saved.filter(row=>row[0]===source[0])
-    }
-  }))
-  return {failed,rows:groups.flat().sort(byPublication)}
-}
-// Fixed keys keep storage bounded across snapshot updates. File copies never use storage.
-const minute=60000, freshFor=12*minute, keepFor=30*24*60*minute
-const maxChars=512*1024
-function save(key,value){
-  try{
-    const text=JSON.stringify(value)
-    if(text.length<=maxChars) localStorage.setItem(key,text)
-  }catch{} // Storage may be disabled or full.
-}
-function load(key){
-  try{
-    const text=localStorage.getItem(key)
-    if(text && text.length<=maxChars) return JSON.parse(text)
-  }catch{}
-}
-
-function restore(state,now){
-  const {source:[component,suffix],key,baseline,rows}=state
-  const pause=load(key+'.retry')
-  if(Number.isSafeInteger(pause) && pause>now && pause<=now+60*minute) state.retry=pause
-  try{
-    const {at,items,base}=load(key)
-    requireValid(base===baseline && Number.isSafeInteger(at) && at<=now && now-at<=keepFor &&
-      Array.isArray(items) && items.length>=rows.length && items.length<=500)
-    const repo='aywengo/kafka-sre-'+suffix
-    const api='https://api.github.com/repos/'+repo
-    const ids=new Set(),tags=new Set()
-    const result=items.map(item=>{
-      requireValid(Array.isArray(item) && item.length===6)
-      const [tag,channel,url,id,time,name]=item
-      requireValid(!ids.has(id) && !tags.has(tag) && typeof name==='string')
-      ids.add(id)
-      tags.add(tag)
-      const row=releaseRow(component,api,'https://github.com/'+repo,{
-        id, tag_name:tag, name, draft:false, prerelease:channel==='Preview',
-        published_at:time, url:api+'/releases/'+id, html_url:url
-      },rows,at)
-      requireValid(row[3]===channel && row[5]===url)
-      return row
-    })
-    requireValid(rows.every(row=>ids.has(row[6])))
-    state.rows=result
-    state.at=at
-  }catch{} // Leave the entire component on its embedded baseline.
-}
-
-function utc(ms){
-  return new Date(ms).toISOString().slice(0,16).replace('T',' ')+' UTC'
-}
-
-async function refreshComponent(state){
-  try{
-    // Reject partial replies even if the missing ID only appeared after publication.
-    const rows=await componentRows(state.source,state.rows)
-    state.at=Date.now()
-    state.rows=rows
-    state.label='Checked GitHub '+utc(state.at)
-    save(state.key,{at:state.at,base:state.baseline,
-      items:rows.map(([,tag,,channel,,url,id,time,name])=>[tag,channel,url,id,time,name])})
-    save(state.key+'.retry',0)
-  }catch(error){
-    state.retry=Date.now()+(error.delay || 2*minute)
-    save(state.key+'.retry',state.retry)
-    state.label='Refresh failed · '+fallback(state)
-  }
-}
-function fallback(state){
-  const value=state.at?'Stale cache as of '+utc(state.at):'Saved snapshot '+snapshot.date
-  return value+(state.retry?' · Retry after '+utc(state.retry):'')
-}
-
-function startCatalog(){
-  if(location.protocol!=='https:'){
-    show(snapshot.rows,'Offline · showing saved data')
-    return
-  }
-  const now=Date.now()
-  const states=sources.map(source=>{
-    const rows=snapshot.rows.filter(row=>row[0]===source[0])
-    // Bind to exact upstream metadata, including same-day promotions and edits.
-    const baseline=JSON.stringify(rows.map(r=>[r[6],r[1],r[3],r[7],r[8]]))
-    const state={source,rows,baseline,key:'stream-sre.releases.v1.'+source[2]}
-    restore(state,now)
-    if(state.at && now-state.at<freshFor) state.label='Cached as of '+utc(state.at)
-    else if(!navigator.onLine || state.retry) state.label=fallback(state)
-    else state.pending=true
-    return state
-  })
-  function render(checking){
-    const labels=new Map()
-    for(const state of states){
-      const label=state.label || fallback(state)
-      if(!labels.has(label)) labels.set(label,[])
-      labels.get(label).push(state.source[0])
-    }
-    const summary=[...labels].map(([label,names])=>names.length===4?label:names.join(', ')+' · '+label)
-    if(checking) summary.unshift('Showing saved data while checking GitHub')
-    if(!navigator.onLine) summary.unshift('Offline')
-    show(states.flatMap(state=>state.rows).sort(byPublication),summary.join(' / '))
-  }
-  const pending=states.filter(state=>state.pending)
-  render(pending.length)
-  if(pending.length) Promise.all(pending.map(refreshComponent)).then(()=>render(false))
-}
 const add=(el,type,value)=>{
  const a=document.createElement(type)
  a.textContent=value
@@ -1201,10 +987,11 @@ for(const container of document.querySelectorAll('.browser')){
  else renderReleases=render
 }
 
-function show(rows, message){
+function show(rows){
+ const sources=[['Harness','harness-local'],['Model','llm'],['Verifier','verifier-mcp'],['Ontology','ontology']]
  const latest=document.querySelector('#latest')
  latest.replaceChildren()
- document.querySelector('#freshness').textContent=rows.length+' releases · '+message+(message.includes('Saved snapshot ')?'':' · Saved snapshot '+snapshot.date)
+ document.querySelector('#freshness').textContent=rows.length+' releases · Snapshot '+snapshot.date+' UTC'
  for(const [name,suffix] of sources){
    const group=rows.filter(row=>row[0]===name)
    const line=add(latest,'div','')
@@ -1221,7 +1008,7 @@ function show(rows, message){
  renderReleases(rows)
 }
 
-startCatalog()
+show(snapshot.rows)
 
 const viewer=document.querySelector('#viewer')
 for(const shot of document.querySelectorAll('.shot')) shot.onclick=()=>{
