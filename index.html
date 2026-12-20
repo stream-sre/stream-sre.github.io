@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com/repos/aywengo/">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src https://www.youtube-nocookie.com/embed/xaptitWYkhk; connect-src https://api.github.com/repos/aywengo/">
 <link rel="icon" href="data:,"><title>Stream SRE · AI-powered site reliability engineering for Apache Kafka</title>
 <style>:root{--ink:#102c38;--green:#00694e;--line:#c6d6d1;--mint:#9aefcf;--paper:#f8faf6}
 *{box-sizing:border-box}
@@ -213,6 +213,20 @@ aside{gap:12px;max-height:calc(100vh - 140px);overflow:auto}
 }
 
 @media print{blockquote{break-inside:avoid}.steps div{font-size:10pt}}
+
+#walkthrough{scroll-margin-top:125px;background:white;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:10px;padding:clamp(16px,3vw,28px);break-inside:avoid}
+#walkthrough h3{margin:8px 0 12px}
+#walkthrough p{font-size:17px;margin-bottom:14px}
+#walkthrough p:last-child{margin:0}
+#player button{background:var(--ink);color:var(--mint);font-weight:bold;margin-right:8px}
+#player small{display:inline-block}
+#player iframe{display:block;width:100%;aspect-ratio:16/9;border:none;border-radius:6px}
+@media print{
+ #player{display:none}
+ #walkthrough{padding:10pt}
+ #walkthrough p{font-size:10pt}
+ #walkthrough .citations a:first-child:after{content:" (" attr(href) ")";font-weight:normal}
+}
 </style></head>
 <body id="top">
 <header><div class="rail">
@@ -283,7 +297,20 @@ aside{gap:12px;max-height:calc(100vh - 140px);overflow:auto}
 <p>Once the terminal prints <code>http://127.0.0.1:14173/</code>, open that address in your browser. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal to stop. This example selects port 14173 instead of the default 4173.</p>
 <p>Expect <strong>No check yet</strong> on each example environment. Leave the check and connection controls alone. The fixture writes a report to the outbox. It does not populate these cards.</p>
 <div class="citations"><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/quick-start.md#run-the-dashboard">Dashboard setup ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/96e9155c8d615ac6bc95d2f3783beed6d3197ca7/docs/quick-start.md">Released quick start ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/faq.md">Troubleshooting ↗</a></div>
-<p>For real findings, <a href="#daily">configure a test namespace</a> and run an authorized check.</p></section>
+<p>For real findings, <a href="#daily">configure a test namespace</a> and run an authorized check.</p>
+<div id="walkthrough">
+<b>Video / TheAywengo</b>
+<h3>Kafka SRE Harness walkthrough</h3>
+<p>Filmed before v0.3.0, the walkthrough clones <code>main</code>. Its dashboard on port 4173 shows data from a demo Strimzi cluster in kind. Follow the <a href="#first-run">v0.3.0 ZIP steps</a> for the offline sample. The dashboard on 14173 starts with “No check yet”. You can skip the optional <a href="#install">Mac Assistant installer</a>.</p>
+<div id="player"><button type="button" hidden aria-describedby="connection">▶&nbsp; Play sample from 1:34</button> <small id="connection">Playing connects to YouTube.</small></div>
+<div class="citations"><a href="https://www.youtube.com/watch?v=xaptitWYkhk">Watch on YouTube ↗</a>
+<a href="https://www.youtube.com/watch?v=xaptitWYkhk&amp;t=84s">1:24 Setup</a>
+<a href="https://www.youtube.com/watch?v=xaptitWYkhk&amp;t=94s">1:34 Offline sample</a>
+<a href="https://www.youtube.com/watch?v=xaptitWYkhk&amp;t=198s">3:18 Model mode</a>
+<a href="https://www.youtube.com/watch?v=xaptitWYkhk&amp;t=341s">5:41 Dashboard</a>
+<a href="https://www.youtube.com/watch?v=xaptitWYkhk&amp;t=438s">7:18 Troubleshooting</a></div>
+<p>The video simplifies model routing and trust levels. Review <a href="#privacy">what leaves your machine</a> and <a href="#safety">which actions need approval</a>.</p>
+</div></section>
 <section id="daily"><b>03 / On shift</b><h2>What changed since the last deploy?</h2>
 <h3>Before rollout</h3>
 <p>Start with a dedicated Strimzi test namespace. Confirm the context with <code>kubectl config get-contexts</code>. Use credentials limited to reading Kafka resources, pods and events there, including list access. Keep log access separate. Use the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/how-to.md#point-at-a-cluster">cluster setup guide</a> to create <code>config/clusters.json</code>. Replace the example context, namespace and Kafka resource name with your authorized values. Keep <code>demo</code> as the local alias.</p>
@@ -328,7 +355,7 @@ aside{gap:12px;max-height:calc(100vh - 140px);overflow:auto}
 <p>Setup can download software and models. This paper separately checks public GitHub releases when opened online. Open a saved HTML copy offline to use its embedded snapshot.</p></section>
 <section id="install"><b>Install / Stable releases</b>
 <h2>Kafka SRE Assistant</h2>
-<p>Already have a local endpoint? <a href="#privacy">Configure the harness directly</a>. The optional v4.1.0 source installer sets up local documentation search and model chat on a Mac. For the dashboard alone, <a href="#local">start the lightweight harness</a> with Node.js 20+.</p>
+<p>Already have a local endpoint? <a href="#privacy">Configure the harness directly</a>. The optional v4.1.0 source installer sets up local documentation search and model chat on a Mac. For the dashboard alone, <a href="#local">start the lightweight harness</a> with Node.js 20+. <a href="#walkthrough">Watch the harness walkthrough</a>.</p>
 <a class="primary" href="https://codeload.github.com/aywengo/kafka-sre-llm/zip/refs/tags/v4.1.0">Download v4.1.0 source ZIP ↓</a>
 <div class="citations"><a href="https://github.com/aywengo/kafka-sre-llm/blob/v4.1.0/README.md#one-command-install-v410-installer-b">Official installation guide ↗</a><a href="https://github.com/aywengo/kafka-sre-llm/releases/tag/v4.1.0">Release notes ↗</a></div>
 <h3>Before you download the model</h3>
@@ -753,6 +780,20 @@ for(const pre of document.querySelectorAll('pre:not(.output)')){
      button.textContent='Selected · copy manually'
    }
    setTimeout(()=>button.textContent='Copy',2500)
+ }
+}
+
+const play=document.querySelector('#player button')
+if(location.protocol==='https:' && navigator.onLine){
+ play.hidden=false
+ play.onclick=()=>{
+   const frame=document.createElement('iframe')
+   frame.title='Kafka SRE Harness walkthrough by TheAywengo'
+   frame.referrerPolicy='origin'
+   frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture'
+   frame.src='https://www.youtube-nocookie.com/embed/xaptitWYkhk?start=94&autoplay=1&playsinline=1'
+   play.parentNode.replaceChildren(frame)
+   frame.focus()
  }
 }
 </script></body></html>
