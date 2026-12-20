@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self'; frame-src https://www.youtube-nocookie.com/embed/xaptitWYkhk; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self'; frame-src https://www.youtube-nocookie.com/embed/xaptitWYkhk; connect-src 'none'; worker-src blob:">
 <link rel="icon" href="data:,"><title>Stream SRE · AI-powered site reliability engineering for Apache Kafka</title>
 <style>:root{--ink:#102c38;--green:#00694e;--line:#c6d6d1;--mint:#9aefcf;--paper:#f8faf6}
 *{box-sizing:border-box}
@@ -526,6 +526,92 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 #custom-runbooks .snippet,.rb-files{margin:8pt 0}
 .rb-files li{font-size:10pt;padding:5pt}
 }
+
+#runbook-flow,#runbook-playground,#rb-offline{scroll-margin-top:155px}
+#runbook-flow{width:100%;max-width:none;padding:0 18px 16px;margin:26px 0;font:16px/1.35 Arial;overflow-wrap:anywhere}
+#runbook-flow figcaption{padding:14px 0}
+#runbook-flow :focus-visible{outline:3px solid #ffc276;outline-offset:2px}
+.lf-intro,.lf-foot,.lf-next{margin-top:12px}
+.lf-foot,.lf-intro{color:#d7e9eb;font-size:15px}
+.lf-foot a,.lf-next strong,.lf-query strong{color:var(--mint)}
+.lf-query{padding:10px 12px;border:1px solid #83a2ae;border-radius:8px}
+.lf-query code,.lf-lane code,.lf-out code{font:14px/1.35 monospace}
+.lf-rule{margin:10px 0;text-align:center;font-size:15px}
+.lf-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lf-lane{display:grid;text-align:center;border-radius:8px 8px 0 0;padding:9px 5px 0;background:#204251;align-content:space-between}
+.lf-lane strong{margin:3px 0}
+.lf-lane span{font-size:15px;font-weight:bold}
+.lf-lane i{font:24px/1.1 Arial}
+.lf-hit{color:var(--mint);border:2px solid currentColor;border-bottom:0}
+.lf-stop{color:#ffdcab;border:2px dashed currentColor}
+.lf-lane code,.lf-lane strong{color:white}
+.lf-out{background:var(--paper);color:var(--ink);border-radius:0 0 8px 8px;padding:12px 16px}
+.lf-out b,.lf-out>code{display:block}
+.lf-out ol{padding-left:22px;margin:4px 0}
+.lf-out li::marker{font-weight:bold}
+.lf-out>code{border-top:1px solid #a7c7bd;padding-top:6px}
+#runbook-playground{margin:30px 0}
+.lp-editor{padding:18px;border:1px solid #a3caba;border-top:4px solid var(--green);border-radius:8px;background:#e4efe8;font:16px/1.4 Arial}
+.lp-editor :is(input,textarea,select){display:block;width:100%;min-width:0;background:white;color:var(--ink);border:1px solid #607c7b;border-radius:6px;font:16px/1.4 monospace;padding:10px}
+.lp-editor textarea{resize:vertical;min-height:84px;white-space:pre-wrap;overflow-wrap:anywhere}
+.lp-editor label{display:block;font-weight:bold;margin:12px 0 6px}
+.lp-editor button{min-height:44px;background:white;font:bold 15px/1.2 Arial}
+.lp-editor button:hover{background:#d5f8e9}
+.lp-top,.lp-bottom,.lp-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.lp-top label,.lp-bottom span{margin:0 auto 0 0}
+.lp-bottom{margin-top:8px;font-size:14px}
+.lp-line{border-top:1px solid #90ab9e;padding-top:14px;margin-top:12px}
+.lp-line label{margin:0}
+.lp-line select{flex:1 1 200px;font-family:Arial}
+#lp-test{background:var(--green);color:white;margin-top:12px;padding:12px 24px}
+#lp-summary,#lp-copied{padding-top:8px;font-weight:bold}
+#lp-results>div,#lp-results>strong{display:block;margin-top:10px}
+.lp-hit{padding:12px;background:white;border-left:4px solid var(--green)}
+.lp-hit strong{display:block;color:var(--green)}
+.lp-hit code{display:block;white-space:pre-wrap;font-size:14px;padding:5px 0}
+.lp-hit div{font-size:14px;margin-bottom:10px}
+.lp-fallback{margin-top:12px}
+@media screen{
+.lp-editor:not([hidden])+.lp-fallback{display:none}
+}
+@media screen and (max-width:620px){
+#runbook-flow,.lp-editor{padding:10px;font-size:15px}
+#runbook-flow figcaption{padding:0 0 6px}
+.lf-lanes{gap:6px}
+.lf-lane{padding:6px 3px 0}
+.lf-lane strong,.lf-lane span,.lf-rule,.lf-intro,.lf-foot{font-size:14px}
+.lf-lane code{font-size:13px}
+.lf-out,.lf-query{padding:9px}
+.lp-top label{width:100%}
+.lp-editor button{padding:8px;font-size:14px}
+}
+@media print{
+.lp-editor{display:none!important}
+#runbook-flow{color:var(--ink);background:white;margin:8pt 0;padding:0;font:9pt/1.15 Arial}
+#runbook-flow *{color:var(--ink)}
+#runbook-flow figcaption,.lf-intro,.lf-foot{font-size:9pt;margin:0;padding:3pt 0}
+#runbook-flow .rv-state{display:grid;grid-template-columns:24% 40% 36%;padding:4pt 0;border-top:1px solid var(--line);align-items:center}
+#runbook-flow .rv-choice{grid-column:1;border:0;padding:0}
+.lf-query{grid-column:2/4;padding:2pt;border:0}
+#runbook-flow code{font:8pt/1.15 monospace}
+.lf-rule,.lf-lane i,.lf-out b{display:none}
+.lf-lanes{grid-column:1/3;gap:4pt}
+.lf-lane,.lf-out{font-size:9pt;padding:2pt;background:white;border:1px solid #749084;border-radius:0}
+.lf-lane strong,.lf-lane span{font-size:8pt;margin:0}
+.lf-out ol{margin:0;padding-left:13pt}
+.lf-out>code{display:none}
+.lf-next{grid-column:1/-1;margin:2pt 0}
+#runbook-playground{margin:6pt 0}
+#runbook-playground .citations{margin:4pt 0}
+#lookup-2 .lf-query,#lookup-3 .lf-query,#lookup-4 .lf-query{display:none}
+#runbook-flow .rv-state{grid-template-columns:20% 39% 41%}
+#runbook-flow .rv-choice{grid-column:1}
+#runbook-flow .lf-query{grid-column:2/4}
+#runbook-flow .lf-next{margin:2pt 0}
+#runbook-flow .lf-intro:after{content:" Local filenames take precedence before validation. Only valid files reach case-insensitive pattern matching."}
+#runbook-playground{break-before:page}
+#runbook-playground>p:first-of-type,#runbook-playground .citations{display:none}
+}
 #privacy figure{width:100%;max-width:none;margin:24px 0;break-inside:avoid;font:16px/1.45 Arial,sans-serif}
 #hybrid{scroll-margin-top:155px;font-size:clamp(30px,3vw,40px)}
 #hybrid a{color:var(--green)}
@@ -994,7 +1080,7 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <a href="#under-replicated"><b>02 / Replication</b>Under-replicated partitions</a>
 <a href="#crashloop"><b>03 / Broker</b>CrashLoopBackOff</a>
 </div>
-<div class="citations"><a href="#custom-runbooks">Add a team runbook ↓</a><a href="#lag-diagram">Lag chart</a><a href="#replica-diagram">Replica map</a><a href="#restart-diagram">Restart cycle</a></div>
+<div class="citations"><a href="#custom-runbooks">Add a team runbook ↓</a><a href="#runbook-flow">Matching diagram</a><a href="#lag-diagram">Lag chart</a><a href="#replica-diagram">Replica map</a><a href="#restart-diagram">Restart cycle</a></div>
 <p>Match a report line to a Markdown procedure, review its checks and decide when to escalate. The harness ships four examples. Try the broker procedure with the <a href="#triage">bundled incident</a> offline.</p>
 <p>The three stories here use invented measurements, separate from the <a href="#incident">single-broker lab</a>. The reads below require an authorized operator with read-only access to the intended cluster. Keep output local and redact sensitive details before escalation.</p></section>
 <section id="lag"><b>04.1 / Consumer lag</b><h2>Why is one partition late?</h2>
@@ -1113,6 +1199,7 @@ kubectl --context "${CTX:?}" -n "${NS:?}" logs demo-broker-0 \
 </section>
 <section id="custom-runbooks"><b>04.4 / Harness v0.3.0</b>
 <h2>Add a team runbook</h2>
+<div class="citations"><a href="#runbook-flow">See how matching works ↓</a><a href="#runbook-playground">Test your Markdown ↓</a><a href="#rb-offline">Offline CLI steps ↓</a></div>
 <p>A runbook helps the on-call engineer decide what to check next. The three <a href="#runbooks">walkthroughs above</a> illustrate incidents. The harness ships four Markdown files in <a href="https://github.com/aywengo/kafka-sre-harness-local/tree/v0.3.0/examples/runbooks"><code>examples/runbooks/</code></a>. All four are available to the matching command on a fresh extraction.</p>
 <ul class="rb-files">
 <li><code>broker-pod-not-ready.md</code>Unready broker pod</li>
@@ -1121,7 +1208,1688 @@ kubectl --context "${CTX:?}" -n "${NS:?}" logs demo-broker-0 \
 <li><code>cluster-unreadable.md</code>Gap in environment access</li>
 </ul>
 <p>There’s no dedicated consumer lag or under-replication file in this set. The model project’s runbooks in <a href="#docs">Documentation</a> and any verifier knowledge bundle are separate from these files.</p>
-<h3>1 · Get a finding offline</h3>
+<figure id="runbook-flow" aria-labelledby="lf-title">
+<figcaption><a id="lf-title" href="#runbook-flow">From finding to runbook</a> · Simulation</figcaption>
+<div class="lf-intro">You pass a triage line to the CLI. Only the two candidate paths are shown. The other three examples miss every preset.</div>
+<div class="rv-switch" role="group" aria-label="Compare runbook lookups" hidden><button type="button" aria-controls="lookup-1">1 · Bundled</button><button type="button" aria-controls="lookup-2">2 · Add team file</button><button type="button" aria-controls="lookup-3">3 · Same name</button><button type="button" aria-controls="lookup-4">4 · Invalid override</button><button type="button" aria-controls="lookup-5">5 · No match</button></div>
+<div aria-live="polite" aria-atomic="true"><div class="rv-state" id="lookup-1"><div class="rv-choice">1 · Bundled</div>
+<div class="lf-query"><strong>Operator runs</strong> <code>node src/cli.mjs runbooks --match 'Pod demo-broker-0 phase Running, not ready: kafka CrashLoopBackOff restarts 4'</code></div>
+<div class="lf-rule">↓ Local filename wins first · Validate remaining files · Match <code>Applies to</code> ignoring case</div>
+<div class="lf-lanes"><div class="lf-lane lf-stop">
+<code>runbooks/</code><strong>Empty</strong>
+<span>No local file</span><i aria-hidden="true">×</i></div><div class="lf-lane lf-hit">
+<code>examples/<wbr>runbooks/</code><strong>broker-pod-not-ready.md</strong>
+<span>Match 1 · Pod pattern</span><i aria-hidden="true">↓</i></div></div>
+<div class="lf-out"><b>CLI excerpt · Exit 0</b><ol><li><code>broker-pod-not-ready.md  (example)</code> · A broker pod is not ready</li></ol><code>kubectl --context CONTEXT -n NAMESPACE describe pod POD</code></div>
+<div class="lf-next"><strong>Operator → </strong>Compare the example’s Decide table with the actual container exit.</div></div><div class="rv-state" id="lookup-2"><div class="rv-choice">2 · Add team file</div>
+<div class="lf-query"><strong>Operator runs</strong> <code>node src/cli.mjs runbooks --match 'Pod demo-broker-0 phase Running, not ready: kafka CrashLoopBackOff restarts 4'</code></div>
+<div class="lf-rule">↓ Local filename wins first · Validate remaining files · Match <code>Applies to</code> ignoring case</div>
+<div class="lf-lanes"><div class="lf-lane lf-hit">
+<code>runbooks/</code><strong>orders-broker.md</strong>
+<span>Match 1 · Specific pod</span><i aria-hidden="true">↓</i></div><div class="lf-lane lf-hit">
+<code>examples/<wbr>runbooks/</code><strong>broker-pod-not-ready.md</strong>
+<span>Match 2 · Pod pattern</span><i aria-hidden="true">↓</i></div></div>
+<div class="lf-out"><b>CLI excerpt · Exit 0</b><ol><li><code>orders-broker.md  (own)</code> · Orders broker handoff</li><li><code>broker-pod-not-ready.md  (example)</code> · A broker pod is not ready</li></ol><code>kubectl --context CONTEXT -n NAMESPACE describe pod POD</code></div>
+<div class="lf-next"><strong>Operator → </strong>Review both procedures. The orders team’s checks appear first because the filenames differ.</div></div><div class="rv-state" id="lookup-3"><div class="rv-choice">3 · Same name</div>
+<div class="lf-query"><strong>Operator runs</strong> <code>node src/cli.mjs runbooks --match 'Pod demo-broker-0 phase Running, not ready: kafka CrashLoopBackOff restarts 4'</code></div>
+<div class="lf-rule">↓ Local filename wins first · Validate remaining files · Match <code>Applies to</code> ignoring case</div>
+<div class="lf-lanes"><div class="lf-lane lf-hit">
+<code>runbooks/</code><strong>broker-pod-not-ready.md</strong>
+<span>Match 1 · Specific pod</span><i aria-hidden="true">↓</i></div><div class="lf-lane lf-stop">
+<code>examples/<wbr>runbooks/</code><strong>broker-pod-not-ready.md</strong>
+<span>Hidden · Same name</span><i aria-hidden="true">×</i></div></div>
+<div class="lf-out"><b>CLI excerpt · Exit 0</b><ol><li><code>broker-pod-not-ready.md  (own)</code> · Orders broker handoff</li></ol><code>kubectl --context CONTEXT -n NAMESPACE describe pod POD</code></div>
+<div class="lf-next"><strong>Operator → </strong>Read the team procedure. The local filename replaced the example in this lookup.</div></div><div class="rv-state" id="lookup-4"><div class="rv-choice">4 · Invalid override</div>
+<div class="lf-query"><strong>Operator runs</strong> <code>node src/cli.mjs runbooks --match 'Pod demo-broker-0 phase Running, not ready: kafka CrashLoopBackOff restarts 4'</code></div>
+<div class="lf-rule">↓ Local filename wins first · Validate remaining files · Match <code>Applies to</code> ignoring case</div>
+<div class="lf-lanes"><div class="lf-lane lf-stop">
+<code>runbooks/</code><strong>broker-pod-not-ready.md</strong>
+<span>Skipped · Missing Applies to</span><i aria-hidden="true">×</i></div><div class="lf-lane lf-stop">
+<code>examples/<wbr>runbooks/</code><strong>broker-pod-not-ready.md</strong>
+<span>Hidden · Same name</span><i aria-hidden="true">×</i></div></div>
+<div class="lf-out"><b>CLI excerpt</b><strong>No runbook matches.</strong> · Exit 1</div>
+<div class="lf-next"><strong>Operator → </strong>Run node src/cli.mjs runbooks to see the problem. Fix the local pattern and retest. No fallback occurs.</div></div><div class="rv-state" id="lookup-5"><div class="rv-choice">5 · No match</div>
+<div class="lf-query"><strong>Operator runs</strong> <code>node src/cli.mjs runbooks --match 'Kafka demo version 4.0.0, Ready=False (NotReady): Under-replicated partitions'</code></div>
+<div class="lf-rule">↓ Local filename wins first · Validate remaining files · Match <code>Applies to</code> ignoring case</div>
+<div class="lf-lanes"><div class="lf-lane lf-stop">
+<code>runbooks/</code><strong>orders-broker.md</strong>
+<span>Miss · Expected Pod</span><i aria-hidden="true">×</i></div><div class="lf-lane lf-stop">
+<code>examples/<wbr>runbooks/</code><strong>broker-pod-not-ready.md</strong>
+<span>Miss · Expected Pod</span><i aria-hidden="true">×</i></div></div>
+<div class="lf-out"><b>CLI excerpt</b><strong>No runbook matches.</strong> · Exit 1</div>
+<div class="lf-next"><strong>Operator → </strong>The line starts with Kafka. None of the four examples or the team pattern applies. Record the gap and ask the owner.</div></div></div>
+<div class="lf-foot">The CLI prints checks without running them. Review the decision table and target first. <a href="#runbook-playground">Try your own text ↓</a></div>
+</figure>
+<div id="runbook-playground">
+<h3>Runbook playground</h3>
+<p>Preview one local Markdown file against the four v0.3.0 examples. Use sanitized text only. Edits stay in this tab. The preview needs no model or verifier, reads no files and runs no commands. Copy your work before leaving.</p>
+<div class="lp-editor" hidden>
+<div class="lp-top"><label for="lp-name">Local filename</label><button type="button" id="lp-blank">Start blank</button><button type="button" id="lp-reset">Reset example</button></div>
+<input id="lp-name" type="text" maxlength="120" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="lp-limits">
+<label for="lp-text">Runbook Markdown</label>
+<textarea id="lp-text" rows="10" maxlength="12288" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-describedby="lp-limits"></textarea>
+<div class="lp-bottom"><span id="lp-limits">One .md filename · 120 characters<br>Markdown · 12,288 characters</span><button type="button" id="lp-copy">Copy Markdown</button></div>
+<div id="lp-copied" role="status"></div>
+<div class="lp-line"><label for="lp-sample">Sample finding</label><select id="lp-sample"><option value="Pod demo-broker-0 phase Running, not ready: kafka CrashLoopBackOff restarts 4">Unready broker</option><option value="Kafka demo version 4.0.0, Ready=False (NotReady): Under-replicated partitions">Under-replication</option><option value="Disk demo-broker-1 (data-0-demo-broker-1) 18.4% free, 147.2 of 800.0 GiB, below the 20% minimum">broker-disk-low</option><option value="demo is unreachable: Unable to connect to the server: dial tcp 127.0.0.1:6443: connect: connection refused">cluster-unreadable</option><option value="KafkaConnector sink-orders (east-connect) Ready=False (NotReady), connector state FAILED, tasks not ready: task-0, task-1 FAILED: Cannot convert the record value to the column type">connector-task-failed</option><option value="">Custom text</option></select></div>
+<label for="lp-finding">Finding or gap · up to 1,024 characters</label>
+<textarea id="lp-finding" rows="3" maxlength="1024" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+<button type="button" id="lp-test">Test match →</button>
+<div id="lp-summary" role="status" aria-atomic="true"></div>
+<div id="lp-results"></div>
+</div>
+<p class="lp-fallback">With scripting off or on paper, follow the CLI exercise below to test your file.</p>
+<div class="citations"><a href="#rb-offline">Verify with the offline CLI ↓</a><a href="#runbook-flow">Compare the preset paths ↑</a><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/src/runbooks.mjs">v0.3.0 parser ↗</a></div>
+</div>
+<script id="lp-worker" type="text/plain">/* Derived from aywengo/kafka-sre-harness-local v0.3.0 (96e9155c8d615ac6bc95d2f3783beed6d3197ca7).
+   Modified for an offline worker: combined shell classification from src/policy.mjs,
+   findingsFrom from src/report.mjs and parsing from src/runbooks.mjs.
+   Removed module declarations, filesystem loading and unrelated functions.
+   Bundled metadata and checks extracted from examples/runbooks/.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+*/
+/**
+ * Read-only gate for kubectl, oc, helm, and Kafka admin CLIs.
+ *
+ * read    — safe to run (allow is true)
+ * confirm — mutates a cluster or registry; the environment's trust decides
+ * block   — secrets, tokens, or shell injection; never unlocked
+ *
+ * Every result is { allow, kind, reason, actionClass }. actionClass is read,
+ * write or destructive (null for a block). A call that is not positively known
+ * to be a read or a write is destructive: an unknown call is never read as safe.
+ * When a call matches both, destructive wins.
+ */
+
+// Shell chaining, substitution, redirection and ANSI-C quoting. Brace expansion needs a
+// quote-aware scan of its own (hasBraceExpansion).
+const META = /[;&|`<>]|\n|\$\(|\$\{|\$'/;
+
+// A credential in a command-line flag name or value (kubectl, oc, helm, Kafka tools).
+const CREDENTIAL_WORDS = "token|password|passwd|secret|credential|authorization|api[-_ ]?key|bearer|passphrase|private[-_ ]?key";
+const CREDENTIAL_NAME = new RegExp(CREDENTIAL_WORDS, "i");
+const CREDENTIAL_ASSIGN = new RegExp(`(?:${CREDENTIAL_WORDS})=`, "i");
+
+// A credential in an MCP tool argument: a key, or a string value.
+const ARGUMENT_KEY = new RegExp(CREDENTIAL_WORDS, "i");
+// A key that is one of these words, alone or as a part (set-cookie, x_auth).
+const ARGUMENT_KEY_PARTS = new Set(["cookie", "cookies", "auth", "cred", "creds"]);
+// A string value is refused when it assigns a credential (a credential word, an optional closing quote and
+// spaces, then : or =) or embeds a flag whose name holds a credential word. A word alone is not refused.
+const ARGUMENT_CREDENTIAL_VALUE = new RegExp(`(?:${CREDENTIAL_WORDS})["']?\\s*[:=]`, "i");
+const CREDENTIAL_FLAG_TEXT = new RegExp(`(?:^|\\s)-{1,2}[A-Za-z0-9_.-]*(?:${CREDENTIAL_WORDS})`, "i");
+// A name followed by an optional closing quote, optional spaces, then : or =. The name is the whole run of
+// characters directly before that which are not whitespace, a quote, a backtick, a backslash (an escaped quote
+// in JSON text), ? & # (so a URL is judged by its parameter, not its path), : = or a comma.
+const NAME_ASSIGNMENT = /([^\s"'`\\?&#:=,]+)["']?\s*[:=]/g;
+// A whole value that is the name of a custom header: x- and then name characters.
+const CUSTOM_HEADER_NAME = /^x-[a-z0-9_.-]+$/;
+// Whole values that name a header carrying a credential.
+const CREDENTIAL_HEADERS = new Set(["authorization", "proxy-authorization", "cookie", "set-cookie"]);
+// A URL with user information: :// then anything but / whitespace ? #, then @.
+const USER_INFO_URL = /:\/\/[^/\s?#]*@/;
+
+// User information after // anywhere in a word: a scheme-relative URL (//user:pass@host), one glued to a short
+// flag (-s//u:pw@host) or after =.
+const SCHEME_RELATIVE_USER_INFO = /\/\/[^/\s?#]*@/;
+
+// A command-line word that is, or holds, a URL with user information.
+function hasUserInfo(word) {
+  return USER_INFO_URL.test(word) || SCHEME_RELATIVE_USER_INFO.test(word);
+}
+
+// Variables that move the cluster a kubectl or helm command reaches (the kubeconfig, or where it is found).
+const TARGET_VARIABLES = ["HOME", "KUBECONFIG", "HELM_KUBECONTEXT", "HELM_KUBEAPISERVER", "HELM_NAMESPACE", "HELM_KUBETOKEN"];
+
+const MAX_ARGUMENT_DEPTH = 32;
+
+const READ_VERBS = new Set([
+  "get",
+  "describe",
+  "logs",
+  "top",
+  "api-resources",
+  "api-versions",
+  "explain",
+  "version",
+  "cluster-info",
+  "diff",
+  "wait",
+]);
+
+// Flags that take a separate value, before the verb and after it.
+const VALUE_FLAGS = new Set([
+  "--context",
+  "--cluster",
+  "--user",
+  "--namespace",
+  "-n",
+  "--kubeconfig",
+  "--as",
+  "--as-group",
+  "--as-uid",
+  "--cache-dir",
+  "--certificate-authority",
+  "--client-certificate",
+  "--client-key",
+  "--token",
+  "--password",
+  "--username",
+  "--request-timeout",
+  "-s",
+  "--server",
+  "-o",
+  "--output",
+  "-l",
+  "--selector",
+  "-c",
+  "--container",
+  "--tail",
+  "--since",
+  "--since-time",
+  "--field-selector",
+  "--sort-by",
+  "--chunk-size",
+  "--subresource",
+  "--tls-server-name",
+  "--proxy-url",
+  "-v",
+  "--v",
+  "--vmodule",
+  "--log-flush-frequency",
+  "--stderrthreshold",
+]);
+
+// Flags with no value that may stand before the verb. Any other flag there that is not
+// --flag=value hides where the verb is.
+const KUBE_BOOLEAN_FLAGS = new Set([
+  "--insecure-skip-tls-verify",
+  "--warnings-as-errors",
+  "--disable-compression",
+  "--match-server-version",
+  "--add-dir-header",
+  "--alsologtostderr",
+  "--logtostderr",
+  "--skip-headers",
+  "--skip-log-headers",
+  "-h",
+  "--help",
+]);
+
+// Flags that take a value and matter only when finding the resource a verb
+// acts on (not when finding the verb itself).
+const RESOURCE_VALUE_FLAGS = new Set([
+  "-f",
+  "--filename",
+  "-k",
+  "--kustomize",
+  "-p",
+  "--patch",
+  "--patch-file",
+  "--type",
+  "--replicas",
+  "--grace-period",
+  "--timeout",
+  "--image",
+  "--field-manager",
+  "--overrides",
+]);
+
+const KUBE_WRITE_VERBS = new Set([
+  "annotate",
+  "label",
+  "patch",
+  "apply",
+  "edit",
+  "scale",
+  "set",
+  "cordon",
+  "uncordon",
+  "create",
+  "taint",
+  "expose",
+  "rollout",
+]);
+
+const KUBE_ROLLOUT_READS = new Set(["status", "history"]);
+
+const HELM_WRITE_VERBS = new Set(["install", "upgrade", "rollback"]);
+
+const HELM_VALUE_FLAGS = new Set([
+  "-n",
+  "--namespace",
+  "--kube-context",
+  "--kubeconfig",
+  "--kube-apiserver",
+  "--kube-as-user",
+  "--kube-as-group",
+  "--kube-ca-file",
+  "--burst-limit",
+  "--qps",
+  "--registry-config",
+  "--repository-cache",
+  "--repository-config",
+]);
+
+const HELM_BOOLEAN_FLAGS = new Set(["--debug", "-h", "--help"]);
+
+// `helm get` subcommands that print credential values or Secret manifests.
+const HELM_GET_SECRET_SUBS = new Set(["values", "all", "manifest", "hooks"]);
+
+const HARD_BLOCK_VERBS = new Set(["exec", "debug", "attach", "cp", "rsh", "rsync"]);
+
+// Any binary named kafka-<words> (with .sh or .bat) is a Kafka admin tool, except this harness's own.
+const KAFKA_TOOL = /^kafka-[a-z0-9]+(?:-[a-z0-9]+)*(?:\.sh|\.bat)?$/;
+const OWN_TOOL = /^kafka-sre(?:-|\.|$)/;
+
+const KAFKA_DESTRUCTIVE_FLAGS = [
+  "--delete",
+  "--delete-config",
+  "--delete-offsets",
+  "--reset-offsets",
+  "--execute",
+  "--remove",
+  "--bootstrap-controller",
+];
+
+const KAFKA_WRITE_FLAGS = ["--create", "--alter", "--add-config", "--add"];
+
+// A call is a read only with one of these. --bootstrap-server only says where to connect.
+const KAFKA_READ_FLAGS = ["--list", "--describe", "--verify"];
+
+const MCP_READ_PREFIXES = [
+  "get_",
+  "list_",
+  "describe_",
+  "export_",
+  "compare_",
+  "check_",
+];
+
+// A name part ending in "_" matches anywhere in the tool name; any other part
+// must be a whole word of it. A tool that is neither a read nor one of the write
+// parts is destructive, so the destructive list only names the common cases.
+const MCP_WRITE_PARTS = ["register", "create", "update", "alter", "restart", "pause", "resume", "approve", "add_"];
+
+const MCP_DESTRUCTIVE_PARTS = ["delete", "remove", "drop", "clear", "restore", "migrate", "scale", "reset", "stop_"];
+
+// A tool whose name has one of these as a word runs code or opens a session.
+const MCP_BLOCKED_NAME_PARTS = new Set([
+  "exec",
+  "execute",
+  "attach",
+  "debug",
+  "shell",
+  "shells",
+  "rsh",
+  "ssh",
+]);
+
+// These name code only together with a verb that runs it: run_command, eval_script. get_commands reads.
+const MCP_CODE_NAME_PARTS = new Set(["command", "commands", "script", "scripts", "code"]);
+const MCP_RUN_PARTS = new Set(["run", "eval"]);
+
+function tokenize(command) {
+  const out = [];
+  let cur = "";
+  let quote = null;
+  for (const c of command) {
+    if (quote) {
+      if (c === quote) quote = null;
+      else cur += c;
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      quote = c;
+      continue;
+    }
+    if (c === " " || c === "\t") {
+      if (cur) out.push(cur);
+      cur = "";
+      continue;
+    }
+    cur += c;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+// A word with its backslashes removed, as a POSIX shell passes it on.
+function unescaped(token) {
+  return token.replace(/\\/g, "");
+}
+
+function baseName(token) {
+  const parts = token.split(/[/\\]/);
+  return parts[parts.length - 1];
+}
+
+function isAssignment(token) {
+  return /^[A-Za-z_][A-Za-z0-9_]*=/.test(token);
+}
+
+function flagTakesValue(flag) {
+  const name = flag.split("=")[0];
+  return VALUE_FLAGS.has(name);
+}
+
+function resourceIsSecret(resource) {
+  if (!resource) return false;
+  return resource
+    .split(",")
+    .some((part) => /^(secret|secrets)(\.|\/|$)/i.test(part));
+}
+
+function tokenIsSecretPath(token) {
+  return /\/secrets?(?:\/|$|\?)/i.test(token);
+}
+
+function mcpMatches(leaf, parts) {
+  return parts.some((part) => {
+    if (part.endsWith("_")) return leaf.includes(part);
+    return new RegExp(`(?:^|_)${part}(?:_|$)`).test(leaf);
+  });
+}
+
+// Brace expansion: an unquoted { ... , ... } (or { ... .. ... }) in one word. A quoted JSON body, and
+// a brace with no comma (stash@{0}), are not expansions.
+function hasBraceExpansion(command) {
+  let quote = null;
+  const stack = [];
+  for (let i = 0; i < command.length; i += 1) {
+    const c = command[i];
+    if (quote) {
+      if (c === quote) quote = null;
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      quote = c;
+    } else if (c === " " || c === "\t") {
+      stack.length = 0;
+    } else if (c === "{") {
+      stack.push(false);
+    } else if (c === "," || (c === "." && command[i + 1] === ".")) {
+      if (stack.length) stack[stack.length - 1] = true;
+    } else if (c === "}") {
+      if (stack.length && stack.pop()) return true;
+    }
+  }
+  return false;
+}
+
+function shellFragment(command) {
+  return META.test(command) || hasBraceExpansion(command);
+}
+
+// ---- which command is it? ---------------------------------------------------------------------------
+
+// The names a command word can mean: as written, with a Windows path or directory dropped, lower case, and
+// with a trailing .exe dropped; and again with backslashes removed (k\ubectl is kubectl to a POSIX shell).
+// A backslash is not an escape to tokenize: on PowerShell it separates a path.
+function binaryNames(token) {
+  const clean = (text) => baseName(text).toLowerCase().replace(/\.exe$/, "");
+  return [clean(token), clean(token.replace(/\\/g, ""))];
+}
+
+function gatedKind(token) {
+  for (const name of binaryNames(token)) {
+    if (name === "kubectl" || name === "oc") return "kube";
+    if (name === "helm") return "helm";
+    if (KAFKA_TOOL.test(name) && !OWN_TOOL.test(name)) return "kafka";
+  }
+  return "";
+}
+
+// An unquoted ?, * or [ : a shell expands it against the file names of the working directory, so the
+// word the program receives is not the word that was written. Quote-aware, like the brace scan.
+function hasUnquotedGlob(command) {
+  let quote = null;
+  for (const c of command) {
+    if (quote) {
+      if (c === quote) quote = null;
+    } else if (c === '"' || c === "'") {
+      quote = c;
+    } else if (c === "?" || c === "*" || c === "[") {
+      return true;
+    }
+  }
+  return false;
+}
+
+const SHELLS = new Set(["bash", "sh", "zsh", "dash", "ksh", "fish", "pwsh", "powershell"]);
+const POWERSHELLS = new Set(["pwsh", "powershell"]);
+// Shell flags that take a value of their own, so `bash -o posix -c '...'` finds its -c.
+const SHELL_VALUE_FLAGS = ["-o", "-O", "+o", "+O", "--rcfile", "--init-file"];
+const POWERSHELL_VALUE_FLAGS = [
+  "-executionpolicy", "-ep", "-workingdirectory", "-wd", "-configurationname", "-inputformat", "-outputformat",
+  "-version", "-windowstyle", "-settingsfile", "-custompipename",
+];
+
+// Programs that run the rest of their command line, and the flags of their own that take a value.
+const WRAPPER_VALUE_FLAGS = {
+  env: ["-u", "--unset", "-C", "--chdir"],
+  command: [],
+  exec: ["-a"],
+  sudo: ["-u", "-g", "-C", "-h", "-p", "-r", "-t", "-U", "-D", "-R", "--user", "--group", "--host", "--prompt", "--role", "--type", "--other-user", "--chdir", "--chroot"],
+  doas: ["-u", "-C"],
+  nohup: [],
+  time: ["-f", "-o", "--format", "--output"],
+  timeout: ["-s", "-k", "--signal", "--kill-after"],
+  nice: ["-n", "--adjustment"],
+  xargs: ["-n", "-I", "-L", "-P", "-s", "-d", "-E", "-a", "-J", "--max-args", "--replace", "--max-lines", "--max-procs", "--max-chars", "--delimiter", "--arg-file", "--eof"],
+  watch: ["-n", "--interval"],
+  stdbuf: [],
+  setsid: [],
+  busybox: [],
+  caffeinate: ["-t", "-w"],
+  arch: ["-e", "-d"],
+  ionice: ["-c", "-n", "-p", "-P", "-u", "--class", "--classdata", "--pid", "--pgid", "--uid"],
+  flock: ["-w", "-E", "--timeout", "--conflict-exit-code"],
+  script: ["-t", "-T", "-I", "-O", "-B", "-E", "-o", "-m"],
+  chrt: [],
+  taskset: ["-c", "--cpu-list"],
+  find: [],
+  ssh: ["-b", "-c", "-D", "-E", "-e", "-F", "-I", "-i", "-J", "-L", "-l", "-m", "-O", "-o", "-p", "-Q", "-R", "-S", "-W", "-w"],
+  su: [],
+  runuser: [],
+  // Run the words that follow as another user, in another root or on another host. Their own flags are not
+  // parsed: a later word that names a gated binary makes the call unclear (see OPAQUE_WRAPPERS).
+  pkexec: [],
+  run0: [],
+  setpriv: [],
+  sg: [],
+  chroot: [],
+  autossh: [],
+  mosh: [],
+  parallel: ["-j", "-n", "-N", "-a", "-S", "-L", "-I", "-d", "--jobs", "--max-args", "--arg-file", "--sshlogin", "--sshloginfile", "--slf", "--delimiter"],
+};
+
+// Programs that add arguments of their own when they run: the gate cannot see the full argument list.
+const RUNTIME_WRAPPERS = new Set(["xargs", "parallel"]);
+
+// Programs that run the command somewhere other than where this machine's trust and ownership evidence apply.
+const ELSEWHERE_WRAPPERS = {
+  ssh: "ssh runs it on another host, where this machine's trust and ownership evidence do not apply",
+  sudo: "sudo runs it as another user, with that user's home and kubeconfig, where this machine's trust and ownership evidence do not apply",
+  doas: "doas runs it as another user, with that user's home and kubeconfig, where this machine's trust and ownership evidence do not apply",
+  su: "su runs it as another user, with that user's home and kubeconfig, where this machine's trust and ownership evidence do not apply",
+  runuser: "runuser runs it as another user, with that user's home and kubeconfig, where this machine's trust and ownership evidence do not apply",
+  pkexec: "pkexec runs it as another user (root), with that user's home and kubeconfig, where this machine's trust and ownership evidence do not apply",
+  run0: "run0 runs it as another user (root), with that user's home and kubeconfig, where this machine's trust and ownership evidence do not apply",
+  setpriv: "setpriv runs it as another user, with that user's home and kubeconfig, where this machine's trust and ownership evidence do not apply",
+  sg: "sg runs it as another user and group, with that user's home and kubeconfig, where this machine's trust and ownership evidence do not apply",
+  chroot: "chroot runs it in another root, with another home and kubeconfig, where this machine's trust and ownership evidence do not apply",
+  autossh: "autossh runs it on another host, where this machine's trust and ownership evidence do not apply",
+  mosh: "mosh runs it on another host, where this machine's trust and ownership evidence do not apply",
+};
+
+// Wrappers whose own flags are not parsed. A call through one that names a gated binary is unclear and carries
+// the elsewhere reason; one that names none is not this gate's business.
+const OPAQUE_WRAPPERS = new Set(["pkexec", "run0", "setpriv", "sg", "chroot", "autossh", "mosh"]);
+
+// The opaque wrappers whose first word after the flags is the program (pkexec, run0, setpriv).
+const SIMPLE_FORM_WRAPPERS = new Set(["pkexec", "run0", "setpriv"]);
+
+// Other names for a wrapper that are read as the same wrapper.
+const WRAPPER_ALIASES = { genv: "env", gxargs: "xargs", gfind: "find", sem: "parallel" };
+
+// su and runuser flags that take a value of their own.
+const SU_VALUE_FLAGS = ["-s", "--shell", "-g", "--group", "-G", "--supp-group", "-w", "--whitelist-environment", "-T", "--session-command-timeout"];
+
+// Every long option of su and runuser, and of the wrappers whose command is a flag value.
+const SU_LONG_OPTIONS = [
+  "--command", "--session-command", "--shell", "--group", "--supp-group", "--login", "--fast", "--preserve-environment",
+  "--whitelist-environment", "--pty", "--user", "--help", "--version",
+];
+const FLOCK_LONG_OPTIONS = [
+  "--shared", "--exclusive", "--unlock", "--nonblock", "--timeout", "--wait", "--conflict-exit-code", "--close", "--command",
+  "--no-fork", "--verbose", "--help", "--version",
+];
+const SCRIPT_LONG_OPTIONS = [
+  "--append", "--command", "--echo", "--return", "--flush", "--force", "--quiet", "--log-in", "--log-out", "--log-io",
+  "--logging-format", "--log-timing", "--timing", "--output-limit", "--help", "--version",
+];
+
+// A long option written out in full when the token is an unambiguous prefix of one (the =value kept), as getopt_long
+// reads it. An exact name wins; an ambiguous or unknown one is returned as written.
+function canonicalLong(token, longOptions) {
+  const eq = token.indexOf("=");
+  const name = eq === -1 ? token : token.slice(0, eq);
+  if (name.length < 3) return token;
+  const matches = longOptions.includes(name) ? [name] : longOptions.filter((long) => long.startsWith(name));
+  if (matches.length !== 1) return token;
+  return eq === -1 ? matches[0] : `${matches[0]}${token.slice(eq)}`;
+}
+
+// What su and runuser run: { script } for -c / --command (a command line for the user's shell), { argv } for
+// `runuser -u USER [--] cmd args`, and otherwise the words after the user name. The first word that is not a flag
+// is the user name for su, and for runuser without -u.
+function unwrapSwitchUser(wrapper, tokens, elsewhere) {
+  let named = false;
+  for (let i = 0; i < tokens.length; i += 1) {
+    let token = tokens[i];
+    if (token === "--") return { argv: tokens.slice(i + 1), assigns: [], elsewhere };
+    // A long option may be abbreviated to any unambiguous prefix, and takes its value after = or as the next word.
+    if (token.startsWith("--")) token = canonicalLong(token, SU_LONG_OPTIONS);
+    if (token === "-c" || token === "--command" || token === "--session-command" || /^-[A-Za-z]*c$/.test(token)) return { script: tokens[i + 1] ?? "", assigns: [], elsewhere };
+    if (token.startsWith("--command=")) return { script: token.slice("--command=".length), assigns: [], elsewhere };
+    if (token.startsWith("--session-command=")) return { script: token.slice("--session-command=".length), assigns: [], elsewhere };
+    if (/^-c./.test(token)) return { script: token.slice(2), assigns: [], elsewhere };
+    if (wrapper === "runuser" && (token === "-u" || token === "--user")) {
+      return { argv: tokens.slice(tokens[i + 2] === "--" ? i + 3 : i + 2), assigns: [], elsewhere };
+    }
+    if (wrapper === "runuser" && token.startsWith("--user=")) return { argv: tokens.slice(i + 1), assigns: [], elsewhere };
+    if (token.startsWith("-") && token !== "-") {
+      if (!token.includes("=") && SU_VALUE_FLAGS.includes(token)) i += 1;
+    } else if (token !== "-" && !named) {
+      named = true; // the user name
+    } else if (token !== "-") {
+      return { argv: tokens.slice(i), assigns: [], elsewhere };
+    }
+  }
+  return { argv: [], assigns: [], elsewhere };
+}
+
+const FIND_EXEC_FLAGS = ["-exec", "-execdir", "-ok", "-okdir"];
+
+// The long options of env that matter here. GNU env takes any unambiguous prefix of a long option.
+const ENV_LONG_OPTIONS = ["--ignore-environment", "--unset", "--chdir", "--split-string"];
+
+// An abbreviated long option of env, as the full option (with its =value kept).
+function canonicalEnvOption(token) {
+  if (!token.startsWith("--") || token.length < 3) return token;
+  const [name, ...value] = token.split("=");
+  const full = ENV_LONG_OPTIONS.find((long) => long.startsWith(name));
+  if (!full) return token;
+  return value.length ? `${full}=${value.join("=")}` : full;
+}
+
+// env -S 'line' is env's own argument line: its words are read like the words that follow env, so a leading
+// -i, -u NAME or NAME=value in it counts. Returns the words with each -S replaced by its line (and each
+// abbreviated long option written out), and the lines, which still get the fragment and glob checks.
+// -S may sit anywhere in a cluster of short flags (-vS, -iS): the rest of the cluster after it, if any, else the
+// next word, is the line. A line may hold -S again; that is expanded the same way, to a bounded depth, and past
+// it `overflow` is set.
+const MAX_ENV_SPLITS = 4;
+
+function expandEnvSplit(tokens) {
+  const out = [];
+  const scripts = [];
+  let queue = tokens;
+  let i = 0;
+  let splits = 0;
+  while (i < queue.length) {
+    const token = canonicalEnvOption(queue[i]);
+    if (token === "--" || (!token.startsWith("-") && !isAssignment(token))) break;
+    let line;
+    let kept = "";
+    if (token === "--split-string") {
+      line = queue[i + 1] ?? "";
+      i += 2;
+    } else if (token.startsWith("--split-string=")) {
+      line = token.slice("--split-string=".length);
+      i += 1;
+    } else if (!token.startsWith("--") && token.length > 1) {
+      for (let j = 1; j < token.length; j += 1) {
+        if (token[j] === "S") {
+          const attached = token.slice(j + 1);
+          line = attached || (queue[i + 1] ?? "");
+          i += attached ? 1 : 2;
+          kept = j > 1 ? token.slice(0, j) : "";
+          break;
+        }
+        // These take a value: the rest of the cluster, or the next word.
+        if ("uCPa".includes(token[j])) break;
+      }
+    }
+    if (line !== undefined) {
+      // env reads \_ (and \t \n \f \r \v) in a -S string as a space.
+      line = line.replace(/\\[_tnfrv]/g, " ");
+      splits += 1;
+      if (splits > MAX_ENV_SPLITS) return { tokens: [], scripts, overflow: true };
+      scripts.push(line);
+      if (kept) out.push(kept);
+      queue = [...tokenize(line), ...queue.slice(i)];
+      i = 0;
+      continue;
+    }
+    out.push(token);
+    i += 1;
+    if (["-u", "--unset", "-C", "--chdir"].includes(token) && i < queue.length) {
+      out.push(queue[i]);
+      i += 1;
+    }
+  }
+  out.push(...queue.slice(i));
+  return { tokens: out, scripts };
+}
+
+// How many words a flag takes: 2 when its value is the next word. A short cluster (-tp) takes a value
+// when the last letter does; a letter earlier in the cluster has its value attached.
+function flagWidth(token, valueFlags) {
+  if (token.includes("=")) return 1;
+  if (valueFlags.includes(token)) return 2;
+  if (token.length > 2 && token[1] !== "-") {
+    for (let j = 1; j < token.length; j += 1) {
+      if (valueFlags.includes(`-${token[j]}`)) return j === token.length - 1 ? 2 : 1;
+    }
+  }
+  return 1;
+}
+
+// The command flag in a cluster of short flags (-qc, -cLINE), or null: c counts only while every letter before it
+// takes no value for this program. A letter that takes a value ends the scan (-Tc is -T with the value "c").
+function clusterCommand(token, valueFlags) {
+  if (!/^-[A-Za-z]{2,}/.test(token)) return null;
+  for (let j = 1; j < token.length; j += 1) {
+    if (token[j] === "c") return j === token.length - 1 ? { next: true } : { glued: token.slice(j + 1) };
+    if (valueFlags.includes(`-${token[j]}`)) return null;
+  }
+  return null;
+}
+
+// A wrapper whose first word after its flags is not the program: flock FILE cmd, script FILE cmd, chrt PRIORITY
+// cmd, taskset MASK cmd (not with -c), ssh HOST cmd.
+const WRAPPER_SKIPS_WORD = new Set(["flock", "script", "chrt", "taskset", "ssh"]);
+// A flag after which the rest is a command line in one string.
+const WRAPPER_SCRIPT_FLAGS = { flock: ["-c", "--command"], script: ["-c", "--command"] };
+
+function wrapperName(token) {
+  for (const name of binaryNames(token)) {
+    if (Object.hasOwn(WRAPPER_ALIASES, name)) return WRAPPER_ALIASES[name];
+    if (Object.hasOwn(WRAPPER_VALUE_FLAGS, name) || SHELLS.has(name)) return name;
+  }
+  return "";
+}
+
+// What a wrapper runs: { argv } the words after its own flags, { script } a command line in one string
+// (`sh -c`, `env -S`), or { lookup } for `command -v`.
+function unwrap(wrapper, tokens) {
+  if (SHELLS.has(wrapper)) {
+    const powershell = POWERSHELLS.has(wrapper);
+    for (let i = 0; i < tokens.length; i += 1) {
+      const token = tokens[i];
+      if (powershell) {
+        if (/^-c(?:o(?:m(?:m(?:a(?:n(?:d)?)?)?)?)?)?$/i.test(token)) return { script: tokens.slice(i + 1).join(" ") };
+        if (!token.startsWith("-")) return { argv: tokens.slice(i) };
+        if (POWERSHELL_VALUE_FLAGS.includes(token.toLowerCase())) i += 1;
+        continue;
+      }
+      if (SHELL_VALUE_FLAGS.includes(token)) {
+        i += 1;
+        continue;
+      }
+      if (token.startsWith("--rcfile=") || token.startsWith("--init-file=")) continue;
+      if (!token.startsWith("-") && !token.startsWith("+")) return { argv: tokens.slice(i) };
+      if (/^-[A-Za-z]*c[A-Za-z]*$/.test(token) || token === "--command") return { script: tokens[i + 1] ?? "" };
+    }
+    return { argv: [] };
+  }
+  if (wrapper === "find") {
+    // Every execution action, each from the word after the flag to a word that is exactly ";", or a "+"
+    // right after "{}", or the end. Any other word, a "+" or "\;" included, is an argument of the action.
+    // A shell removes the backslashes of \{\} before find sees it, so {} is compared with them removed.
+    const actions = [];
+    let closed = 0;
+    for (let i = 0; i < tokens.length; i += 1) {
+      if (!FIND_EXEC_FLAGS.includes(tokens[i])) continue;
+      let end = i + 1;
+      while (end < tokens.length && tokens[end] !== ";" && !(tokens[end] === "+" && end - 1 > i && unescaped(tokens[end - 1]) === "{}")) end += 1;
+      if (tokens[end] === ";") closed += 1;
+      actions.push(tokens.slice(i + 1, end));
+      i = end;
+    }
+    return { actions, closed, assigns: [] };
+  }
+  let scripts = [];
+  if (wrapper === "env") {
+    let overflow;
+    ({ tokens, scripts, overflow } = expandEnvSplit(tokens));
+    if (overflow) return { overflow: true, assigns: [], elsewhere: "env -S is nested too deeply to read, so the command may run with another home or kubeconfig than the one the gate matched" };
+  }
+  const elsewhere = wrapperElsewhere(wrapper, tokens);
+  if (wrapper === "su" || wrapper === "runuser") return unwrapSwitchUser(wrapper, tokens, elsewhere);
+  const valueFlags = WRAPPER_VALUE_FLAGS[wrapper];
+  const scriptFlags = WRAPPER_SCRIPT_FLAGS[wrapper] ?? [];
+  const assigns = [];
+  const longOptions = wrapper === "flock" ? FLOCK_LONG_OPTIONS : wrapper === "script" ? SCRIPT_LONG_OPTIONS : null;
+  // flock and script take their options in any order: after FILE there may be more (flock FILE --command=...).
+  const optionsAfterFile = wrapper === "flock" || wrapper === "script";
+  const remoteCommands = [];
+  const commandLines = [];
+  let usedCpuList = false;
+  let skippedWord = false;
+  let i = 0;
+  while (i < tokens.length) {
+    let token = tokens[i];
+    if (token === "--") {
+      i += 1;
+      break;
+    }
+    if (wrapper === "env" && isAssignment(token)) {
+      assigns.push(token);
+      i += 1;
+      continue;
+    }
+    if (!token.startsWith("-")) {
+      if (optionsAfterFile && !skippedWord) {
+        skippedWord = true;
+        i += 1;
+        continue;
+      }
+      break;
+    }
+    if (longOptions && token.startsWith("--")) token = canonicalLong(token, longOptions);
+    if (wrapper === "env") {
+      // env -S 'command line': the value is the command to run.
+      if (token === "-S" || token === "--split-string") return { script: tokens[i + 1] ?? "", assigns, elsewhere };
+      if (token.startsWith("--split-string=")) return { script: token.slice("--split-string=".length), assigns, elsewhere };
+      if (/^-S./.test(token)) return { script: token.slice(2), assigns, elsewhere };
+    }
+    if (optionsAfterFile) {
+      // The command flag: -c, --command, or -c at the start of a cluster whose earlier letters take no value (-qc).
+      // A cluster whose earlier letter takes a value (-Tc: the timing file "c") is that flag with its glued value.
+      // Every command flag is collected; the loop goes on, since a later one may run something else.
+      let value;
+      let width = 1;
+      if (scriptFlags.includes(token)) {
+        value = tokens[i + 1] ?? "";
+        width = 2;
+      } else if (token.startsWith("--command=")) {
+        value = token.slice("--command=".length);
+      } else {
+        const cluster = clusterCommand(token, valueFlags);
+        if (cluster) {
+          value = cluster.next ? (tokens[i + 1] ?? "") : cluster.glued;
+          width = cluster.next ? 2 : 1;
+        }
+      }
+      if (value !== undefined) {
+        commandLines.push(value);
+        i += width;
+        continue;
+      }
+    }
+    if (wrapper === "ssh") {
+      // -o RemoteCommand=LINE (or -oRemoteCommand=LINE, or "RemoteCommand LINE"; the option name is not case-sensitive).
+      const option = token === "-o" ? (tokens[i + 1] ?? "") : token.startsWith("-o") ? token.slice(2) : "";
+      const remote = /^remotecommand(?:\s*=\s*|\s+)(.*)$/is.exec(option);
+      if (remote) remoteCommands.push(remote[1]);
+    }
+    if (wrapper === "command" && (token === "-v" || token === "-V")) return { lookup: true };
+    if (wrapper === "taskset" && (token === "-c" || token === "--cpu-list")) usedCpuList = true;
+    i += flagWidth(token, valueFlags);
+  }
+  if (commandLines.length === 1) return { script: commandLines[0], assigns, elsewhere };
+  // More than one command flag: every line is resolved and the strictest wins.
+  if (commandLines.length > 1) return { lines: commandLines, assigns, elsewhere };
+  if (WRAPPER_SKIPS_WORD.has(wrapper) && !usedCpuList && !skippedWord) i += 1;
+  // ssh joins every word after the destination with spaces and hands the line to a remote shell.
+  if (wrapper === "ssh") {
+    if (tokens[i] === "--") i += 1;
+    return { script: [...remoteCommands, ...tokens.slice(i)].join(" "), assigns, elsewhere };
+  }
+  let argv = tokens.slice(i);
+  if (wrapper === "timeout" && /^\d+(?:\.\d+)?[smhd]?$/.test(argv[0] ?? "")) argv = argv.slice(1);
+  return { argv, assigns, elsewhere, scripts };
+}
+
+// Why a wrapper moves the command away from this machine's trust and ownership evidence, or "": ssh runs it
+// on another host; sudo and doas run it as another user with another home; parallel -S runs it on another
+// host; env -i, --ignore-environment, a bare -, or -u/--unset of a variable that locates the kubeconfig runs it
+// with another home or kubeconfig.
+function wrapperElsewhere(wrapper, tokens) {
+  if (Object.hasOwn(ELSEWHERE_WRAPPERS, wrapper)) return ELSEWHERE_WRAPPERS[wrapper];
+  if (wrapper === "parallel") {
+    const valueFlags = WRAPPER_VALUE_FLAGS.parallel;
+    for (let i = 0; i < tokens.length; i += 1) {
+      const token = tokens[i];
+      if (token === "--") break;
+      if (!token.startsWith("-")) break;
+      if (token === "-S" || token === "--slf" || token.startsWith("--sshlogin") || (token.startsWith("-S") && !token.startsWith("--"))) {
+        return "parallel -S runs it on another host, where this machine's trust and ownership evidence do not apply";
+      }
+      if (!token.includes("=") && valueFlags.includes(token)) i += 1;
+    }
+    return "";
+  }
+  if (wrapper === "exec") {
+    // bash's exec -c clears the environment, alone or in a cluster of flags (-cl); -a takes a value.
+    for (let i = 0; i < tokens.length; i += 1) {
+      const token = tokens[i];
+      if (token === "--" || !token.startsWith("-") || token === "-") break;
+      if (token.startsWith("--")) continue;
+      for (let j = 1; j < token.length; j += 1) {
+        if (token[j] === "c") return "exec -c clears the environment, so the command runs with another home or kubeconfig than the one the gate matched";
+        if (token[j] === "a") {
+          if (j === token.length - 1) i += 1;
+          break;
+        }
+      }
+    }
+    return "";
+  }
+  if (wrapper !== "env") return "";
+  const clears = "env clears the environment, so the command runs with another home or kubeconfig than the one the gate matched";
+  const unsets = (name) => `env removes ${name} from the environment, so the command runs with another home or kubeconfig than the one the gate matched`;
+  for (let i = 0; i < tokens.length; i += 1) {
+    const token = tokens[i];
+    if (token === "--") break;
+    if (isAssignment(token)) continue;
+    if (!token.startsWith("-")) break;
+    if (token === "-" || token === "--ignore-environment") return clears;
+    let name = "";
+    if (token === "--unset" || token === "-u") {
+      name = tokens[i + 1] ?? "";
+      i += 1;
+    } else if (token.startsWith("--unset=")) {
+      name = token.slice("--unset=".length);
+    } else if (token === "--chdir") {
+      i += 1;
+    } else if (!token.startsWith("--")) {
+      // A short cluster such as -i, -0i or -uNAME: letters up to the first one that takes a value.
+      for (let j = 1; j < token.length; j += 1) {
+        const letter = token[j];
+        if (letter === "i") return clears;
+        if (letter === "u") {
+          name = token.slice(j + 1);
+          if (!name) {
+            name = tokens[i + 1] ?? "";
+            i += 1;
+          }
+          break;
+        }
+        if ("CSP".includes(letter)) {
+          if (j === token.length - 1) i += 1;
+          break;
+        }
+      }
+    }
+    if (name && TARGET_VARIABLES.includes(name.toUpperCase())) return unsets(name);
+  }
+  return "";
+}
+
+// The program word cannot be read: a variable, or a glob that a shell expands.
+function dynamicWord(word) {
+  return /[$?*[]/.test(word);
+}
+
+// Does any word, or any word inside a token (a quoted string, or a flag glued to its value with =: only a word
+// that starts with - is split there, a NAME=value word is not), name a gated binary?
+function namesGated(tokens) {
+  return tokens.some((token) => token.split(/\s+/).some((word) => (word.startsWith("-") ? word.split("=") : [word]).some((part) => part && gatedKind(part))));
+}
+
+// The words of the tokens, a quoted string split into its own words, from each word that names a gated binary
+// (also after an =) to the end: the command line that word would start.
+function gatedTails(tokens) {
+  const words = tokens.flatMap((token) => token.split(/\s+/).filter(Boolean));
+  const tails = [];
+  words.forEach((word, index) => {
+    const starts = [word, ...(word.startsWith("-") ? [...word.matchAll(/=/g)].map((match) => word.slice(match.index + 1)) : [])];
+    const start = starts.find((candidate) => candidate && gatedKind(candidate));
+    if (start) tails.push([start, ...words.slice(index + 1)]);
+  });
+  return tails;
+}
+
+// An unclear item: a shell or wrapper runs words that cannot be lined up and one of them names a gated binary.
+// A Secret or a credential is a block however it is wrapped: when the words from any gated binary to the end
+// classify as a block (of more than the bare program name), the item says so.
+function unclearItem(tokens, elsewhere) {
+  const item = { kind: "unclear", elsewhere: elsewhere ?? "" };
+  for (const tail of gatedTails(tokens)) {
+    if (tail.length < 2) continue;
+    const result = classifyArgv(tail);
+    if (result.kind === "block") {
+      item.blocked = result.reason;
+      break;
+    }
+  }
+  return item;
+}
+
+// Which commands the words run, looking through env, sudo, timeout, `sh -c "..."`, find actions and the like.
+// ONE resolution feeds the classifier, the target match and the ownership redirect. It is a list of items
+// (find can run several commands), each one of:
+//   { kind: "kube" | "helm" | "kafka", cmd, assigns, glob, runtime, elsewhere }
+//       cmd         the gated command, with the arguments' backslashes removed
+//       assigns     the NAME=value words set in front of it, on its own line or through `env`
+//       glob        the command line has an unquoted ?, * or [
+//       runtime     its arguments arrive only when it runs (xargs, parallel, or a find {} substitution)
+//       elsewhere   a reason, when it runs on another host, as another user, or with another home or kubeconfig
+//   { kind: "fragment" }  a shell fragment inside a `-c` string
+//   { kind: "dynamic" }   the program word holds a variable or a glob
+//   { kind: "unclear" }   a shell or wrapper that runs words which cannot be lined up, one of which names a gated binary
+//   { kind: "" }          nothing the gate covers
+function resolveItems(argv, depth = 0, glob = false, context = {}) {
+  const cmd = stripAssignments(argv);
+  if (!cmd.length) return [{ kind: "" }];
+  const lead = argv.slice(0, argv.length - cmd.length);
+  if (dynamicWord(cmd[0])) return [{ kind: "dynamic", elsewhere: context.elsewhere ?? "" }];
+  const kind = gatedKind(cmd[0]);
+  if (kind) {
+    return [{
+      kind,
+      cmd: [cmd[0], ...cmd.slice(1).map((token) => token.replace(/\\/g, ""))],
+      assigns: lead,
+      glob,
+      runtime: Boolean(context.runtime),
+      elsewhere: context.elsewhere ?? "",
+    }];
+  }
+  const wrapper = wrapperName(cmd[0]);
+  if (!wrapper) return [{ kind: "" }];
+  if (depth > 5) return [unclearItem(cmd.slice(1), context.elsewhere)];
+  if (OPAQUE_WRAPPERS.has(wrapper)) {
+    // The flags of these are not parsed. Leading words that start with - are skipped; when the next word is a
+    // gated binary the rest is resolved normally, with the elsewhere fact. Any other form that names a gated
+    // binary is unclear.
+    const elsewhere = context.elsewhere || ELSEWHERE_WRAPPERS[wrapper];
+    let first = 1;
+    while (first < cmd.length && cmd[first].startsWith("-")) first += 1;
+    // Only for these three: for sg the first word is a group, for chroot the new root, for autossh and mosh a host.
+    if (SIMPLE_FORM_WRAPPERS.has(wrapper) && first < cmd.length && gatedKind(cmd[first])) {
+      return resolveItems(cmd.slice(first), depth + 1, glob, { ...context, elsewhere })
+        .map((item) => (item.assigns ? { ...item, assigns: [...lead, ...item.assigns] } : item));
+    }
+    return namesGated(cmd.slice(1)) ? [unclearItem(cmd.slice(1), elsewhere)] : [{ kind: "" }];
+  }
+  const inner = unwrap(wrapper, cmd.slice(1));
+  if (inner.lookup) return [{ kind: "" }];
+  const prefix = [...lead, ...(inner.assigns ?? [])];
+  const next = {
+    runtime: Boolean(context.runtime) || RUNTIME_WRAPPERS.has(wrapper),
+    elsewhere: context.elsewhere || inner.elsewhere || "",
+    tally: context.tally,
+  };
+  if (inner.overflow) return namesGated(cmd.slice(1)) ? [unclearItem(cmd.slice(1), next.elsewhere)] : [{ kind: "" }];
+  // The lines of env -S are shell text: the same fragment and glob checks as sh -c.
+  const lines = inner.scripts ?? [];
+  if (lines.some((line) => shellFragment(line))) return [{ kind: "fragment" }];
+  const lineGlob = glob || lines.some((line) => hasUnquotedGlob(line));
+  let found;
+  if (inner.script !== undefined) {
+    if (shellFragment(inner.script)) return [{ kind: "fragment" }];
+    // The words of a string are not words of the argv: a ; that ends a find action in them is not counted.
+    found = resolveItems(tokenize(inner.script), depth + 1, glob || hasUnquotedGlob(inner.script), { ...next, tally: null });
+  } else if (inner.lines) {
+    if (inner.lines.some((line) => shellFragment(line))) return [{ kind: "fragment" }];
+    found = inner.lines.flatMap((line) => resolveItems(tokenize(line), depth + 1, glob || hasUnquotedGlob(line), { ...next, tally: null }));
+  } else if (inner.actions) {
+    // A find action with {} (also written \{\}) gets a word at run time. An action that names a gated binary it
+    // cannot line up is unclear, whatever the other actions resolve to.
+    if (next.tally) next.tally.closed += inner.closed ?? 0;
+    found = inner.actions.flatMap((action) => {
+      const items = resolveItems(action, depth + 1, glob, { ...next, runtime: next.runtime || action.some((token) => unescaped(token).includes("{}")) })
+        .filter((item) => item.kind);
+      return !items.length && namesGated(action) ? [unclearItem(action, next.elsewhere)] : items;
+    });
+  } else {
+    found = resolveItems(inner.argv, depth + 1, lineGlob, next);
+  }
+  found = found.filter((item) => item.kind);
+  // A list always has gaps: a shell or wrapper that names a gated binary anywhere is not run unseen.
+  if (!found.length) return namesGated(cmd.slice(1)) ? [unclearItem(cmd.slice(1), next.elsewhere)] : [{ kind: "" }];
+  return found.map((item) => (item.assigns ? { ...item, assigns: [...prefix, ...item.assigns] } : item));
+}
+
+function isGated(item) {
+  return item.kind === "kube" || item.kind === "helm" || item.kind === "kafka";
+}
+
+// The words of a command given as a string or as an argv array, or null for anything else.
+function wordsOf(command) {
+  if (typeof command === "string") return tokenize(command);
+  if (Array.isArray(command) && command.every((word) => typeof word === "string")) return command;
+  return null;
+}
+
+function stripAssignments(argv) {
+  let i = 0;
+  while (i < argv.length && isAssignment(argv[i])) i += 1;
+  return argv.slice(i);
+}
+
+// ---- classifying ------------------------------------------------------------------------------------
+
+// A credential in the command line of a gated binary: a flag whose name says so
+// (bare, --flag=value, or --flag value), or any argument that assigns one.
+function credentialInTokens(tokens) {
+  for (const token of tokens.slice(1)) {
+    if (token.startsWith("-") && CREDENTIAL_NAME.test(token.split("=")[0])) {
+      return "The command carries a token, password, secret or credential flag.";
+    }
+    if (CREDENTIAL_ASSIGN.test(token)) {
+      return "The command carries a password, token, secret or credential value on the command line.";
+    }
+    if (hasUserInfo(token)) {
+      return "The command carries a URL with user information (a user name or password before the @) on the command line.";
+    }
+  }
+  return "";
+}
+
+// The verb of a kubectl or oc command, and the tokens after it. A flag in front of the verb that is
+// not --flag=value, not a known value flag and not a known boolean flag hides where the verb is: then
+// verb is undefined and `unlocated` names the flag.
+function kubeParts(tokens) {
+  let i = 1;
+  while (i < tokens.length) {
+    const token = tokens[i];
+    if (!token.startsWith("-")) break;
+    if (token.includes("=")) i += 1;
+    else if (flagTakesValue(token)) i += 2;
+    else if (KUBE_BOOLEAN_FLAGS.has(token)) i += 1;
+    else return { verb: undefined, unlocated: token, rest: tokens.slice(i + 1) };
+  }
+  return { verb: tokens[i], rest: tokens.slice(i + 1) };
+}
+
+// A flag that names a file: -f, -k, their long forms, or a single-dash cluster of letters that holds f or k
+// (-Rf, -fmanifest.yaml). A cluster that starts with a short flag that takes a value (-lapp=kafka, -nkafka,
+// -ofile) is that flag with its value, not a file flag. Words after `--` belong to the command that kubectl
+// runs, not to kubectl.
+function hasFileFlag(tokens) {
+  for (const token of tokens) {
+    if (token === "--") return false;
+    if (token.startsWith("--")) {
+      if (/^--(?:filename|kustomize)(?:=|$)/.test(token)) return true;
+      continue;
+    }
+    const letters = /^-([A-Za-z]+)/.exec(token)?.[1];
+    if (!letters || "lnocpsv".includes(letters[0])) continue;
+    if (/[fk]/.test(letters)) return true;
+  }
+  return false;
+}
+
+// --force, --prune and --grace-period=0 make a call destructive whatever its verb.
+function kubeForced(tokens) {
+  for (let i = 1; i < tokens.length; i += 1) {
+    const token = tokens[i];
+    const name = token.split("=")[0];
+    if (name === "--force" || name === "--prune") return true;
+    if (name === "--grace-period") {
+      const value = token.includes("=") ? token.slice(token.indexOf("=") + 1) : tokens[i + 1];
+      if (value !== undefined && /^0+s?$/.test(value)) return true;
+    }
+  }
+  return false;
+}
+
+// Reads: the read verbs, rollout status and history, auth can-i and auth whoami. The second word of the
+// last three must directly follow the first: a flag between them hides what it is.
+function kubeIsRead(verb, rest) {
+  if (READ_VERBS.has(verb)) return true;
+  if (verb === "rollout") return KUBE_ROLLOUT_READS.has(rest[0]);
+  if (verb === "auth") return rest[0] === "can-i" || rest[0] === "whoami";
+  return false;
+}
+
+function classifyKube(tokens) {
+  const credential = credentialInTokens(tokens);
+  if (credential) return block(credential);
+  if (tokens.some(tokenIsSecretPath)) return block("Refusing to read or write Secrets.");
+  // A percent-encoded word can hide a path (/api/v1/namespaces/kafka/%73ecrets).
+  if (tokens.some((token) => /%[0-9a-f]{2}/i.test(token))) {
+    return block("Refusing a percent-encoded word in a kubectl or oc command: it can hide a Secret path.");
+  }
+
+  const parsed = kubeParts(tokens);
+  if (parsed.unlocated) {
+    // The verb cannot be located, so look at every word: a verb that runs code, kubectl config, or a Secret.
+    const words = positionalTokens(tokens.slice(1));
+    if (words.some((word) => HARD_BLOCK_VERBS.has(word) || word === "config")) {
+      return block("The command names exec, cp, config or a similar verb after a flag the gate does not know.");
+    }
+    const hidden = words.find(resourceIsSecret);
+    if (hidden) return block(`Refusing to read or write ${hidden}.`);
+    return confirm(`The flag ${parsed.unlocated} is not known, so the verb cannot be located. Put the verb first.`, "destructive");
+  }
+  const { verb, rest } = parsed;
+  if (!verb) return block("kubectl needs a verb.");
+  const words = positionalTokens(rest);
+
+  if (verb === "config") return block("kubectl config can reveal or change credentials.");
+  if (HARD_BLOCK_VERBS.has(verb)) return block(`${verb} can run code or copy data on a node.`);
+  // Every positional word is checked, also after `--` and also with a flag and a separate value in front,
+  // so nothing hides a Secret. `auth can-i get secrets` only asks a question, so only its first word counts.
+  const secret = verb === "auth" ? [words[0]].find(resourceIsSecret) : words.find(resourceIsSecret);
+  if (secret) return block(`Refusing to read or write ${secret}.`);
+  if (verb === "create" && words.some((word) => /^tokens?$/i.test(word))) {
+    return block("kubectl create token prints a credential.");
+  }
+  if ((verb === "rollout" || verb === "auth") && (rest[0] === undefined || rest[0].startsWith("-"))) {
+    return confirm(`kubectl ${verb} has a flag or nothing where its subcommand should be, so it cannot be told from a change.`, "destructive");
+  }
+  // A file can name a Secret the gate cannot see. (`logs -f` follows and `diff -f` compares; they are not reads of a named object.)
+  if ((verb === "get" || verb === "describe") && hasFileFlag(rest)) {
+    return block(`kubectl ${verb} from a file: the gate cannot see which resource the file names, so name the resource instead.`);
+  }
+  if (kubeIsRead(verb, rest)) return allow(`${verb} is read-only.`);
+  if (verb === "auth") return confirm(`kubectl auth ${rest[0] ?? "(no subcommand)"} can change access.`, "destructive");
+  // `create` is a write only from a file; `create job x -- sh -c id` runs what it is given.
+  const writes = KUBE_WRITE_VERBS.has(verb) && (verb !== "create" || hasFileFlag(rest));
+  if (writes && !kubeForced(tokens)) return confirm(`${verb} can change the cluster.`, "write");
+  return confirm(`${verb} can change or remove cluster resources.`, "destructive");
+}
+
+// The subcommand of a helm command. Same rule as for kubectl: a flag in front of it that is not
+// --flag=value, a known value flag or a known boolean flag hides where it is.
+function helmParts(tokens) {
+  let i = 1;
+  while (i < tokens.length) {
+    const token = tokens[i];
+    if (!token.startsWith("-")) break;
+    if (token.includes("=")) i += 1;
+    else if (HELM_VALUE_FLAGS.has(token)) i += 2;
+    else if (HELM_BOOLEAN_FLAGS.has(token)) i += 1;
+    else return { sub: undefined, unlocated: token, rest: tokens.slice(i + 1) };
+  }
+  return { sub: tokens[i], rest: tokens.slice(i + 1) };
+}
+
+// The verb or helm subcommand, after global flags. A value such as the context
+// name is not the verb. Undefined when a flag hides it.
+function locatedVerb(tokens) {
+  if (!Array.isArray(tokens) || tokens.length === 0) return "";
+  const name = baseName(String(tokens[0])).toLowerCase().replace(/\.exe$/, "");
+  if (name === "kubectl" || name === "oc") return kubeParts(tokens).verb ?? "";
+  if (name === "helm") return helmParts(tokens).sub ?? "";
+  return "";
+}
+
+function classifyHelm(tokens) {
+  const credential = credentialInTokens(tokens);
+  if (credential) return block(credential);
+  const parsed = helmParts(tokens);
+  const words = tokens.slice(1).filter((token) => !token.startsWith("-"));
+  // `helm get values|all|manifest|hooks` prints credential values or Secret manifests.
+  if ((parsed.sub === "get" || (parsed.unlocated && words.includes("get"))) && words.some((word) => HELM_GET_SECRET_SUBS.has(word))) {
+    return block("helm get values, all, manifest and hooks print credential values or Secret manifests.");
+  }
+  // `helm env` prints HELM_KUBETOKEN when it is set.
+  if (parsed.sub === "env" || (parsed.unlocated && words.includes("env"))) {
+    return block("helm env prints HELM_KUBETOKEN when it is set, which is a credential.");
+  }
+  if (parsed.unlocated) {
+    return confirm(`The flag ${parsed.unlocated} is not known, so the helm subcommand cannot be located. Put the subcommand first.`, "destructive");
+  }
+  const { sub, rest } = parsed;
+  const read = new Set(["list", "ls", "status", "get", "history", "show", "search", "version", "env"]);
+  // `repo list` is a read only when `list` is the word right after `repo`.
+  if (sub === "repo" && rest[0] === "list") return allow("helm repo list is read-only.");
+  if (read.has(sub)) return allow(`helm ${sub} is read-only.`);
+  const forced = tokens.some((token) => token === "--force" || token.startsWith("--force="));
+  if (HELM_WRITE_VERBS.has(sub) && !forced) return confirm(`helm ${sub} can change the cluster.`, "write");
+  return confirm(`helm ${sub ?? "(no subcommand)"} can change or remove cluster resources.`, "destructive");
+}
+
+function kafkaFlagIn(flags, names) {
+  return flags.filter((flag) => names.some((name) => flag === name || flag.startsWith(`${name}=`)));
+}
+
+function classifyKafka(tokens) {
+  const credential = credentialInTokens(tokens);
+  if (credential) return block(credential);
+  const bin = baseName(tokens[0]);
+  const flags = tokens.slice(1);
+  const destructive = kafkaFlagIn(flags, KAFKA_DESTRUCTIVE_FLAGS);
+  if (destructive.length > 0) return confirm(`${bin} ${destructive[0]} changes or removes Kafka data.`, "destructive");
+  const write = kafkaFlagIn(flags, KAFKA_WRITE_FLAGS);
+  if (write.length > 0) return confirm(`${bin} ${write[0]} changes Kafka.`, "write");
+  if (kafkaFlagIn(flags, KAFKA_READ_FLAGS).length === 0) {
+    return confirm(`${bin} has no read-only flag (--list, --describe, or --verify).`, "destructive");
+  }
+  return allow(`${bin} is a read-only invocation.`);
+}
+
+function allow(reason) {
+  return { allow: true, kind: "read", reason, actionClass: "read" };
+}
+
+function confirm(reason, actionClass) {
+  return { allow: false, kind: "confirm", reason, actionClass };
+}
+
+function block(reason) {
+  return { allow: false, kind: "block", reason, actionClass: null };
+}
+
+// How strict a result is: block, then destructive, then write, then read.
+function severity(result) {
+  if (result.kind === "block") return 3;
+  return { read: 0, write: 1, destructive: 2 }[result.actionClass] ?? 2;
+}
+
+// The result for one resolved item. `argv` is the whole command, for the `$` check.
+function classifyItem(item, argv) {
+  if (item.kind === "fragment") {
+    return block("Refusing shell chaining, substitution, or redirection. Run one command.");
+  }
+  if (item.kind === "dynamic") {
+    return confirm("The program word holds a variable or a glob, so the gate cannot tell which program runs. Write the program name out.", "destructive");
+  }
+  if (item.kind === "unclear") {
+    // A Secret, a credential or a chaining character in the words that follow a gated binary is a block, however wrapped.
+    if (item.blocked) return block(item.blocked);
+    return confirm("A shell or wrapper runs a cluster or Kafka command that the gate cannot line up. Run the command on its own.", "destructive");
+  }
+  if (!isGated(item)) {
+    // Any other binary is not this gate's business, so the credential checks below do not apply.
+    return allow("Not a cluster or Kafka admin command.");
+  }
+  // A glob is expanded against the files of the working directory: secre? may become secrets.
+  if (item.glob) {
+    return block("Refusing an unquoted ?, * or [ in a cluster or Kafka command: a shell may expand it to another word. Quote it.");
+  }
+  // A variable can hold anything (a Secret kind, a flag), so no gated command may use one.
+  if (argv.some((token) => token.includes("$"))) {
+    return block("Refusing a shell variable or substitution ($) in a cluster or Kafka command: the gate cannot see what it holds.");
+  }
+  // A chaining, substitution or redirection character in a word of the command itself. In a command string
+  // this is caught for the whole line; a list of words has no line, so each word is looked at.
+  if (item.cmd.some((token) => META.test(token))) {
+    return block("Refusing shell chaining, substitution, or redirection in a cluster or Kafka command. Run one command.");
+  }
+  // A credential set in front of the command, on its own line or through env.
+  if (item.assigns.some((token) => CREDENTIAL_ASSIGN.test(token))) {
+    return block("The command sets a token, password, secret or credential in its environment.");
+  }
+  if (item.assigns.some((token) => hasUserInfo(token))) {
+    return block("The command sets a URL with user information (a user name or password before the @) in its environment.");
+  }
+  if (item.runtime) {
+    return block(
+      "The command's arguments arrive only when it runs (xargs, parallel, or a find {} substitution), so the gate cannot see the full argument list. Run the command on its own with its arguments written out.",
+    );
+  }
+  if (item.kind === "kube") return classifyKube(item.cmd);
+  if (item.kind === "helm") return classifyHelm(item.cmd);
+  return classifyKafka(item.cmd);
+}
+
+// `glob` says the command line the words came from has an unquoted ?, * or [ (classifyShell finds out;
+// a fixed argv has no shell and no glob). A find with several actions is as strict as its strictest one.
+function classifyArgv(argv, glob = false) {
+  if (!argv.length) return block("Empty command.");
+  if (!stripAssignments(argv).length) return block("Empty command.");
+  const tally = { closed: 0 };
+  const items = resolveItems(argv, 0, glob, { tally });
+  // A list of words has no command line to scan, so when it runs a gated command, a chaining character in any
+  // word of it is refused, not only in the gated command's own words. The one exception is a word that is
+  // exactly ";" and that a real find consumed as the end of one of its actions (counted while resolving).
+  if (items.some(isGated)) {
+    let exempt = tally.closed;
+    for (const token of argv) {
+      if (token === ";" && exempt > 0) exempt -= 1;
+      else if (META.test(token)) {
+        return block("Refusing shell chaining, substitution, or redirection in a word of a command that runs kubectl, oc, helm or a Kafka tool. Run one command.");
+      }
+    }
+  }
+  let worst = null;
+  for (const item of items) {
+    const result = classifyItem(item, argv);
+    if (!worst || severity(result) > severity(worst)) worst = result;
+  }
+  return worst;
+}
+
+function classifyShell(command) {
+  if (typeof command !== "string" || command.trim() === "") return block("Empty command.");
+  if (shellFragment(command)) {
+    return block("Refusing shell chaining, substitution, brace expansion, or redirection. Run one command.");
+  }
+  return classifyArgv(tokenize(command), hasUnquotedGlob(command));
+}
+
+function positionalTokens(rest) {
+  const out = [];
+  let afterDashes = false;
+  for (let i = 0; i < rest.length; i += 1) {
+    const token = rest[i];
+    if (afterDashes) {
+      out.push(token);
+    } else if (token === "--") {
+      afterDashes = true;
+    } else if (token.startsWith("-")) {
+      if (!token.includes("=") && (flagTakesValue(token) || RESOURCE_VALUE_FLAGS.has(token))) i += 1;
+    } else {
+      out.push(token);
+    }
+  }
+  return out;
+}
+
+function findingsFrom(lines) {
+  const findings = [];
+  for (const line of lines) {
+    if (/Ready=False/.test(line) || /not ready/i.test(line)) findings.push(line);
+    else if (/^Warning /.test(line)) findings.push(line);
+    else if (/^Disk .*, below the \d+% minimum$/.test(line)) findings.push(line);
+    else if (/^Disk .*, projected below the \d+% minimum in /.test(line)) findings.push(line);
+  }
+  return findings;
+}
+const SECTIONS = ["Sign", "Check", "Decide", "Change (operator only)", "Record", "Not checked"];
+const CLI_SUBCOMMANDS = new Set(["environments", "health", "connect", "gate", "loops", "memory", "triage", "runbooks"]);
+const MAX_PATTERN = 200;
+
+function commandsIn(section) {
+  const commands = [];
+  for (const block of String(section ?? "").matchAll(/```bash\n([\s\S]*?)```/g)) {
+    for (const line of block[1].split("\n")) {
+      const text = line.trim();
+      if (text && !text.startsWith("#")) commands.push(text);
+    }
+  }
+  return commands;
+}
+
+// What a command in a runbook is: a read the gate lets through, a change it
+// holds or refuses, a command of this CLI, or something it does not recognise.
+function kindOf(command) {
+  const head = command.split(/\s+/, 1)[0];
+  if (head === "node") {
+    const match = /^node src\/cli\.mjs (\S+)/.exec(command);
+    return match && CLI_SUBCOMMANDS.has(match[1]) ? "cli" : "unknown";
+  }
+  if (/^(kubectl|oc|helm|kafka-[\w.-]+)$/.test(head)) return classifyShell(command).kind;
+  return "unknown";
+}
+
+// A runbook, read: its parts, and every way it breaks the format. `problems` is
+// empty for a runbook that is fit to publish or to follow.
+function parseRunbook(markdown) {
+  const problems = [];
+  // One leading front matter block (the verifier reads it) is not part of the
+  // runbook. Its lines are blanked, not removed, so positions stay the file's.
+  let text = String(markdown ?? "");
+  const rows = text.split("\n");
+  // A CRLF file leaves a "\r" at the end of each row.
+  const bare = (row) => (row.endsWith("\r") ? row.slice(0, -1) : row);
+  if (bare(rows[0]) === "---") {
+    const close = rows.findIndex((row, index) => index > 0 && bare(row) === "---");
+    if (close === -1) problems.push("The front matter opens with '---' but never closes with a line of '---'.");
+    else text = [...rows.slice(0, close + 1).map(() => ""), ...rows.slice(close + 1)].join("\n");
+  }
+  const title = /^# (.+)$/m.exec(text)?.[1]?.trim() ?? "";
+  if (!title) problems.push("It needs a title: a first line starting with '# '.");
+
+  const head = text.split(/^## /m)[0];
+  const appliesTo = /^Applies to: `(.+)`\s*$/m.exec(head)?.[1] ?? "";
+  const shownAs = /^Shown as: (finding|gap)\s*$/m.exec(head)?.[1] ?? "";
+  const example = /^Example: `(.+)`\s*$/m.exec(head)?.[1] ?? "";
+  if (!appliesTo) problems.push("It needs a line 'Applies to: `pattern`'.");
+  if (!shownAs) problems.push("It needs a line 'Shown as: finding' or 'Shown as: gap'.");
+  if (!example) problems.push("It needs a line 'Example: `a line the pattern matches`'.");
+
+  let pattern = null;
+  if (appliesTo) {
+    if (appliesTo.length > MAX_PATTERN) problems.push(`The pattern is at most ${MAX_PATTERN} characters.`);
+    else {
+      try {
+        pattern = new RegExp(appliesTo, "i");
+      } catch {
+        problems.push("The 'Applies to' pattern is not valid.");
+      }
+    }
+  }
+  if (pattern && example) {
+    if (!pattern.test(example)) problems.push("The example is not matched by its own pattern.");
+    else if (shownAs) {
+      const isFinding = findingsFrom([example]).length === 1;
+      if (shownAs === "finding" && !isFinding) problems.push("It says it is shown as a finding, but the harness would not make the example one.");
+      if (shownAs === "gap" && isFinding) problems.push("It says it is shown as a gap, but the harness would make the example a finding.");
+    }
+  }
+
+  const headings = [...text.matchAll(/^## (.+)$/gm)].map((match) => match[1].trim());
+  if (headings.join("|") !== SECTIONS.join("|")) {
+    problems.push(`Its sections must be, in order: ${SECTIONS.map((name) => `'${name}'`).join(", ")}. It has: ${headings.map((name) => `'${name}'`).join(", ") || "none"}.`);
+  }
+  const sections = {};
+  const parts = text.split(/^## .+$/m).slice(1);
+  headings.forEach((name, index) => { sections[name] = parts[index] ?? ""; });
+
+  const check = commandsIn(sections.Check);
+  const change = commandsIn(sections["Change (operator only)"]);
+  for (const command of check) {
+    const kind = kindOf(command);
+    if (kind === "unknown") problems.push(`Check: "${command}" is not a kubectl, oc, helm, kafka-* or node src/cli.mjs command.`);
+    else if (kind !== "read" && kind !== "cli") problems.push(`Check: "${command}" is not a read (the gate says ${kind}). Move it to 'Change (operator only)'.`);
+  }
+  for (const command of change) {
+    const kind = kindOf(command);
+    if (kind === "unknown") problems.push(`Change: "${command}" is not a kubectl, oc, helm or kafka-* command.`);
+    else if (kind === "read" || kind === "cli") problems.push(`Change: "${command}" does not change anything (the gate says ${kind}). Put it under Check.`);
+  }
+  if (/<[^>\n]*>/.test([...check, ...change].join("\n"))) problems.push("Commands use UPPERCASE words for what to fill in, never <angle brackets>, which the gate reads as shell syntax.");
+  if (/https?:\/\//i.test(text)) problems.push("It holds a URL. Name the thing instead: a runbook is for the commands, not the links.");
+  if (!/^\|(?:\s*:?-{3,}:?\s*\|)+\s*$/m.test(sections.Decide ?? "")) problems.push("'Decide' is a table of what you found, what it means, and what the operator changes.");
+
+  return { title, appliesTo, shownAs, example, pattern, sections, check, change, problems };
+}
+
+
+
+// The four validated example projections come from the v0.3.0 ZIP.
+const examples = [{"filename": "broker-disk-low.md", "title": "A broker's disk is low, or will be soon", "appliesTo": "^Disk .*(below the \\d+% minimum|projected below the \\d+% minimum)", "example": "Disk demo-broker-1 (data-0-demo-broker-1) 18.4% free, 147.2 of 800.0 GiB, below the 20% minimum", "check": ["kubectl --context CONTEXT -n NAMESPACE get pvc -l strimzi.io/cluster=KAFKA", "kubectl --context CONTEXT -n NAMESPACE get storageclass STORAGE_CLASS -o jsonpath={.allowVolumeExpansion}", "kafka-topics.sh --bootstrap-server HOST:9092 --describe", "kafka-configs.sh --bootstrap-server HOST:9092 --entity-type topics --describe", "kubectl --context CONTEXT -n NAMESPACE get kafkarebalance"]}, {"filename": "broker-pod-not-ready.md", "title": "A broker pod is not ready", "appliesTo": "^Pod \\S+ .*not ready", "example": "Pod demo-broker-0 phase Running, not ready: kafka CrashLoopBackOff restarts 4", "check": ["kubectl --context CONTEXT -n NAMESPACE get pods -l strimzi.io/cluster=KAFKA -o wide", "kubectl --context CONTEXT -n NAMESPACE describe pod POD", "kubectl --context CONTEXT -n NAMESPACE logs POD -c kafka --previous --tail=200", "kubectl --context CONTEXT -n NAMESPACE get events --sort-by=.lastTimestamp", "kubectl --context CONTEXT -n NAMESPACE get pvc -l strimzi.io/cluster=KAFKA"]}, {"filename": "cluster-unreadable.md", "title": "The harness cannot read an environment", "appliesTo": "(is unreachable|was not read|did not answer)", "example": "demo is unreachable: Unable to connect to the server: dial tcp 127.0.0.1:6443: connect: connection refused", "check": ["node src/cli.mjs environments --config config/clusters.json", "kubectl --context CONTEXT --request-timeout=10s get --raw /version", "node src/cli.mjs connect --cluster NAME --config config/clusters.json", "node src/cli.mjs health --cluster NAME --config config/clusters.json --no-llm"]}, {"filename": "connector-task-failed.md", "title": "A Kafka Connect connector or task is FAILED", "appliesTo": "^KafkaConnector .*(Ready=False|FAILED)", "example": "KafkaConnector sink-orders (east-connect) Ready=False (NotReady), connector state FAILED, tasks not ready: task-0, task-1 FAILED: Cannot convert the record value to the column type", "check": ["kubectl --context CONTEXT -n NAMESPACE get kafkaconnector NAME -o jsonpath={.status.connectorStatus}", "kubectl --context CONTEXT -n NAMESPACE get pods -l strimzi.io/cluster=CONNECT_CLUSTER", "kubectl --context CONTEXT -n NAMESPACE logs POD --since=30m --tail=200", "kubectl --context CONTEXT -n NAMESPACE get kafkaconnect CONNECT_CLUSTER -o jsonpath={.status.conditions}"]}]
+self.onmessage = ({data: {filename, markdown, finding}}) => {
+  const hidden = examples.some(item => item.filename === filename)
+  const available = examples.filter(item => item.filename !== filename)
+  const book = parseRunbook(markdown)
+  const valid = book.problems.length === 0
+  const matched = valid && book.pattern.test(finding)
+  const hits = available.filter(item => new RegExp(item.appliesTo, 'i').test(finding))
+  if (matched) hits.unshift({filename, title:book.title, appliesTo:book.appliesTo, check:book.check, local:true})
+  self.postMessage({hidden, matched, hits, problems:book.problems.slice(0,8), pattern:book.appliesTo})
+}
+</script>
+<h3 id="rb-offline">1 · Get a finding offline</h3>
 <p>Extract the <a href="https://codeload.github.com/aywengo/kafka-sre-harness-local/zip/refs/tags/v0.3.0">v0.3.0 ZIP</a> into a fresh folder. With Node.js 20+ installed, open a terminal in <code>kafka-sre-harness-local-0.3.0</code>. This exercise uses the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/incidents/example-lag.json">bundled incident</a>. It needs no cluster, model or verifier.</p>
 <pre id="rb-fixture"><code>node src/cli.mjs triage --file incidents/example-lag.json --config config/clusters.example.json --no-llm --deliver local</code></pre>
 <p>Look for <code>Cluster read: fixture</code>. The pod line appears under <strong>Observed</strong> and <strong>Findings</strong>. In the report saved to <code>outbox/</code>, <strong>Not checked</strong> includes “Consumer lag was not read.” The <code>Playbook: consumer-lag</code> label identifies the triage topic. You still need to look up a runbook.</p>
@@ -1559,7 +3327,7 @@ for (const diagram of document.querySelectorAll('.mem-map')) {
   group.hidden = false
 }
 
-for (const figure of document.querySelectorAll('.rv')) {
+for (const figure of document.querySelectorAll('.rv, #runbook-flow')) {
   const group = figure.querySelector('.rv-switch')
   const buttons = group.querySelectorAll('button')
   const states = figure.querySelectorAll('.rv-state')
@@ -1573,5 +3341,122 @@ for (const figure of document.querySelectorAll('.rv')) {
   choose(0)
   figure.classList.add('rv-ready')
   group.hidden = false
+}
+
+
+{
+  const field = key => document.getElementById('lp-'+key)
+  const filename=field('name'), markdown=field('text'), sample=field('sample'), finding=field('finding')
+  const summary=field('summary'), results=field('results')
+  let pending=null, timer, copyVersion=0
+  function stop() {
+    clearTimeout(timer)
+    if (pending) pending.terminate()
+    pending=null
+  }
+  function invalidate() {
+    stop()
+    copyVersion++
+    field('copied').textContent=''
+    results.replaceChildren()
+    summary.textContent='Select Test match to check these inputs.'
+  }
+  function reset(blank) {
+    invalidate()
+    filename.value=blank?'team.md':'orders-broker.md'
+    markdown.value=blank?'':document.querySelector('#rb-markdown code').textContent
+    markdown.scrollTop=0
+    sample.selectedIndex=0
+    finding.value=sample.value
+  }
+  function display({hidden, matched, hits, problems, pattern}) {
+    const status=problems.length?'Invalid local file':matched?'Local match':'Valid local file · No local match'
+    summary.textContent=status+' · '+(hits.length?hits.length+' result'+(hits.length===1?'':'s')+' · Exit 0':'No runbook matches. · Exit 1')
+    if (hidden) add(results,'div','Same filename hides examples/runbooks/'+filename.value+' before validation.')
+    if (problems.length) {
+      add(results,'strong','Local file skipped. Fix these issues and retest.')
+      const list=add(results,'ul','')
+      for (const problem of problems) add(list,'li',problem)
+    } else if (!matched) add(results,'div','The finding does not match /'+pattern+'/i. Check the pattern and the pasted line.')
+    if (!hits.length) add(results,'div','No remaining example applies. Record the gap and ask the owner.')
+    hits.forEach((hit,i)=>{
+      const box=add(results,'div','')
+      box.className='lp-hit'
+      add(box,'strong',(i+1)+' · '+hit.title)
+      add(box,'code',(hit.local?'runbooks/':'examples/runbooks/')+hit.filename+(hit.local?'  (own)':'  (example)'))
+      add(box,'div','Matches /'+hit.appliesTo+'/i')
+      add(box,'strong','Check · '+hit.check.length+' lines')
+      for (const command of hit.check) add(box,'code',command)
+    })
+    if (hits.length) add(results,'div','Review the Decide table and verify the target. Commands are displayed only.')
+  }
+  function test() {
+    invalidate()
+    const file=filename.value
+    if (!/^[^/\\\x00-\x1f]{1,117}\.md$/.test(file)) {
+      summary.textContent='Invalid filename. Enter a single filename ending in .md, without a folder.'
+      return
+    }
+    if (!finding.value.trim() || /[\r\n]/.test(finding.value)) {
+      summary.textContent='Enter one finding or gap line without the Markdown bullet.'
+      return
+    }
+    if (markdown.value.length>12288 || finding.value.length>1024) {
+      summary.textContent='Shorten the input to the limits above.'
+      return
+    }
+    summary.textContent='Testing…'
+    const fail=()=>{
+      stop()
+      summary.textContent='Preview unavailable. Use the offline CLI steps below.'
+    }
+    try {
+      const url=URL.createObjectURL(new Blob([field('worker').textContent],{type:'text/javascript'}))
+      try { pending=new Worker(url) } finally { URL.revokeObjectURL(url) }
+      const active=pending
+      active.onmessage=event=>{
+        if (pending!==active) return
+        stop()
+        display(event.data)
+      }
+      active.onerror=event=>{
+        event.preventDefault()
+        if (pending===active) fail()
+      }
+      timer=setTimeout(()=>{
+        if (pending!==active) return
+        stop()
+        summary.textContent='Test stopped after 1 second. Simplify the pattern or shorten the input.'
+      },1000)
+      active.postMessage({filename:file,markdown:markdown.value,finding:finding.value})
+    } catch { fail() }
+  }
+  for(const input of [filename,markdown,finding]) input.addEventListener('input',()=>{
+    invalidate()
+    if(input===finding) sample.value=''
+  })
+  sample.onchange=()=>{
+    invalidate()
+    finding.value=sample.value
+    if(!sample.value) finding.focus()
+  }
+  field('test').onclick=test
+  field('reset').onclick=()=>reset(false)
+  field('blank').onclick=()=>{reset(true); markdown.focus()}
+  field('copy').onclick=async()=>{
+    const version=++copyVersion
+    if(!markdown.value) {field('copied').textContent='Write some Markdown first.';return}
+    try {
+      await navigator.clipboard.writeText(markdown.value)
+      if(version===copyVersion) field('copied').textContent='Markdown copied.'
+    } catch {
+      if(version!==copyVersion) return
+      markdown.select()
+      field('copied').textContent='Markdown selected. Use your device’s Copy command.'
+    }
+  }
+  reset(false)
+  window.addEventListener('pagehide',()=>reset(false))
+  document.querySelector('.lp-editor').hidden=false
 }
 </script></body></html>
