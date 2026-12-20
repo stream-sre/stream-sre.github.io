@@ -29,16 +29,6 @@ p,dd{font:20px/1.55 Georgia,serif;margin-bottom:20px}
 figure{background:var(--ink);color:white;border-radius:16px}
 figcaption,#readout{padding:18px 24px}
 figcaption{color:var(--mint);border-bottom:1px solid #496571}
-.graphic{width:100%;position:relative;aspect-ratio:4/2.5;min-height:290px;background:radial-gradient(#40606d 1px,transparent 1px) center/16px 16px}
-.graphic svg{width:100%;height:100%;position:absolute}
-.graphic button{position:absolute;background:var(--ink);border-color:#96b9b6;transform:translate(-50%,-50%);left:25%;top:16.5%;width:40%;height:18%;font:bold 17px/1.3 Arial;padding:0}
-.graphic button:nth-of-type(2),.graphic button:last-child{left:75%}
-.graphic button:nth-of-type(3){left:50%;top:50%;height:17%;width:45%}
-.graphic button:nth-last-child(-n+2){top:82%}
-.graphic small{display:block;font:normal 13px/1.4 Arial}
-.graphic button[aria-pressed=true]{background:var(--mint);color:var(--ink)}
-#readout{border-top:1px solid #496571;font-size:15px;min-height:110px}
-#legend{display:none}
 .reading{grid-template-columns:23% minmax(0,710px);align-items:start}
 aside{position:sticky;top:125px;display:grid;gap:17px;margin-top:56px}
 section,.browser{scroll-margin-top:96px;overflow-wrap:anywhere}
@@ -63,9 +53,6 @@ footer{padding:30px 0;font-size:14px}
 .opening{padding:32px 0}
 h1{font-size:min(15.8vw,96px)}
 figure{max-width:565px;margin:32px auto 0}
-.graphic button{font-size:15px}
-.graphic small{font-size:12px}
-#readout{min-height:125px}
 figcaption{font-size:11px}
 aside{display:none}
 .rail{flex-wrap:wrap;gap:6px;padding:8px 0}
@@ -77,9 +64,6 @@ nav{width:100%;justify-content:space-between;font-size:13px;gap:3px}
 nav button{padding:7px}
 .brand{font-size:20px}
 .brand svg{height:30px}
-.graphic small{font-size:11px}
-.graphic button{width:46%}
-.graphic button:nth-of-type(3){width:53%}
 p,dd{font-size:18px}
 code{font-size:13px}
 }
@@ -95,10 +79,6 @@ nav,aside,.primary,.filters,.pager,[role=status],#readout{display:none!important
 h1{font-size:55pt}
 .subtitle{font-size:17pt}
 figure{width:140mm;margin:14px auto}
-#legend{display:block;background:white;color:var(--ink);padding-top:10px}
-#legend p{font:10pt/1.25 Arial;margin:5px}
-.graphic{height:240px;min-height:0}
-.graphic button{font-size:14px}
 section{padding:14pt 0}
 h2{font-size:24pt}
 h2,h3,b,dt{break-after:avoid}
@@ -194,7 +174,6 @@ blockquote p{margin:8px 0 0}
 .snippet{position:relative;margin:18px 0;break-inside:avoid}
 .snippet pre{margin:0;padding-top:48px}
 .snippet button{position:absolute;top:6px;right:8px;font:bold 14px Arial;padding:7px 12px;color:var(--green)}
-#architecture figure{max-width:560px;margin:26px auto;break-inside:avoid}
 aside{gap:12px;max-height:calc(100vh - 140px);overflow:auto}
 @media(max-width:620px){
 .proof .steps div{display:grid;grid-template-columns:1fr auto;column-gap:8px}
@@ -207,7 +186,6 @@ aside{gap:12px;max-height:calc(100vh - 140px);overflow:auto}
 .proof{background:white;color:var(--ink);padding:0}
 .proof>b,.proof a,.proof .source{color:var(--green)}
 .proof .steps{grid-template-columns:repeat(3,1fr)}
-#architecture figure{width:125mm}
 #first-run>p:first-of-type a:after{content:" (" attr(href) ")";font-size:9pt}
 }
 
@@ -269,6 +247,81 @@ nav{padding:0}
 nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
 section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 }
+
+#architecture figure{width:100%;max-width:none;margin:20px auto;font:16px/1.45 Arial,sans-serif;overflow-wrap:normal}
+#architecture figcaption{padding:14px 18px}
+#architecture button{font:bold 16px/1.3 Arial;min-height:44px;padding:8px;border-color:#90b4b0;scroll-margin-top:155px}
+#architecture button:focus-visible{outline-color:#ffbf69}
+#architecture button[aria-pressed=true]{color:var(--ink);background:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.graphic:not([hidden]){display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:18px}
+.connections{padding:6px 18px;display:grid;gap:8px}
+.connections>div{display:grid;grid-template-columns:24% 1fr 24%;align-items:center;text-align:center;gap:12px}
+.connections span{background:#224451;padding:8px;border-radius:6px;font-weight:bold}
+.connections i{position:relative;font:15px/1.25 Arial;padding:0 6px 6px;border-bottom:2px solid currentColor}
+.connections i:after{content:"";position:absolute;bottom:-6px;right:3px;width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.terms i{border-bottom-style:dashed}
+.terms i:after{display:none}
+.key{padding:14px 18px;color:#cbdedd;font-size:15px}
+#readout,.roles,.findings{background:#e4efe8;color:var(--ink);padding:18px;border-radius:0 0 16px 16px}
+#readout{display:none}
+.roles>div,.findings>div{break-inside:avoid}
+.roles>div+div,.findings>div+div{margin-top:16px}
+.roles strong,.findings strong,.findings>div>div{display:block;color:var(--green);font-weight:bold}
+#lag-flow{scroll-margin-top:155px;font-size:clamp(30px,3vw,40px)}
+#lag-flow a{color:var(--green)}
+.findings h4{font:bold 26px/1.1 Arial;letter-spacing:-.04em;margin:12px 0}
+.findings>div>div{margin:18px 0 6px;border-top:1px solid #acc6bc;padding-top:12px}
+@media screen{
+.interactive .roles,.interactive .connections>div:not(.related),.interactive .findings>div:not(.selected){display:none}
+.interactive #readout{display:block;min-height:106px}
+.related i{color:var(--mint);font-weight:bold}
+.related .selected{background:var(--mint);color:var(--ink)}
+.interactive .journey{display:grid;grid-template-columns:40% 1fr;padding:18px;gap:18px}
+.interactive .findings{border-radius:10px}
+.interactive .findings>div{margin:0}
+.timeline:not([hidden]){display:flex;flex-direction:column;justify-content:center;gap:36px}
+.timeline button{position:relative;width:100%}
+.timeline small{position:absolute;top:100%;left:0;width:100%;font:15px/36px Arial;color:#c1d3d9}
+.timeline small:before{content:"⇣ ";font-weight:bold}
+.timeline .passed{border:2px solid var(--mint);background:#224451}
+.passed small{color:var(--mint);font-weight:bold}
+.passed small:before{content:"↓ "}
+.walk:not([hidden]){display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-top:1px solid #496571}
+.walk button{width:30%}
+.walk [aria-disabled=true]{color:#b4c6cc;border-style:dashed;cursor:default}
+}
+@media screen and (max-width:820px),screen and (min-width:901px) and (max-width:1150px){
+.graphic:not([hidden]){grid-template-columns:repeat(3,1fr)}
+}
+@media screen and (max-width:650px){
+.interactive .journey{grid-template-columns:1fr;padding:12px;gap:12px}
+.timeline{gap:26px}
+.timeline small{line-height:26px}
+.graphic:not([hidden]),.connections,.key,.walk,.interactive #readout,.findings{padding:12px}
+.connections>div{grid-template-columns:30% 1fr 30%;gap:6px;font-size:15px}
+.connections span{padding:7px 0}
+.connections i{padding:0 0 4px;font-size:14px}
+#architecture button{padding:6px 2px;font-size:15px}
+.walk button{width:34%}
+}
+@media print{
+#architecture figure{background:white;color:var(--ink);font-size:10pt}
+#architecture figcaption,.key{color:var(--green)}
+#architecture .graphic,.timeline,.walk{display:none}
+.connections>div{break-inside:avoid}
+.connections span{padding:2px;background:white}
+#lag-flow,#architecture{break-before:page}
+#architecture{padding:0}
+#architecture figure{margin:8px 0;line-height:1.28}
+#architecture h2,#lag-flow{margin:6px 0;font-size:21pt}
+#architecture p{margin:6px 0;font-size:11pt}
+#architecture figcaption,.key,.roles,.findings{padding:8px}
+.connections{gap:4px}
+.roles>div+div,.findings>div+div{margin-top:8px}
+.findings h4{font-size:14pt;margin:4px 0}
+.findings>div>div{margin:6px 0 2px;padding-top:4px}
+}
+#readout strong{display:block;color:var(--green)}
 #privacy figure{width:100%;max-width:none;margin:24px 0;break-inside:avoid;font:16px/1.45 Arial,sans-serif}
 #hybrid{scroll-margin-top:155px;font-size:clamp(30px,3vw,40px)}
 #hybrid a{color:var(--green)}
@@ -526,30 +579,77 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <dt>09:30 · Reintroduce load</dt><dd>The owner restarts the export with lower concurrency. Lag holds near 3,000, pool waits stay low and delivery latency remains within the workload objective. Save the observation window and the tested limit for the next export.</dd>
 </dl>
 <p>Rewinding offsets can duplicate side effects. Skipping ahead can silently omit work that becomes unrecoverable after retention expires. Both require a fresh human decision, captured partition positions and a reconciliation plan. Neither addresses the database bottleneck.</p>
-<div class="citations"><a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/consumer-lag.md">Kafka Exporter runbook ↗</a> <a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kafka/consumer-group-position.md">Group positions ↗</a></div></section>
+<div class="citations"><a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/consumer-lag.md">Kafka Exporter runbook ↗</a> <a href="#lag-flow">Trace this incident ↓</a> <a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kafka/consumer-group-position.md">Group positions ↗</a></div></section>
 <section id="architecture"><b>05 / Architecture</b>
-<h2>From observations to a proposal</h2>
-<p>The local harness collects a report for the on-call engineer. It can start with an incident file or read Kafka resources, pods and events in Kubernetes. Each observation needs a collection time and a target. If a read fails, mark that part of the picture unknown.</p>
-<p>The Node.js command line handles triage, schedules and optional delivery. Pi can host an interactive investigation. A retrieval model can use documentation, lookup cards and facts to explain observations. Keep its hypotheses separate from measurements. The dashboard can display local status without a model.</p>
-<p>On supported interactive paths the write gate checks an operation against environment trust and ownership. A loopback verifier checks covered commands and proposals. It can identify a missing prerequisite or an invalid configuration field. It relies on supplied evidence and has no cluster execution role. The ontology gives both components a common vocabulary for actions, evidence and verdicts.</p>
-<figure><figcaption>How a proposal is checked</figcaption>
-<div class="graphic">
-<svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8deac9"/></marker></defs>
-<g stroke="#8deac9" fill="none" stroke-width="1.8" marker-end="url(#tip)">
-<path d="M100 78V102Q100 111 109 111H171Q180 111 180 120V124" stroke-dasharray="4 3"/>
-<path d="M300 78V102Q300 111 291 111H229Q220 111 220 120V124"/>
-<path d="M155 175Q124 189 124 201V218"/>
-<path d="M161 218V202Q161 194 196 177"/>
-<path d="M302 218V205Q302 185 244 177"/>
-</g></svg>
-<button data-text="An optional retrieval model suggests explanations using excerpts and lookup records. Its answer needs independent review.">Model<small>Hypotheses</small></button>
-<button data-text="The operator selects the environment and supplies observations. Each destructive change needs a separate human decision.">Operator<small>Evidence + intent</small></button>
-<button data-text="The local harness assembles triage reports. Its interactive hooks check permissions and send covered requests for verification." aria-pressed="true">Harness<small>Report + write gate</small></button>
-<button data-text="The verifier evaluates a proposed command or configuration against supplied facts and rules. It cannot run the change.">Verifier<small>Verdict</small></button>
-<button data-text="The ontology defines action classes, ownership, prerequisites and verdicts. Consumers must agree on a revision.">Ontology<small>Shared rules</small></button>
+<h2>How evidence reaches the operator</h2>
+<p>The local harness can turn an incident file or read-only Kubernetes observations into a report without a model. Explore each component’s inputs, outputs and limits.</p>
+<figure id="components">
+<figcaption>01 / Component paths</figcaption>
+<div class="graphic" hidden aria-label="Trace a component" role="group"></div>
+<div class="connections">
+<div data-pair="eh"><span>Evidence</span><i>Timed observations</i><span>Harness</span></div>
+<div data-pair="ho"><span>Harness</span><i>Report with gaps</i><span>Operator</span></div>
+<div data-pair="oh"><span>Operator</span><i>Target and intent</i><span>Harness</span></div>
+<div data-pair="hm"><span>Harness</span><i>Facts for model</i><span>Model</span></div>
+<div data-pair="mh"><span>Model</span><i>Hypothesis</i><span>Harness</span></div>
+<div data-pair="hv"><span>Harness</span><i>Covered proposal</i><span>Verifier</span></div>
+<div data-pair="vh"><span>Verifier</span><i>Rule verdict</i><span>Harness</span></div>
+<div data-pair="dh" class="terms"><span>Ontology</span><i>Action classes</i><span>Harness</span></div>
+<div data-pair="dv" class="terms"><span>Ontology</span><i>Prerequisites</i><span>Verifier</span></div>
 </div>
-<div id="readout" aria-live="polite"></div><div id="legend"></div>
-</figure><div class="citations"><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/architecture.md">Local architecture ↗</a> <a href="https://github.com/aywengo/kafka-sre-verifier-mcp/blob/9e03b0069d5fb3f791147c8a3d3d2d2713949e93/docs/contract-v1.md">Verifier API ↗</a> <a href="https://github.com/aywengo/kafka-sre-ontology/blob/97b7c5fec8ea7598efd30608c633089a6e914057/README.md">Ontology ↗</a> <a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/docs/public_bundle.md">Knowledge bundle ↗</a></div></section>
+<div class="key">Solid arrows show information flow. Dashed lines show shared definitions without a live call.</div>
+<div id="readout" aria-live="polite"></div>
+<div class="roles">
+<div data-code="e"><strong>Evidence</strong> Record the target and collection time for file entries or reads of Kafka resources, pods and events. Flag failed reads as unknown.</div>
+<div data-code="h"><strong>Harness</strong> The Node.js CLI assembles facts into a report. Basic reads skip verification. Separately, Pi and Claude Code hooks check trust and ownership before forwarding eligible commands.</div>
+<div data-code="o"><strong>Operator</strong> Choose the environment, review the report and ask the workload owner to check gaps. Every destructive action requires human approval each time.</div>
+<div data-code="m"><strong>Model</strong> The optional CLI summary draws on supplied facts. Treat any explanation as a hypothesis. The summary call has no tools or approval authority.</div>
+<div data-code="v"><strong>Verifier</strong> Deterministic checks compare covered proposals with supplied facts and rules. A pass cannot grant permission. The loopback service cannot execute changes.</div>
+<div data-code="d"><strong>Ontology</strong> Shared definitions map local terms to action classes, prerequisites and verdicts. Check revision compatibility. Definitions make no runtime decisions.</div>
+</div>
+</figure><div class="citations"><a href="https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/docs/architecture.md">Local architecture ↗</a> <a href="https://github.com/aywengo/kafka-sre-verifier-mcp/blob/9e03b0069d5fb3f791147c8a3d3d2d2713949e93/docs/contract-v1.md">Verifier API ↗</a> <a href="https://github.com/aywengo/kafka-sre-ontology/blob/97b7c5fec8ea7598efd30608c633089a6e914057/README.md">Ontology ↗</a> <a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/docs/public_bundle.md">Knowledge bundle ↗</a></div>
+<h3 id="lag-flow"><a href="#lag-flow">Where does the lag investigation stop?</a></h3>
+<p>Follow the <a href="#lag">fictional consumer group</a> from a partial report to a recovery check. The harness reports findings. People investigate and act outside the read-only flow.</p>
+<figure id="trace">
+<figcaption>02 / Consumer lag · manual walkthrough</figcaption>
+<div class="journey">
+<div class="timeline" hidden role="group" aria-label="Investigation stage"></div>
+<div class="findings" aria-live="polite" aria-atomic="true">
+<div data-link="Compare rates">
+<strong>09:00 · Partial report</strong>
+<h4>12,000 offsets behind</h4>
+One partition accounts for 10,000. Yesterday’s traffic split looks similar. Broker metrics are 15 minutes old and database timings are missing.
+<div>Stop at unknown</div>
+Report the skew. Request fresh fetch latency, replica health and pool waits before assigning a cause.</div>
+<div data-link="Refresh evidence">
+<strong>09:05 · Test a theory</strong>
+<h4>30,000 offsets behind</h4>
+Observed growth is 60 offsets/s. The hot partition receives 110 records/s and completes 50. Membership is stable with no matching rebalance.
+<div>Possible model hypothesis</div>
+A slow sink could limit completions. Measure connection waits to test that idea. Adding consumers cannot split this partition.</div>
+<div data-link="Measure impact">
+<strong>09:10 · Owner decision</strong>
+<h4>48,000 offsets behind</h4>
+Fresh reads show normal broker fetch latency and healthy replicas. A competing export has exhausted the database pool.
+<div>Proposal → human decision</div>
+The operator suggests pausing the export. The application owner chooses to pause the export and watches waits. If they persist, check locks and slow queries.</div>
+<div data-link="Restore load">
+<strong>09:20 · Check delivery</strong>
+<h4>3,000 offsets behind</h4>
+185 completions/s against 110 arrivals/s drain 45,000 offsets in ten minutes.
+<div>Check the workload</div>
+Match receipts to completed work, check the oldest order’s age and look for duplicate writes. Falling lag alone cannot prove delivery.</div>
+<div>
+<strong>09:30 · Confirm stability</strong>
+<h4>Lag holds near 3,000</h4>
+The owner restarts the export at lower concurrency. Pool waits stay low and delivery latency meets the workload objective.
+<div>Close the observation window</div>
+Save the tested limit and observation window. No offset reset or verifier call was needed.</div>
+</div>
+</div>
+<div class="walk" hidden><button>← Back</button><span></span><button>Next →</button></div>
+</figure>
+<a href="#lag">Review the measurements and offset risks ↑</a></section>
 <section id="safety"><b>06 / Operating boundaries</b><h2>Keep authority with people</h2>
 <p><strong>Every destructive action requires human approval every time.</strong> A suggestion or a verifier pass grants no permission. Check the target, owner, impact and recovery path before making a decision. A syntactically valid command can still delete data.</p>
 <p>Begin with an isolated environment, read-only credentials and <code>read-only</code> trust. The harness requires fresh ownership evidence for mutations. In <code>ask</code> mode it prompts on writes. Even <code>allow-all</code> requires a prompt for calls classified as destructive. For resources controlled through Git, submit a reviewed change to the owning repository.</p>
@@ -796,14 +896,55 @@ const add=(el,type,value)=>{
  el.append(a)
  return a
 }
-const buttons=document.querySelectorAll('.graphic button')
-for(const button of buttons){
- button.onclick=()=>{
-  for(const other of buttons)other.setAttribute('aria-pressed',String(other===button))
-  document.querySelector('#readout').textContent=button.dataset.text
+{
+ const menu=document.querySelector('.graphic')
+ const edges=document.querySelectorAll('.connections>div')
+ const readout=document.querySelector('#readout')
+ for(const role of document.querySelectorAll('.roles>div')){
+  const button=add(menu,'button',role.firstChild.textContent)
+  button.dataset.text=role.textContent
+  button.onclick=()=>{
+   for(const other of menu.children)other.setAttribute('aria-pressed',String(other===button))
+   for(const edge of edges){
+    const pair=edge.dataset.pair
+    edge.classList.toggle('related',pair.includes(role.dataset.code))
+    for(const [index,node] of [...edge.querySelectorAll('span')].entries()){
+     node.classList.toggle('selected',pair[index]===role.dataset.code)
+    }
+   }
+   readout.replaceChildren(...role.cloneNode(true).childNodes)
+  }
  }
- if(button.getAttribute('aria-pressed')==='true')button.click()
- add(document.querySelector('#legend'),'p',button.dataset.text)
+ menu.hidden=false
+ menu.children[1].click()
+ const timeline=document.querySelector('.timeline')
+ const stages=[...document.querySelectorAll('.findings>div')]
+ const walk=document.querySelector('.walk')
+ const [back,count,next]=walk.children
+ let current=0
+ function showStep(index){
+  if(index<0||index>=stages.length)return
+  current=index
+  stages.forEach((stage,i)=>{
+   const button=timeline.children[i]
+   button.setAttribute('aria-pressed',String(i===index))
+   button.classList.toggle('passed',i<index)
+   stage.classList.toggle('selected',i===index)
+  })
+  count.textContent=(index+1)+' / '+stages.length
+  back.setAttribute('aria-disabled',String(index===0))
+  next.setAttribute('aria-disabled',String(index===stages.length-1))
+ }
+ stages.forEach((stage,i)=>{
+  const button=add(timeline,'button',stage.querySelector('strong').textContent)
+  if(stage.dataset.link)add(button,'small',stage.dataset.link)
+  button.onclick=()=>showStep(i)
+ })
+ back.onclick=()=>showStep(current-1)
+ next.onclick=()=>showStep(current+1)
+ timeline.hidden=walk.hidden=false
+ showStep(0)
+ document.querySelector('#architecture').classList.add('interactive')
 }
 for(const [name,url,revision] of catalog.refs){
  add(document.querySelector('#refs'),'a',name+' · '+revision+' ↗').href=url
