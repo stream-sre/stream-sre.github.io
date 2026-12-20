@@ -429,6 +429,82 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 .rb-index,.rb-pair{break-inside:avoid}
 .rb .citations{font-size:9pt}
 }
+
+/* Interactive runbook figures. Each observation is complete without scripting. */
+.rv-jump{color:var(--green);font:bold 16px/1.5 Arial}
+.rv{width:100%;max-width:none;scroll-margin-top:155px;margin:26px 0 0;padding:0 20px 20px;font:16px/1.4 Arial,sans-serif;overflow-wrap:normal}
+.rv figcaption,.rv-volume{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.rv figcaption{padding:16px 0}
+.rv figcaption span{color:white;letter-spacing:0;font-size:12px}
+.rv-switch:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.rv-switch button{flex:1 1 auto;padding:8px;min-height:44px;font:bold 15px/1.3 Arial;border-color:#96b9b6}
+.rv-switch button[aria-pressed=true]{color:var(--ink);background:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.rv :focus-visible{outline:3px solid #ffc276;outline-offset:2px}
+.rv-state{padding-top:18px;break-inside:avoid}
+.rv-choice{color:var(--mint);border-top:1px solid #63808a;padding:10px 0;font-weight:bold}
+.rv-volume{margin-bottom:10px}
+.rv-volume strong{font-size:20px;letter-spacing:-.03em}
+.rv-volume span{font-size:15px}
+.rv-scale{height:16px;background:#41606a;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.rv-scale div,.rv-scale i{display:block;height:100%;background:var(--mint)}
+.rv-scale i{width:83.3333%;background:#ffbf69;border-right:2px solid var(--ink)}
+.rv-node{display:grid;align-content:center;min-height:70px;text-align:center;padding:9px 5px;background:#214553;border:1px solid #75959f;border-radius:8px}
+.rv-node strong,.rv-read strong{display:block}
+.rv-mark{background:#ffdfb4;color:var(--ink);border:2px dashed #ffbf69}
+.rv-good{background:var(--mint);color:var(--ink);border-color:#47c99c}
+.rv-read{background:var(--paper);color:var(--ink);padding:14px 18px;border-radius:8px;margin-top:16px}
+.rv-read strong{color:var(--green);font-size:17px;margin-bottom:4px}
+.rv-flow,.rv-cycle{display:grid;grid-template-columns:1fr 8% 1fr 8% 1fr;align-items:center}
+.rv-flow>span,.rv-cycle>span{font:bold 26px/1 Arial;text-align:center;color:var(--mint)}
+.rv-tree{display:grid;grid-template-columns:35% 65%;align-items:center}
+.rv-branch{display:grid;align-items:center;grid-template-columns:24% 76%}
+.rv-branch+.rv-branch{margin-top:10px}
+.rv-branch:before{content:"";border-top:3px solid var(--mint);transform:skewY(-14deg);transform-origin:right}
+.rv-branch+.rv-branch:before{transform:skewY(14deg)}
+.rv-branch.behind:before{border-top:3px dashed #ffbf69}
+.rv-cycle{grid-template-columns:1fr 12% 1fr;max-width:540px;margin:auto}
+.rv-cycle>span{padding:4px 0}
+@media screen{
+.rv-ready .rv-state:not(.rv-selected),.rv-ready .rv-choice{display:none}
+}
+@media screen and (max-width:600px){
+.rv{padding:0 12px 12px;font-size:14px}
+.rv-switch button{flex:1 1 43%;font-size:14px;padding:6px 2px}
+.rv-volume strong{font-size:18px}
+.rv-volume span{font-size:14px}
+.rv-node{font-size:14px;padding:6px 2px;min-height:60px}
+.rv-flow{grid-template-columns:1fr}
+.rv-flow>span{transform:rotate(90deg);font-size:20px;justify-self:center}
+.rv-flow .rv-node{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:7px 12px}
+.rv-read{padding:12px}
+.rv-read strong{font-size:16px}
+.rv-cycle>span{font-size:21px}
+}
+@media print{
+.rv{break-before:page;background:white;color:var(--ink);font-size:10pt;padding:0;margin:0}
+.rv-switch,.rv-jump{display:none!important}
+.rv figcaption,.rv figcaption span,.rv-choice,.rv-flow>span,.rv-cycle>span{color:var(--ink)}
+.rv figcaption,.rv-choice,.rv-state{padding:2pt 0}
+.rv .rv-state{line-height:1.18}
+.rv .rv-node{padding:2pt}
+.rv .rv-read{padding:2pt 5pt;margin-top:3pt}
+.rv .rv-volume{margin-bottom:2pt}
+.rv .rv-scale{margin-bottom:3pt}
+.rv-branch:before{transform:skewY(-10deg)}
+.rv-branch+.rv-branch:before{transform:skewY(10deg)}
+.rv-choice{border-top:1px solid #8da49e}
+.rv-volume,.rv-scale{margin-bottom:4pt}
+.rv-volume strong,.rv-volume span,.rv-read strong{font-size:10pt}
+.rv-scale{height:6pt;border:1px solid #657c81}
+.rv-node{min-height:0;padding:3pt;background:white;color:var(--ink);border:1px solid #45656b}
+.rv-mark{border:2px dashed #794700}
+.rv-good{background:#e4efe8}
+.rv-read{margin-top:4pt;padding:4pt 6pt}
+.rv-read strong{margin:0}
+.rv-cycle>span,.rv-flow>span{font-size:14pt;padding:0}
+.rv-branch:before,.rv-branch.behind:before{border-color:var(--ink)}
+.rv-branch+.rv-branch{margin-top:4pt}
+}
 #privacy figure{width:100%;max-width:none;margin:24px 0;break-inside:avoid;font:16px/1.45 Arial,sans-serif}
 #hybrid{scroll-margin-top:155px;font-size:clamp(30px,3vw,40px)}
 #hybrid a{color:var(--green)}
@@ -899,7 +975,7 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 </div>
 <p>These stories use invented measurements, separate from the <a href="#incident">single-broker lab</a>. The <a href="#triage">bundled incident</a> runs offline. The reads below require an authorized operator with read-only access to the intended cluster. Keep output local and redact sensitive details before escalation.</p></section>
 <section id="lag"><b>04.1 / Consumer lag</b><h2>Why is one partition late?</h2>
-<p>This synthetic exercise assumes one offset per record and commits after successful processing. Lag measures the distance from a group’s committed position to the partition end. Check that the application actually completes its work before treating commits as a recovery signal.</p>
+<p>This synthetic exercise assumes one offset per record and commits after successful processing. Lag measures the distance from a group’s committed position to the partition end. Check that the application actually completes its work before treating commits as a recovery signal. <a class="rv-jump" href="#lag-diagram">Explore the lag chart ↓</a></p>
 <dl>
 <dt>09:00 · Locate the skew</dt><dd>A group is 12,000 offsets behind. A single partition accounts for 10,000. Yesterday’s traffic split looks similar. Broker metrics are 15 minutes old and database timings are missing. Neither source can rule out a failure.</dd>
 <dt>09:05 · Compare rates</dt><dd>Lag reaches 30,000, growing by 60 offsets per second. The hot partition receives 110 records per second and completes 50. Membership is stable and no rebalance coincides with the slowdown. More consumers cannot divide one partition within a group.</dd>
@@ -908,10 +984,35 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <dt>09:30 · Reintroduce load</dt><dd>The owner restarts the export with lower concurrency. Lag holds near 3,000, pool waits stay low and delivery latency remains within the workload objective. Save the observation window and the tested limit for the next export.</dd>
 </dl>
 <p>Rewinding offsets can duplicate side effects. Skipping ahead can silently omit work that becomes unrecoverable after retention expires. Both require a fresh human decision, captured partition positions and a reconciliation plan. Neither addresses the database bottleneck.</p>
-<div class="citations"><a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/consumer-lag.md">Kafka Exporter runbook ↗</a> <a href="#lag-flow">Trace this incident ↓</a> <a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kafka/consumer-group-position.md">Group positions ↗</a></div></section>
+<div class="citations"><a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/strimzi/consumer-lag.md">Kafka Exporter runbook ↗</a> <a href="#lag-flow">Trace this incident ↓</a> <a href="https://github.com/aywengo/kafka-sre-llm/blob/dd444357075ad3cff809ffc6c51465d0eb541b7c/data/runbooks/runbooks/kafka/consumer-group-position.md">Group positions ↗</a></div>
+<figure class="rv" id="lag-diagram" aria-labelledby="lag-diagram-title">
+<figcaption><a id="lag-diagram-title" href="#lag-diagram">Where does lag build up?</a> <span>Illustration · read only</span></figcaption>
+<div role="group" aria-label="Where does lag build up?" class="rv-switch" hidden><button type="button" aria-controls="lag-diagram-1">1 · 09:00</button><button type="button" aria-controls="lag-diagram-2">2 · 09:05</button><button type="button" aria-controls="lag-diagram-3">3 · 09:10</button><button type="button" aria-controls="lag-diagram-4">4 · 09:20</button><button type="button" aria-controls="lag-diagram-5">5 · 09:30</button></div>
+<div aria-live="polite" aria-atomic="true"><div class="rv-state" id="lag-diagram-1">
+<div class="rv-choice">1 · 09:00</div><div class="rv-volume"><strong>12,000 offsets</strong><span>Hot 10,000 + rest 2,000 · Scale to 48,000</span></div>
+<div class="rv-scale" aria-hidden="true"><div style="width:25.00%"><i></i></div></div>
+<div class="rv-flow"><div class="rv-node rv-mark"><strong>Hot partition</strong>10,000 behind</div><span aria-hidden="true">→</span><div class="rv-node "><strong>Consumer</strong>Not sampled</div><span aria-hidden="true">→</span><div class="rv-node "><strong>Sink</strong>Unknown</div></div>
+<div class="rv-read"><strong>Locate the skew</strong>One partition holds 10,000 offsets of lag. Check fresh arrival and completion rates before blaming the broker.</div></div><div class="rv-state" id="lag-diagram-2">
+<div class="rv-choice">2 · 09:05</div><div class="rv-volume"><strong>30,000 offsets</strong><span>Group lag · 48,000 at full scale</span></div>
+<div class="rv-scale" aria-hidden="true"><div style="width:62.50%"></div></div>
+<div class="rv-flow"><div class="rv-node "><strong>Arrivals</strong>110/s</div><span aria-hidden="true">→</span><div class="rv-node rv-mark"><strong>Consumer</strong>50/s done</div><span aria-hidden="true">→</span><div class="rv-node "><strong>Sink</strong>Check waits</div></div>
+<div class="rv-read"><strong>Growing by 60/s</strong>Membership is stable. Follow the hot consumer to the database and compare pool waits with broker fetch latency.</div></div><div class="rv-state" id="lag-diagram-3">
+<div class="rv-choice">3 · 09:10</div><div class="rv-volume"><strong>48,000 offsets</strong><span>Group lag · 48,000 at full scale</span></div>
+<div class="rv-scale" aria-hidden="true"><div style="width:100.00%"></div></div>
+<div class="rv-flow"><div class="rv-node "><strong>Broker</strong>Fetch normal</div><span aria-hidden="true">→</span><div class="rv-node "><strong>Consumer</strong>Waiting</div><span aria-hidden="true">→</span><div class="rv-node rv-mark"><strong>Sink</strong>Pool full</div></div>
+<div class="rv-read"><strong>The sink is limiting progress</strong>Replicas are healthy. A competing export holds the connections. The application owner pauses it and checks for falling waits.</div></div><div class="rv-state" id="lag-diagram-4">
+<div class="rv-choice">4 · 09:20</div><div class="rv-volume"><strong>3,000 offsets</strong><span>Group lag · 48,000 at full scale</span></div>
+<div class="rv-scale" aria-hidden="true"><div style="width:6.25%"></div></div>
+<div class="rv-flow"><div class="rv-node "><strong>Arrivals</strong>110/s</div><span aria-hidden="true">→</span><div class="rv-node rv-mark"><strong>Consumer</strong>185/s done</div><span aria-hidden="true">→</span><div class="rv-node "><strong>Sink</strong>Catching up</div></div>
+<div class="rv-read"><strong>45,000 offsets drained</strong>75 extra completions per second for 600 seconds. Match completed writes to receipts and check for duplicates before restoring load.</div></div><div class="rv-state" id="lag-diagram-5">
+<div class="rv-choice">5 · 09:30</div><div class="rv-volume"><strong>3,000 offsets</strong><span>Group lag · 48,000 at full scale</span></div>
+<div class="rv-scale" aria-hidden="true"><div style="width:6.25%"></div></div>
+<div class="rv-flow"><div class="rv-node "><strong>Group lag</strong>Near 3,000</div><span aria-hidden="true">→</span><div class="rv-node "><strong>Consumer</strong>Keeping up</div><span aria-hidden="true">→</span><div class="rv-node rv-mark"><strong>Sink</strong>Low waits</div></div>
+<div class="rv-read"><strong>Export back at lower concurrency</strong>Lag holds and delivery latency meets its goal. Verify order age and receipts under load. Escalate renewed pool waits to the application owner.</div></div></div></figure>
+</section>
 <section id="under-replicated" class="rb"><b>04.2 / Runbooks</b>
 <h2>Under-replicated partitions</h2>
-<p>At 10:00 the harness shows a Kafka Ready condition reporting under-replication. The fixture gives no count of in-sync replicas (ISR). In this example the orders team still sees successful deliveries. Check producer errors, retries and delivery latency now. Escalate any client impact. How much margin remains?</p>
+<p>At 10:00 the harness shows a Kafka Ready condition reporting under-replication. The fixture gives no count of in-sync replicas (ISR). In this example the orders team still sees successful deliveries. Check producer errors, retries and delivery latency now. Escalate any client impact. How much margin remains? <a class="rv-jump" href="#replica-diagram">Compare replica states ↓</a></p>
 <dl>
 <dt>1 · Find the affected partition</dt>
 <dd>Check the alert time and cluster. If any partition lacks a leader, treat it as unavailable and escalate immediately. Compare fresh under-replicated, below-minimum and offline partition counts across brokers. For the affected topic, set <code>BOOTSTRAP</code> to the verified broker address and <code>CLIENT_CONFIG</code> to the path of a protected read-only client properties file.</dd>
@@ -929,10 +1030,27 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <dt>4 · Verify under traffic</dt>
 <dd>For 15 minutes under normal load require a stable leader, all three replicas in sync, no affected partitions below minimum or offline, and no new replication errors. Match acknowledged orders to downstream receipts and check p95 delivery latency against the service objective.</dd>
 </dl>
-<div class="citations"><a href="https://kafka.apache.org/40/getting-started/quickstart/">Describe a topic ↗</a><a href="https://kafka.apache.org/40/operations/monitoring/">Replica metrics ↗</a><a href="https://kafka.apache.org/40/generated/topic_config.html#topicconfigs_min.insync.replicas">Minimum ISR ↗</a><a href="#runbooks">All runbooks ↑</a></div></section>
+<div class="citations"><a href="https://kafka.apache.org/40/getting-started/quickstart/">Describe a topic ↗</a><a href="https://kafka.apache.org/40/operations/monitoring/">Replica metrics ↗</a><a href="https://kafka.apache.org/40/generated/topic_config.html#topicconfigs_min.insync.replicas">Minimum ISR ↗</a><a href="#runbooks">All runbooks ↑</a></div>
+<figure class="rv" id="replica-diagram" aria-labelledby="replica-diagram-title">
+<figcaption><a id="replica-diagram-title" href="#replica-diagram">Can the producer get an acknowledgement?</a> <span>Illustration · read only</span></figcaption>
+<div role="group" aria-label="Can the producer get an acknowledgement?" class="rv-switch" hidden><button type="button" aria-controls="replica-diagram-1">1 · 2 in sync</button><button type="button" aria-controls="replica-diagram-2">2 · 1 in sync</button><button type="button" aria-controls="replica-diagram-3">3 · Catch-up</button><button type="button" aria-controls="replica-diagram-4">4 · 3 in sync</button></div>
+<div aria-live="polite" aria-atomic="true"><div class="rv-state" id="replica-diagram-1">
+<div class="rv-choice">1 · 2 in sync</div><div class="rv-volume"><strong>orders · partition 7</strong><span>ISR 2 of 3 · minimum 2</span></div>
+<div class="rv-tree"><div class="rv-node rv-good"><strong>Leader 3</strong>In sync</div><div><div class="rv-branch joined"><div class="rv-node rv-good"><strong>Follower 4</strong>In sync</div></div><div class="rv-branch behind"><div class="rv-node rv-mark"><strong>Follower 5</strong>Outside ISR</div></div></div></div>
+<div class="rv-read"><strong>acks=all · At minimum · both must acknowledge</strong>Check broker 5 against the roll timeline. Compare follower lag twice. Escalate producer errors or rising latency immediately.</div></div><div class="rv-state" id="replica-diagram-2">
+<div class="rv-choice">2 · 1 in sync</div><div class="rv-volume"><strong>orders · partition 7</strong><span>ISR 1 of 3 · minimum 2</span></div>
+<div class="rv-tree"><div class="rv-node rv-good"><strong>Leader 3</strong>In sync</div><div><div class="rv-branch behind"><div class="rv-node rv-mark"><strong>Follower 4</strong>Outside ISR</div></div><div class="rv-branch behind"><div class="rv-node rv-mark"><strong>Follower 5</strong>Outside ISR</div></div></div></div>
+<div class="rv-read"><strong>acks=all · Below minimum · writes fail</strong>Broker 3 still leads. Page Kafka and producer owners now. Keep the minimum and acknowledgements intact.</div></div><div class="rv-state" id="replica-diagram-3">
+<div class="rv-choice">3 · Catch-up</div><div class="rv-volume"><strong>orders · partition 7</strong><span>ISR 2 of 3 · minimum 2</span></div>
+<div class="rv-tree"><div class="rv-node rv-good"><strong>Leader 3</strong>In sync</div><div><div class="rv-branch joined"><div class="rv-node rv-good"><strong>Follower 4</strong>In sync</div></div><div class="rv-branch behind"><div class="rv-node rv-mark"><strong>Follower 5 · Outside ISR</strong>800 → 90 behind</div></div></div></div>
+<div class="rv-read"><strong>acks=all · Both in sync must still acknowledge</strong>Broker 5 returned after a roll. Its gap shrank in a minute. Wait for actual ISR membership. Escalate stale or growing lag.</div></div><div class="rv-state" id="replica-diagram-4">
+<div class="rv-choice">4 · 3 in sync</div><div class="rv-volume"><strong>orders · partition 7</strong><span>ISR 3 of 3 · minimum 2</span></div>
+<div class="rv-tree"><div class="rv-node rv-good"><strong>Leader 3</strong>In sync</div><div><div class="rv-branch joined"><div class="rv-node rv-good"><strong>Follower 4</strong>In sync</div></div><div class="rv-branch joined"><div class="rv-node rv-good"><strong>Follower 5</strong>In sync</div></div></div></div>
+<div class="rv-read"><strong>acks=all · Full ISR · all three must acknowledge</strong>For 15 minutes under load, confirm a stable leader, full ISR and no replication errors. Match orders to receipts and check p95 delivery latency.</div></div></div></figure>
+</section>
 <section id="crashloop" class="rb"><b>04.3 / Runbooks</b>
 <h2>Broker CrashLoopBackOff</h2>
-<p>At 11:00 the engineer sees the same clues as the fixture. The pod is Running, the <code>kafka</code> container has restarted four times and a readiness probe failed. CrashLoopBackOff means Kubernetes is delaying another restart. The cause is still open.</p>
+<p>At 11:00 the engineer sees the same clues as the fixture. The pod is Running, the <code>kafka</code> container has restarted four times and a readiness probe failed. CrashLoopBackOff means Kubernetes is delaying another restart. The cause is still open. <a class="rv-jump" href="#restart-diagram">Trace the restart cycle ↓</a></p>
 <dl>
 <dt>1 · Identify the exact container</dt>
 <dd>Set <code>CTX</code> and <code>NS</code> to the verified context and namespace. Substitute the confirmed pod name throughout. Check the pod UID and start time. In the pod description find <code>kafka</code>, check its current state, restart count and Last State, then note the previous termination reason, exit code and finish time. A replacement pod can reuse the name.</dd>
@@ -952,7 +1070,24 @@ kubectl --context "${CTX:?}" -n "${NS:?}" logs demo-broker-0 \
 <dt>4 · Verify under traffic</dt>
 <dd>For 15 minutes after the owner’s intervention, confirm the same pod UID stays Ready, the restart count stays flat, probes pass and the broker rejoins. Check leaders and full ISR on its partitions. Have the client owner reconcile actual deliveries with expected records, confirm retries return to baseline and verify p95 delivery latency meets the service objective.</dd>
 </dl>
-<div class="citations"><a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/">Pod evidence ↗</a><a href="https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/">Previous logs ↗</a><a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Probe behavior ↗</a><a href="https://strimzi.io/docs/operators/0.46.0/deploying#assembly-deploy-restart-events-str">Strimzi restart events ↗</a><a href="#guardrails">Guardrails ↓</a><a href="#runbooks">All runbooks ↑</a></div></section>
+<div class="citations"><a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/">Pod evidence ↗</a><a href="https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/">Previous logs ↗</a><a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Probe behavior ↗</a><a href="https://strimzi.io/docs/operators/0.46.0/deploying#assembly-deploy-restart-events-str">Strimzi restart events ↗</a><a href="#guardrails">Guardrails ↓</a><a href="#runbooks">All runbooks ↑</a></div>
+<figure class="rv" id="restart-diagram" aria-labelledby="restart-diagram-title">
+<figcaption><a id="restart-diagram-title" href="#restart-diagram">Why does kafka keep restarting?</a> <span>Illustration · read only</span></figcaption>
+<div role="group" aria-label="Why does kafka keep restarting?" class="rv-switch" hidden><button type="button" aria-controls="restart-diagram-1">1 · OOMKilled</button><button type="button" aria-controls="restart-diagram-2">2 · Probe kill</button><button type="button" aria-controls="restart-diagram-3">3 · Unclear</button><button type="button" aria-controls="restart-diagram-4">4 · Recovery</button></div>
+<div aria-live="polite" aria-atomic="true"><div class="rv-state" id="restart-diagram-1">
+<div class="rv-choice">1 · OOMKilled</div><div class="rv-volume"><strong>demo-broker-0 / kafka</strong><span>4 restarts · backoff</span></div>
+<div class="rv-cycle"><div class="rv-node "><strong>Container</strong>Starts</div><span aria-hidden="true">→</span><div class="rv-node rv-mark"><strong>OOMKilled</strong>10:59 exit</div><span aria-hidden="true">↑</span><span></span><span aria-hidden="true">↓</span><div class="rv-node "><strong>Retry</strong>Same pod</div><span aria-hidden="true">←</span><div class="rv-node "><strong>Backoff</strong>Retry delayed</div></div>
+<div class="rv-read"><strong>Memory evidence</strong>Compare memory with limits and node pressure at the exit. Review recent GitOps changes with the platform owner. Exit 137 alone is inconclusive.</div></div><div class="rv-state" id="restart-diagram-2">
+<div class="rv-choice">2 · Probe kill</div><div class="rv-volume"><strong>demo-broker-0 / kafka</strong><span>4 restarts · backoff</span></div>
+<div class="rv-cycle"><div class="rv-node "><strong>Container</strong>Starts</div><span aria-hidden="true">→</span><div class="rv-node rv-mark"><strong>Probe failed</strong>Kill event</div><span aria-hidden="true">↑</span><span></span><span aria-hidden="true">↓</span><div class="rv-node "><strong>Retry</strong>Same pod</div><span aria-hidden="true">←</span><div class="rv-node "><strong>Backoff</strong>Retry delayed</div></div>
+<div class="rv-read"><strong>Startup or liveness threshold reached</strong>Match the kill event to the exit. Compare startup time with the probe budget and check recent Strimzi changes. Readiness alone never kills a container.</div></div><div class="rv-state" id="restart-diagram-3">
+<div class="rv-choice">3 · Unclear</div><div class="rv-volume"><strong>demo-broker-0 / kafka</strong><span>4 restarts · backoff</span></div>
+<div class="rv-cycle"><div class="rv-node "><strong>Container</strong>Starts</div><span aria-hidden="true">→</span><div class="rv-node rv-mark"><strong>Exit unknown</strong>Logs missing</div><span aria-hidden="true">↑</span><span></span><span aria-hidden="true">↓</span><div class="rv-node "><strong>Retry</strong>Same pod</div><span aria-hidden="true">←</span><div class="rv-node "><strong>Backoff</strong>Retry delayed</div></div>
+<div class="rv-read"><strong>Stop · readiness failure only</strong>Readiness failure alone cannot explain a restart. Confirm the pod UID and previous termination. Ask the platform owner for retained events and logs.</div></div><div class="rv-state" id="restart-diagram-4">
+<div class="rv-choice">4 · Recovery</div><div class="rv-volume"><strong>demo-broker-0 / kafka</strong><span>Cycle broken</span></div>
+<div class="rv-cycle"><div class="rv-node "><strong>Container</strong>Running</div><span aria-hidden="true">→</span><div class="rv-node rv-good"><strong>Ready</strong>Probes pass</div><span></span><span></span><span aria-hidden="true">↓</span><div class="rv-node rv-good"><strong>Clients</strong>Verify receipts</div><span aria-hidden="true">←</span><div class="rv-node rv-good"><strong>Broker rejoins</strong>No new exits</div></div>
+<div class="rv-read"><strong>Owner corrected the confirmed fault</strong>For 15 minutes under load, verify a stable pod UID, flat restart count, leaders and full ISR. Match receipts to expected deliveries and check p95 latency against the goal.</div></div></div></figure>
+</section>
 <section id="architecture"><b>05 / Architecture</b>
 <h2>How evidence reaches the operator</h2>
 <p>The local harness can turn an incident file or read-only Kubernetes observations into a report without a model. Explore each component’s inputs, outputs and limits.</p>
@@ -1320,6 +1455,22 @@ for (const diagram of document.querySelectorAll('.mem-map')) {
   }
   buttons.forEach((button, i) => button.addEventListener('click', () => select(i)))
   select(0)
+  group.hidden = false
+}
+
+for (const figure of document.querySelectorAll('.rv')) {
+  const group = figure.querySelector('.rv-switch')
+  const buttons = group.querySelectorAll('button')
+  const states = figure.querySelectorAll('.rv-state')
+  function choose(index) {
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index))
+      states[i].classList.toggle('rv-selected', i === index)
+    })
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => choose(i)))
+  choose(0)
+  figure.classList.add('rv-ready')
   group.hidden = false
 }
 </script></body></html>
