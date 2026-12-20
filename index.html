@@ -257,11 +257,23 @@ aside{gap:12px;max-height:calc(100vh - 140px);overflow:auto}
 .promo:after{content:"https://stream-sre.github.io/promo-alert.mp4"}
 }
 h1 span{display:block}
+
+@media screen{
+nav a{display:flex;align-items:center;justify-content:center;min-height:44px}
+nav a:hover,nav a:focus-visible{color:var(--green)}
+}
+@media screen and (max-width:620px){
+nav{padding:0}
+}
+@media screen and (max-width:470px){
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
+}
 </style></head>
 <body id="top">
 <header><div class="rail">
 <a href="#top" class="brand"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 42 42"><g stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"><path d="M3 32C21 32 21 10 39 10M3 22C17 22 17 4 31 4M11 38C25 38 25 20 39 20"/></g><circle cx="7" cy="8" r="4" fill="#087659"/><circle cx="35" cy="34" r="4" fill="#087659"/></svg>Stream SRE</a>
-<nav><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="#start">Dashboard</a><a href="#docs">Docs</a><a href="#releases">Releases</a><button onclick="print()">Print / PDF</button></nav>
+<nav><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="#start">Dashboard</a><a href="#docs">Docs</a><a href="resources/">Resources</a><a href="#releases">Releases</a><button onclick="print()">Print / PDF</button></nav>
 </div></header>
 <main>
 <div class="opening"><div>

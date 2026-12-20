@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="x-dns-prefetch-control" content="off"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,"><title>Resources for Kafka on Kubernetes · Stream SRE</title>
+<style>:root{--ink:#102c38;--green:#00694e;--line:#c6d6d1;--mint:#9aefcf;--paper:#f8faf6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.58 Arial,sans-serif}
+main,footer,.rail{width:min(90%,1230px);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.rail,.brand,nav,.filters,.pager{display:flex;align-items:center;gap:22px}
+.rail,.pager{justify-content:space-between}
+.rail{padding:18px 0}
+a{color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}
+.brand,nav a,aside a,.primary{text-decoration:none}
+.brand{font-size:23px;font-weight:750;letter-spacing:-1px;gap:10px}
+nav,aside,.filters,.pager,.citations,#refs{font:bold 14px/1.5 Arial}
+button,input,select,.primary{font:inherit;background:transparent;color:inherit;padding:10px 15px;border:1px solid #69837b;border-radius:6px;cursor:pointer}
+a:hover,button:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #c76e00;outline-offset:3px}
+.opening,.reading{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.opening{padding:clamp(44px,5vw,82px) 0;border-bottom:1px solid}
+.kicker,b,figcaption,.entry small,dt{font:bold 13px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:1px;color:var(--green)}
+h1,h2,h3,p,figure,dd{margin:0}
+h1,h2,h3{letter-spacing:-.055em;line-height:1.04}
+h1{font-size:clamp(60px,7.8vw,107px);margin:18px 0 24px}
+p,dd{font:20px/1.55 Georgia,serif;margin-bottom:20px}
+.subtitle{font:500 clamp(24px,2.4vw,36px)/1.16 Arial;letter-spacing:-.035em;color:var(--green)}
+.primary{display:inline-block;background:var(--green);color:white;border:0;font:bold 16px/1.6 Arial;padding:12px 20px;margin-top:8px}
+figure{background:var(--ink);color:white;border-radius:16px}
+figcaption,#readout{padding:18px 24px}
+figcaption{color:var(--mint);border-bottom:1px solid #496571}
+.graphic{width:100%;position:relative;aspect-ratio:4/2.5;min-height:290px;background:radial-gradient(#40606d 1px,transparent 1px) center/16px 16px}
+.graphic svg{width:100%;height:100%;position:absolute}
+.graphic button{position:absolute;background:var(--ink);border-color:#96b9b6;transform:translate(-50%,-50%);left:25%;top:16.5%;width:40%;height:18%;font:bold 17px/1.3 Arial;padding:0}
+.graphic button:nth-of-type(2),.graphic button:last-child{left:75%}
+.graphic button:nth-of-type(3){left:50%;top:50%;height:17%;width:45%}
+.graphic button:nth-last-child(-n+2){top:82%}
+.graphic small{display:block;font:normal 13px/1.4 Arial}
+.graphic button[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+#readout{border-top:1px solid #496571;font-size:15px;min-height:110px}
+#legend{display:none}
+.reading{grid-template-columns:23% minmax(0,710px);align-items:start}
+aside{position:sticky;top:125px;display:grid;gap:17px;margin-top:56px}
+section,.browser{scroll-margin-top:96px;overflow-wrap:anywhere}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(36px,4vw,54px);margin:14px 0 26px}
+h3{font-size:28px;margin:32px 0 16px}
+.citations,#refs{display:flex;flex-wrap:wrap;gap:12px 18px;color:var(--green);margin:14px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;background:#e4efe8;border-left:3px solid var(--green)}
+code{font:15px/1.6 monospace}
+.filters{gap:7px;flex-wrap:wrap}
+.filters>*{flex:auto;min-width:0;max-width:100%;padding:10px}
+input{background:white;cursor:text}
+[role=status]{padding:14px 0;font-size:15px}
+.entry{border-top:1px solid var(--line);padding:16px 0}
+.entry a{display:block;font-size:21px;font-weight:bold}
+.entry code{font-size:13px;color:#40585b}
+[hidden]{display:none}
+:disabled{opacity:.5}
+footer{padding:30px 0;font-size:14px}
+@media(max-width:900px){
+.opening,.reading{display:block}
+.opening{padding:32px 0}
+h1{font-size:min(15.8vw,96px)}
+figure{max-width:565px;margin:32px auto 0}
+.graphic button{font-size:15px}
+.graphic small{font-size:12px}
+#readout{min-height:125px}
+figcaption{font-size:11px}
+aside{display:none}
+.rail{flex-wrap:wrap;gap:6px;padding:8px 0}
+nav{gap:12px}
+section,.browser{scroll-margin-top:110px}
+}
+@media(max-width:630px){
+nav{width:100%;justify-content:space-between;font-size:13px;gap:3px}
+nav button{padding:7px}
+.brand{font-size:20px}
+.brand svg{height:30px}
+.graphic small{font-size:11px}
+.graphic button{width:46%}
+.graphic button:nth-of-type(3){width:53%}
+p,dd{font-size:18px}
+code{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@page{size:A4;margin:18mm}
+@media print{
+body{background:white;print-color-adjust:exact}
+main,.rail,footer{width:auto}
+header{position:static}
+nav,aside,.primary,.filters,.pager,[role=status],#readout{display:none!important}
+.opening,.reading{display:block;padding:0}
+.opening{break-after:page}
+h1{font-size:55pt}
+.subtitle{font-size:17pt}
+figure{width:140mm;margin:14px auto}
+#legend{display:block;background:white;color:var(--ink);padding-top:10px}
+#legend p{font:10pt/1.25 Arial;margin:5px}
+.graphic{height:240px;min-height:0}
+.graphic button{font-size:14px}
+section{padding:14pt 0}
+h2{font-size:24pt}
+h2,h3,b,dt{break-after:avoid}
+pre,.entry,.citations{break-inside:avoid}
+.entry[hidden],.entry{display:block!important;padding:7pt 0;font:10pt/1.3 Arial}
+.entry a{font-size:12pt}
+.entry small,.entry code{font-size:8pt}
+p,dd{font-size:12pt}
+}
+
+#latest>div{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:8px;padding:12px 0;border-top:1px solid #ccd9d5;break-inside:avoid}
+#latest,.entry{overflow-wrap:anywhere}
+#freshness{font:15px/1.5 system-ui}
+@media screen and (max-width:900px){#latest>div{grid-template-columns:1fr}}
+
+.dashboard{max-width:none;margin:0 0 24px;break-inside:avoid}
+.dashboard figcaption{border:0;padding:14px 18px;font-size:12px}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px 14px 0 0;background:white;color:var(--green);overflow:hidden;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.shot span{display:block;font:bold 16px Arial;padding:12px;background:#e4efe8}
+#viewer{padding:0;border:0;border-radius:12px;width:min(96vw,1600px);max-width:96vw;max-height:94dvh;color:var(--ink)}
+#viewer::backdrop{background:#102c38dc}
+#viewer form{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:8px}
+#viewer div{max-height:calc(94dvh - 90px);overflow:auto}
+#viewer img{display:block;width:100%;min-width:1240px;height:auto}
+body:has(#viewer[open]){overflow:hidden}
+#local{scroll-margin-top:115px}
+@media print{
+#viewer,.shot span{display:none!important}
+body:has(#viewer[open]){overflow:visible}
+.dashboard{width:100%;margin:12pt 0}
+.dashboard figcaption{color:var(--ink);background:white}
+}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.steps div,.paths div{padding:16px;background:#e4efe8;border-radius:10px;break-inside:avoid}
+.steps div:nth-child(2){background:#ffead2}
+.steps b{display:block;letter-spacing:0;margin-bottom:8px}
+.steps div:nth-child(2) b{color:#8e4000}
+.source,.paths p{font:16px/1.5 Arial;margin:12px 0 20px}
+.paths div{margin-bottom:14px;padding:22px}
+.paths h3{margin-top:0}
+.paths pre{background:white}
+.paths p:last-child{margin-bottom:0}
+#incident{scroll-margin-top:135px}
+@media screen{
+#start,#privacy,#install{padding-top:22px}
+#start h2{margin:8px 0 14px}
+}
+@media screen and (max-width:620px){
+.steps{grid-template-columns:1fr}
+.steps div{padding:12px}
+nav button{position:absolute;top:8px;right:5%}
+nav{padding:5px 0}
+#start p{line-height:1.35}
+}
+@media print{.paths p,.source{font-size:10pt}.paths div{padding:10pt}#start{break-before:page}}
+@media screen and (min-width:1100px){
+.reading{grid-template-columns:20% minmax(0,830px);gap:5%}
+#start>p{max-width:740px}
+}
+@media screen and (max-width:560px){
+#start b:first-child{font-size:11px;letter-spacing:0}
+#start h2{font-size:clamp(28px,8.2vw,34px)}
+#start{padding-top:12px}
+#start p{font-size:17px}
+pre{padding:12px}
+}
+@media print{
+#install .primary{display:inline;color:var(--ink);background:white;padding:0}
+#install .primary:after{content:" (" attr(href) ")";font-size:9pt}
+}
+@media print{
+section>b:first-child{display:block;break-after:avoid}
+h2,h3{break-after:avoid}
+#install{break-before:page}
+#start p{font-size:10.5pt;line-height:1.35;margin-bottom:9pt}
+}
+.opening{grid-template-columns:45fr 55fr;gap:4%}
+.opening>*{min-width:0}
+.proof{background:var(--ink);color:white;padding:clamp(16px,2vw,32px);border-radius:16px}
+.proof>b,.proof a{color:var(--mint)}
+.proof h2{font-size:clamp(28px,2.7vw,42px)}
+.proof .steps{color:var(--ink)}
+.proof .steps span{display:block}
+.proof .steps div{padding:10px;font-size:15px}
+.proof p{font:17px/1.45 Arial}
+.proof .source{font-size:14px;color:#d0dfdf}
+blockquote{background:#e4efe8;margin:24px 0;padding:20px}
+blockquote p{margin:8px 0 0}
+.output{background:var(--ink);color:white}
+.prompt code{font:17px/1.5 Georgia}
+.snippet{position:relative;margin:18px 0;break-inside:avoid}
+.snippet pre{margin:0;padding-top:48px}
+.snippet button{position:absolute;top:6px;right:8px;font:bold 14px Arial;padding:7px 12px;color:var(--green)}
+#architecture figure{max-width:560px;margin:26px auto;break-inside:avoid}
+aside{gap:12px;max-height:calc(100vh - 140px);overflow:auto}
+@media(max-width:620px){
+.proof .steps div{display:grid;grid-template-columns:1fr auto;column-gap:8px}
+.proof .steps b{margin:0;grid-row:span 2;align-self:center;max-width:12ch}
+.proof .steps span{text-align:right}
+}
+@media print{
+.snippet button{display:none}
+.snippet pre{padding-top:10px}
+.proof{background:white;color:var(--ink);padding:0}
+.proof>b,.proof a,.proof .source{color:var(--green)}
+.proof .steps{grid-template-columns:repeat(3,1fr)}
+#architecture figure{width:125mm}
+#first-run>p:first-of-type a:after{content:" (" attr(href) ")";font-size:9pt}
+}
+
+@media print{blockquote{break-inside:avoid}.steps div{font-size:10pt}}
+
+#walkthrough{scroll-margin-top:125px;background:white;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:10px;padding:clamp(16px,3vw,28px);break-inside:avoid}
+#walkthrough h3{margin:8px 0 12px}
+#walkthrough p{font-size:17px;margin-bottom:14px}
+#walkthrough p:last-child{margin:0}
+#player button{background:var(--ink);color:var(--mint);font-weight:bold;margin-right:8px}
+#player small{display:inline-block}
+#player iframe{display:block;width:100%;aspect-ratio:16/9;border:none;border-radius:6px}
+@media print{
+ #player{display:none}
+ #walkthrough{padding:10pt}
+ #walkthrough p{font-size:10pt}
+ #walkthrough .citations a:first-child:after{content:" (" attr(href) ")";font-weight:normal}
+}
+
+.actions,.film-title{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;font:bold 16px Arial}
+.actions .primary{margin:0}
+.opening h1{font-size:clamp(40px,4.7vw,65px)}
+.opening .source{font-size:14px;margin-bottom:0}
+.promo{align-self:start;font:15px/1.5 Arial}
+.movie{position:relative}
+.movie video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:var(--ink)}
+.movie button{position:absolute;left:53%;top:46%;transform:translate(-50%,-50%);width:clamp(56px,6vw,84px);aspect-ratio:1;padding:0;border:3px solid white;border-radius:50%;background:var(--mint);color:var(--ink);box-shadow:0 4px 20px #0005}
+.movie button:hover{background:white}
+.movie svg{display:block;margin:auto}
+.film-title{margin:14px 0 5px;font-size:21px;letter-spacing:-.03em;justify-content:space-between;gap:4px}
+.film-title b{background:#deefe6;border-radius:5px;padding:2px 8px}
+.promo>a,.promo summary{float:right;color:var(--green);font-weight:bold;margin-top:8px}
+.promo summary{float:none;cursor:pointer;width:fit-content}
+.promo p{font-size:17px;margin-top:10px}
+.proof{margin:20px 0 30px;break-inside:avoid}
+@media screen and (max-width:900px){
+.opening{padding:24px 0}
+.promo{margin-top:24px}
+.opening h1{font-size:clamp(32px,10vw,60px);margin:10px 0 14px}
+.opening p:not(.source){font-size:18px;line-height:1.4;margin-bottom:15px}
+.actions{font-size:14px;gap:12px}
+.actions .primary{font-size:14px;padding:11px 14px}
+.film-title{font-size:18px}
+}
+@media print{
+.movie,.promo>a,.promo details,.actions{display:none}
+.promo:after{content:"https://stream-sre.github.io/promo-alert.mp4"}
+}
+h1 span{display:block}
+
+@media screen{
+nav a{display:flex;align-items:center;justify-content:center;min-height:44px}
+nav a:hover,nav a:focus-visible{color:var(--green)}
+}
+@media screen and (max-width:620px){
+nav{padding:0}
+}
+@media screen and (max-width:470px){
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
+}
+
+main{max-width:1080px;padding:clamp(28px,5vw,70px) 0}
+h1{font-size:clamp(45px,7vw,86px);margin:10px 0 32px}
+section{padding:34px 0;border-top:1px solid;border-bottom:0}
+h2{font-size:clamp(30px,3vw,42px);margin:8px 0 20px}
+h3{margin:0;font-size:24px;letter-spacing:-.03em}
+main a{color:var(--green);text-decoration-thickness:1px}
+main a:hover{color:var(--ink);text-decoration-thickness:2px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+p{font-size:19px;margin:6px 0 16px}
+.row{border-top:1px solid var(--line);display:grid;grid-template-columns:28% 1fr;gap:5%;padding:22px 0}
+.row p{margin:0 0 12px}
+.row p:last-child{margin:0}
+.collections{display:flex;flex-wrap:wrap;gap:0 26px;font:bold 17px/1.5 Arial;margin-bottom:16px}
+.collections a{padding:10px 0}
+@media(max-width:720px){
+.columns,.row{grid-template-columns:1fr;gap:14px}
+section{padding:24px 0}
+p{font-size:18px}
+.collections{column-gap:18px}
+}
+</style></head>
+<body>
+<header><div class="rail"><a href="../" class="brand"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 42 42"><g stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"><path d="M3 32C21 32 21 10 39 10M3 22C17 22 17 4 31 4M11 38C25 38 25 20 39 20"/></g><circle cx="7" cy="8" r="4" fill="#087659"/><circle cx="35" cy="34" r="4" fill="#087659"/></svg>Stream SRE</a>
+<nav><a href="../">White paper</a><a href="../#first-run">Setup</a><a href="../#start">Dashboard</a></nav>
+</div></header>
+<main>
+<div class="kicker">Stream SRE / Field guide</div>
+<h1>Resources</h1>
+<section>
+<div class="kicker">Official documentation</div>
+<h2>Troubleshoot Kafka on Kubernetes</h2>
+<div class="columns">
+<div><h3><a href="https://strimzi.io/docs/">Strimzi documentation</a></h3>
+<p>Match the Cluster Operator version to the guide in the documentation archive.</p>
+<p><a href="https://strimzi.io/docs/operators/1.4.0/deploying#proc-accessing-resource-status-str">Check resource status</a> when a Kafka cluster stays unready. Look for the reason and message in its status conditions. This guide covers Strimzi 1.4.0.</p></div>
+<div><h3><a href="https://kafka.apache.org/44/">Apache Kafka documentation</a></h3>
+<p>Use the version menu to match your brokers. This link opens Kafka 4.4.</p>
+<p><a href="https://kafka.apache.org/44/operations/basic-kafka-operations/#checking-consumer-position">Check consumer position</a> when lag rises. Compare the committed offset with the end of the log for each partition.</p></div>
+</div>
+</section>
+<section>
+<div class="kicker">Posts and videos</div>
+<h2>Roman Melnyk’s field notes</h2>
+<div class="collections"><a href="https://huggingface.co/aywengo/articles">Hugging Face articles</a><a href="https://medium.com/@aywengo">Medium blog</a><a href="https://www.youtube.com/@TheAywengo">TheAywengo on YouTube</a></div>
+<div class="row"><h3>Get started with Kafka SRE</h3><div>
+<p>Follow the <a href="../#first-run">first-run guide</a> for current commands and a sample lag incident.</p>
+<p>Watch <a href="https://www.youtube.com/watch?v=xaptitWYkhk">installation and the dashboard</a> to see trust levels and model modes in an earlier build.</p>
+</div></div>
+<div class="row"><h3>Run AI locally</h3><div>
+<p>Read <a href="https://medium.com/@aywengo/one-31b-model-two-desks-what-quantization-cost-on-a-mac-studio-and-a-dgx-spark-3283873ccc20">One 31B model, two desks</a> on Medium to compare answer quality across quantized builds on a Mac Studio and a DGX Spark.</p>
+<p>Watch <a href="https://www.youtube.com/watch?v=7-4aZu5hTbc">From Prompt to Answer</a> to trace how the harness checks a local model.</p>
+</div></div>
+<div class="row"><h3>How we built it</h3><div>
+<p>The Hugging Face series follows the local assistant from <a href="https://huggingface.co/blog/aywengo/kafka-sre-agent-part-1">fine-tuning a 27B model</a> to <a href="https://huggingface.co/blog/aywengo/kafka-sre-agent-part-7">the v4.1.0 runtime installer and named configuration</a>.</p>
+<p>Watch the <a href="https://www.youtube.com/watch?v=flClIhNglBM">v0.3.0 harness walkthrough</a> to see the sandbox, receipts and risk scores.</p>
+</div></div>
+</section>
+</main></body></html>
