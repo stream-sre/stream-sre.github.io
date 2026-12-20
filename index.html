@@ -396,6 +396,8 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 .mem-data strong{margin-top:2px}
 .mem-bar{line-height:1.1}
 }
+
+#custom-llm,#assistant-endpoint{scroll-margin-top:155px}
 #privacy figure{width:100%;max-width:none;margin:24px 0;break-inside:avoid;font:16px/1.45 Arial,sans-serif}
 #hybrid{scroll-margin-top:155px;font-size:clamp(30px,3vw,40px)}
 #hybrid a{color:var(--green)}
@@ -832,24 +834,29 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 </div>
 </div>
 </figure>
-<p><code>single</code> selects one provider. It does not guarantee locality. Check that the server runs on this machine and never forwards requests.</p>
-<p>Use <code>--no-llm</code> and local delivery as in the <a href="#daily">shift check</a>. Already running Ollama or oMLX?</p>
-<p>Adapt the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/config/llm.single-local.example.json">single-local example</a> as <code>config/llm.json</code>. Keep <code>mode</code> set to <code>single</code>. Set <code>default</code> to <code>ollama</code> or <code>omlx</code> and enter the installed model ID in that entry. Verify the server runs locally without forwarding. For Ollama the example uses <code>http://127.0.0.1:11434/v1</code>. Follow the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/how-to.md#use-the-local-summarizer">summarizer setup</a>. To try it on the sample, replace <code>--no-llm</code> with <code>--llm ollama</code> or <code>--llm omlx</code>. Compare the summary with Observed and Not checked. Single can also select a hosted model. If the sole local provider fails, there is no hosted fallback.</p>
+<h3 id="custom-llm">Custom LLM endpoint</h3>
+<p>Already running Ollama? Use the v0.3.0 harness summarizer without installing Kafka SRE Assistant. Copy the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/config/llm.single-local.example.json">single-local example</a> to <code>config/llm.json</code>. Keep <code>mode</code> set to <code>single</code>. Set <code>default</code> to <code>ollama</code> and put your installed model ID, including its tag, in the Ollama entry’s <code>model</code> field.</p>
+<p>Keep <code>baseUrl</code> at <code>http://127.0.0.1:11434/v1</code> for <a href="https://docs.ollama.com/api/openai-compatibility">Ollama’s OpenAI API</a>. In the <a href="#first-run">sample run</a>, replace <code>--no-llm</code> with <code>--llm ollama</code>. Compare the summary with Observed and Not checked.</p>
+<p>For oMLX or another OpenAI-compatible Chat Completions server, set <code>baseUrl</code> to the API address ending in <code>/v1</code> and <code>model</code> to the server’s model ID. If authentication is required, set <code>apiKeyEnv</code> to the key’s environment variable name. Select the entry by name, for example <code>--llm omlx</code>. <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/how-to.md#use-the-local-summarizer">Summarizer setup ↗</a></p>
+<p><code>single</code> uses one provider with no fallback. It can select a hosted model. For local use, verify that the server runs on this machine and never forwards requests. To skip the model, use <code>--no-llm</code> and local delivery as in the <a href="#daily">shift check</a>.</p>
 <h3>Check the other routes</h3>
 <p>For option scoring, a <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/verifier.md">private session</a> refuses remote scoring. Cluster reads contact your configured services. Restrict access to <a href="#memory">saved reports, memory and traces</a>. Leave Slack, Teams and email unconfigured, use local delivery for schedules and alerts, and review bundles before sharing. Pi has its own provider and can send the entire session, including tool output. <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/pi.md#two-model-lists-on-purpose">Pi settings ↗</a> · <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/memory-architecture.md">Local records ↗</a></p>
 <p>Setup can download software and models. The release list is included in this paper and works offline.</p></section>
 <section id="install"><b>Install / Stable releases</b>
 <h2>Kafka SRE Assistant</h2>
-<p>Already have a local endpoint? <a href="#privacy">Configure the harness directly</a>. The optional v4.1.0 source installer sets up local documentation search and model chat on a Mac. For the dashboard alone, <a href="#local">start the lightweight harness</a> with Node.js 20+. <a href="#walkthrough">Watch the harness walkthrough</a>.</p>
+<p>Already using Ollama? <a href="#custom-llm">Configure the harness summarizer</a>. The optional v4.1.0 source installer sets up local documentation search and model chat on a Mac. For the dashboard alone, <a href="#local">start the lightweight harness</a> with Node.js 20+. <a href="#walkthrough">Watch the harness walkthrough</a>.</p>
 <a class="primary" href="https://codeload.github.com/aywengo/kafka-sre-llm/zip/refs/tags/v4.1.0">Download v4.1.0 source ZIP ↓</a>
 <div class="citations"><a href="https://github.com/aywengo/kafka-sre-llm/blob/v4.1.0/README.md#one-command-install-v410-installer-b">Official installation guide ↗</a><a href="https://github.com/aywengo/kafka-sre-llm/releases/tag/v4.1.0">Release notes ↗</a></div>
 <h3>Before you download the model</h3>
-<p>Use Apple Silicon, macOS 14+, at least 32 GB RAM, about 25 GB free disk and Python 3.12 or 3.13. Extract the ZIP and open <code>kafka-sre-llm-4.1.0</code> in Terminal. Preview the nine steps without writing files or downloading the model. Substitute <code>python3.12</code> if needed.</p>
+<p>The standard installer requires Apple silicon, macOS 14+, at least 32 GB RAM, 25 GB free disk and Python 3.12 or 3.13. Extract the ZIP and open <code>kafka-sre-llm-4.1.0</code> in Terminal. Preview the nine steps without writing files or downloading the model. Substitute <code>python3.12</code> if needed.</p>
 <pre><code>PYTHON=python3.13 ./install.sh --dry-run</code></pre>
-<p>Set up oMLX separately. In the same terminal, export <code>OMLX_URL</code> with the local API address ending in <code>/v1</code>. Export <code>OMLX_API_KEY</code> only if required. The actual install downloads hash-locked wheels, indexes, a reranker, catalogues and large model weights. Load <code>gemma-4-31b-it-4bit</code> in oMLX for the server check.</p>
+<h3 id="assistant-endpoint">Custom LLM endpoint</h3>
+<p>For Kafka SRE Assistant on Apple silicon Macs, we recommend <a href="https://omlx.ai/">oMLX</a>. The current app requires macOS 15+. Start the server separately. In the same terminal you’ll use for installation and launch, export <code>OMLX_URL</code> with the local API address ending in <code>/v1</code> and <code>OMLX_API_KEY</code> only if required. Check that the server never forwards questions or retrieved documents.</p>
+<p>The v4.1.0 installer checks server reachability, then downloads hash-locked dependencies, indexes, a reranker, catalogues and the pinned MLX weights. Load <code>gemma-4-31b-it-4bit</code> in the server by step 7. Both setup and launch verify the local model files and require that exact ID in <code>GET /v1/models</code>.</p>
+<p>Any alternative server must also accept streaming <code>POST /v1/chat/completions</code> with <code>chat_template_kwargs.enable_thinking</code> set to <code>false</code>. The client rejects a different model ID in the response. For your own Ollama model, use the <a href="#custom-llm">harness setup</a>. <a href="https://github.com/aywengo/kafka-sre-llm/blob/v4.1.0/installer/manifest_v4.1.0.json#L111-L145">Pinned model and launch settings ↗</a></p>
 <pre><code>PYTHON=python3.13 ./install.sh
 ./kafka-sre.sh</code></pre>
-<p>After installation succeeds, the launcher checks local assets offline and opens chat using your configured server. Missing or corrupt assets stop launch. Configure cluster access and the harness model separately.</p>
+<p>The launcher checks local assets offline, then connects to your server for the model check and chat. Configure cluster access and the harness model separately.</p>
 <h3>Dashboard with Pi</h3>
 <p>The <a href="#local">v0.3.0 harness ZIP</a> includes <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/scripts/start.sh">scripts/start.sh</a>. It can install missing Node.js (22.19+ for Pi) and Pi via Homebrew and npm, then starts the dashboard and Pi web. It leaves the model runtime to you.</p></section>
 <section id="lag"><b>04 / Synthetic exercise</b><h2>Why is one partition late?</h2>
