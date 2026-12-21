@@ -627,6 +627,23 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 .lp-actions{width:100%}
 .lp-actions button{flex:1;padding:8px 3px}
 }
+
+#incident-intake,#cluster-setup,#incident-flow{scroll-margin-top:155px}
+#incident-flow{background:var(--ink);color:white;padding:clamp(14px,2vw,26px);border-radius:14px;font:16px/1.45 Arial;break-inside:avoid}
+#incident-flow a,#incident-flow strong{color:var(--mint)}
+#incident-flow strong{display:block;margin-bottom:4px}
+.ic-choices,.ic-paths{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.ic-choices button,.ic-paths>div,.ic-step{padding:12px;border:1px solid #67908e;border-radius:8px;text-align:left;background:#193f49}
+.ic-choices button[aria-pressed=true],#incident-flow button[aria-pressed=true] strong{background:var(--mint);color:var(--ink)}
+.ic-bridge,.ic-join{text-align:center;color:var(--mint);font-weight:bold;padding:10px 0}
+.ic-step{border-left:5px solid var(--mint)}
+@media screen and (max-width:660px){.ic-choices,.ic-paths{grid-template-columns:1fr}#incident-flow{font-size:15px}}
+@media print{#incident-flow{font-size:10pt;padding:12pt}.ic-choices button{cursor:default}.ic-bridge{display:none}.ic-choices{margin-bottom:10pt}}
+
+.ic-paths{position:relative;margin-top:24px}
+.ic-paths::before{content:"";position:absolute;left:25%;right:25%;top:-12px;height:11px;border:solid var(--mint);border-width:1px 1px 0}
+.ic-step+.ic-paths::after{content:"";position:absolute;left:50%;top:-24px;height:12px;border-left:1px solid var(--mint)}
+@media screen and (max-width:660px){.ic-paths::before{display:none}.ic-step+.ic-paths::after{height:24px}}
 #privacy figure{width:100%;max-width:none;margin:24px 0;break-inside:avoid;font:16px/1.45 Arial,sans-serif}
 #hybrid{scroll-margin-top:155px;font-size:clamp(30px,3vw,40px)}
 #hybrid a{color:var(--green)}
@@ -847,6 +864,7 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 </div>
 <div class="source"><a href="#privacy">Compare privacy modes</a> before connecting a cluster, model or chat service.</div>
 <h3>Try the bundled incident</h3>
+<p>The harness ships <code>incidents/example-lag.json</code> with a sample alert and synthetic observations. You don’t write it. For a real page, <a href="#incident-intake">start without JSON</a>.</p>
 <p><a href="https://codeload.github.com/aywengo/kafka-sre-harness-local/zip/refs/tags/v0.3.0">Download the harness ZIP ↓</a> and extract it into a clean folder. Open a terminal in <code>kafka-sre-harness-local-0.3.0</code> with Node.js 20 or newer. The ZIP includes the incident and configuration files. You can run this example offline.</p>
 <pre id="triage"><code>node src/cli.mjs triage --file incidents/example-lag.json --config config/clusters.example.json --no-llm</code></pre>
 <p>Read the report in the terminal or open the Markdown file printed after <code>local: written</code> in <code>outbox/</code>. Look for <code>Cluster read: fixture</code>. This simulated alert concerns <code>orders-group</code> and a different broker.</p>
@@ -879,7 +897,34 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 <p>The video simplifies model routing and trust levels. Review <a href="#privacy">what leaves your machine</a> and <a href="#guardrails">which actions need approval</a>.</p>
 </div></section>
 <section id="daily"><b>03 / On shift</b><h2>What changed since the last deploy?</h2>
-<h3>Before rollout</h3>
+<p>Responding to a page? <a href="#incident-intake">When an alert arrives →</a></p>
+<h3 id="incident-intake"><a href="#incident-intake">When an alert arrives</a></h3>
+<p><strong>No incident file needed.</strong> Say the page reads “orders-group lag rising”. Confirm the environment with the service owner. For a fresh read in harness v0.3.0, use the <a href="#cluster-setup">one-time cluster setup</a> and run this from the harness folder. Replace <code>demo</code> with your configured name.</p>
+<pre id="incident-command"><code>node src/cli.mjs health --cluster demo --no-llm</code></pre>
+<p>This checks cluster health and saves a local Markdown report in <code>outbox/</code>. The alert stays with you. The check never receives the group name.</p>
+<div id="incident-flow">
+<a href="#incident-flow">01 / Choose a starting point</a> · Fictional orders alert
+<div class="ic-choices">
+<button type="button" aria-pressed="true"><strong>CLI · quickest</strong>Run health above with read-only kubectl access. Read the terminal report.</button>
+<button type="button" aria-pressed="false"><strong>Dashboard · manual</strong>On the demo card press ↻ Run a health check. Read the new report in the panel.</button>
+<button type="button" aria-pressed="false"><strong>Alert · no receiver</strong>Grafana or Alertmanager pages you. Hand the target to the CLI or dashboard.</button>
+<button type="button" aria-pressed="false"><strong>Chat · tools required</strong>Ask a trusted Pi session to check demo in kafka-test. Advice alone stops here.</button>
+</div>
+<div class="ic-bridge" aria-live="polite">↓ Operator starts health → harness reads the configured namespace</div>
+<div class="ic-step"><strong>02 / Harness · read only</strong>Check Kafka status, broker pods and warning events. Separate observations from missing reads.</div>
+<div class="ic-paths">
+<div><strong>↙ 03 / Pod unready</strong>Suppose orders-broker-0 shows CrashLoopBackOff. Match the Pod finding against <a href="#runbooks">Runbooks</a>. Review the broker checks before running any.</div>
+<div><strong>↘ 03 / Lag unknown</strong>Even a failed broker cannot prove lag. Compare committed and end offsets twice per partition with an authorized client. <a href="#lag-flow">Follow the gap</a>.</div>
+</div>
+<div class="ic-join">↓ Take the evidence and gaps to the workload owner ↓</div>
+<div class="ic-step"><strong>04 / Operator · decide → verify</strong>Escalate unread checks. Leave any change to an authorized human. Recheck readiness and confirm the group catches up and orders arrive on time before closing.</div>
+</div>
+<p><strong>Dashboard setup.</strong> Run <code>node src/cli.mjs dashboard</code> with your own <code>config/clusters.json</code>. Open <code>http://127.0.0.1:4173/</code>. Opening an existing report shows saved results. ↻ starts the same health read. ⇄ only runs a configured connection command.</p>
+<p><strong>Chat handoff.</strong> Give Pi the environment, namespace and a specific request, such as “Run the read-only health command for demo in kafka-test and show missing reads.” Load the project skills and gate, and configure the required tools and verifier. Check actual tool output. The dashboard’s Brief the state summarizes earlier results. Neither advice nor a model response grants permission.</p>
+<p><strong>What can start automatically?</strong> Neither v0.3.0 nor the checked main revision parses incoming Grafana or Alertmanager webhooks. A scheduled check can trigger another configured check on its own findings or send a notification. Separately, the Slack poller can triage a new direct message or mention naming exactly one environment after its first poll. Configure a token or a trusted message reader first. It saves a local draft. None of these runs a matched runbook automatically.</p>
+<p><strong>When to use a file.</strong> For <code>triage --file</code>, you or an integration supply a trusted harness incident. Set <code>cluster</code> and add <code>text</code> for symptom routing. Omit <code>observed</code> for fresh reads. For a specific procedure, preview <code>diagnose --finding</code> with a matching report line, the cluster and <code>--dry-run</code>. A lag headline alone misses the broker rule. Running eligible checks requires the gate and verifier.</p>
+<div class="citations">v0.3.0 · <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/96e9155c8d615ac6bc95d2f3783beed6d3197ca7/src/cli.mjs#L1674-L1700">Inputs ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/96e9155c8d615ac6bc95d2f3783beed6d3197ca7/src/dashboard.mjs#L341-L389">Health button ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/96e9155c8d615ac6bc95d2f3783beed6d3197ca7/docs/pi.md#L7-L26">Pi setup ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/96e9155c8d615ac6bc95d2f3783beed6d3197ca7/src/slack.mjs#L301-L342">Slack routing ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/96e9155c8d615ac6bc95d2f3783beed6d3197ca7/src/slack-source.mjs#L9-L49">Reader format ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/96e9155c8d615ac6bc95d2f3783beed6d3197ca7/docs/how-to.md#L519-L541">Schedules ↗</a> <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/96e9155c8d615ac6bc95d2f3783beed6d3197ca7/docs/incidents.md#L134-L145">Diagnosis ↗</a> · <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/0065505116c2af80a017f20ef53cd9606c1ce1f1/src/options-drawer.mjs#L1-L10">Main only · dashboard option scoring runs no commands ↗</a></div>
+<h3 id="cluster-setup">Before rollout</h3>
 <p>Start with a dedicated Strimzi test namespace. Confirm the context with <code>kubectl config get-contexts</code>. Use credentials limited to reading Kafka resources, pods and events there, including list access. Keep log access separate. Use the <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/how-to.md#point-at-a-cluster">cluster setup guide</a> to create <code>config/clusters.json</code>. Replace the example context, namespace and Kafka resource name with your authorized values. Keep <code>demo</code> as the local alias.</p>
 <pre id="config"><code>{
   "environments": [{
@@ -1026,6 +1071,7 @@ section,.browser,#local,#incident,#walkthrough{scroll-margin-top:146px}
 </div>
 </figure>
 <h3>Try the offline rehearsal</h3>
+<p>The harness ships <code>incidents/example-lag.json</code> with a sample alert and synthetic observations. You don’t write it. For a real page, <a href="#incident-intake">start without JSON</a>.</p>
 <p>Use the bundled example in a fresh checkout. The sandbox can read the repository. The command sets <code>KUBECONFIG</code> to <code>/dev/null</code> via <code>--offline</code>. Network isolation comes from the separate default of <code>none</code>.</p>
 <pre><code>node src/cli.mjs sandbox run --offline -- triage --file incidents/example-lag.json --config config/clusters.example.json --no-llm</code></pre>
 <p>Read the report in the terminal. On normal exit the launcher removes the temporary directory, including the outbox, launch audit, memory and state. Using <code>--keep-workdir</code> or supplying a <code>--workdir</code> retains those files. <a href="https://github.com/aywengo/kafka-sre-harness-local/blob/v0.3.0/docs/sandbox.md">Sandbox limits ↗</a></p>
@@ -3362,6 +3408,20 @@ for (const figure of document.querySelectorAll('.rv, #runbook-flow')) {
   choose(0)
   figure.classList.add('rv-ready')
   group.hidden = false
+}
+
+{
+ const routes = document.querySelectorAll('.ic-choices button')
+ const paths = [
+  'Operator starts health → harness reads the configured namespace',
+  'Operator presses ↻ → harness writes a new local health report',
+  'Webhook stops here → operator confirms demo and runs health',
+  'Advice stops here → verify the tool ran health or run it yourself'
+ ]
+ routes.forEach((button,i)=>button.addEventListener('click',()=>{
+  routes.forEach(other=>other.setAttribute('aria-pressed',String(other===button)))
+  document.querySelector('.ic-bridge').textContent='↓ '+paths[i]
+ }))
 }
 
 
